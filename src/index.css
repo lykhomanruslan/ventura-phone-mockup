@@ -189,7 +189,8 @@ All colors MUST be HSL.
   }
 
   .phone-device {
-    @apply relative z-10 flex h-[80vh] max-h-[48rem] w-[min(22rem,88vw)] rounded-[3.2rem] border border-transparent p-[0.55rem] shadow-device transition-transform duration-500 ease-out motion-safe:animate-phone-float;
+    @apply relative z-10 flex h-[80vh] max-h-[48rem] rounded-[3.2rem] border border-transparent p-[0.55rem] shadow-device transition-transform duration-500 ease-out motion-safe:animate-phone-float;
+    width: min(22rem, 88vw, calc(80vh * 0.5));
     background:
       linear-gradient(145deg, hsl(var(--device-edge)) 0%, hsl(var(--device)) 22%, hsl(var(--device-edge)) 60%, hsl(var(--device)) 100%);
   }
@@ -199,7 +200,7 @@ All colors MUST be HSL.
   }
 
   .phone-screen {
-    @apply relative flex h-full w-full flex-col overflow-hidden rounded-[2.7rem] border border-screen-border bg-card p-3;
+    @apply relative flex h-full w-full flex-col gap-3 overflow-hidden rounded-[2.7rem] border border-screen-border bg-card p-3;
     background:
       linear-gradient(180deg, hsl(var(--screen)) 0%, hsl(var(--card)) 100%);
   }
@@ -253,10 +254,9 @@ All colors MUST be HSL.
   }
 
   .video-panel {
-    @apply my-3 flex flex-1 flex-col justify-between overflow-hidden rounded-[2.2rem] border border-transparent p-5 shadow-soft;
+    @apply flex-1 overflow-hidden rounded-[2.2rem] border border-transparent p-5 shadow-soft;
     background:
       linear-gradient(165deg, hsl(var(--video-start)) 0%, hsl(var(--video-mid)) 52%, hsl(var(--video-end)) 100%);
-    aspect-ratio: 9 / 16;
     min-height: 0;
   }
 
@@ -290,14 +290,5 @@ All colors MUST be HSL.
 
   .shadow-soft {
     box-shadow: 0 12px 36px -24px hsl(var(--shadow-soft) / 0.25);
-  }
-
-  .bg-panel\/80,
-  .bg-panel\/88 {
-    background-color: hsl(var(--panel) / 0.8);
-  }
-
-  .bg-panel\/88 {
-    background-color: hsl(var(--panel) / 0.88);
   }
 }
