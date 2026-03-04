@@ -234,7 +234,8 @@ All colors MUST be HSL.
   }
 
   .phone-topbar {
-    @apply flex items-center justify-between rounded-[1.5rem] border border-border/70 bg-panel/80 px-4 pb-3 pt-8 backdrop-blur;
+    @apply flex items-center justify-between rounded-[1.5rem] border border-border/70 px-4 pb-3 pt-8 backdrop-blur;
+    background-color: hsl(var(--panel) / 0.8);
   }
 
   .topbar-time {
@@ -281,7 +282,8 @@ All colors MUST be HSL.
   }
 
   .phone-navbar {
-    @apply grid grid-cols-4 gap-2 rounded-[1.7rem] border border-border/70 bg-panel/88 p-2 backdrop-blur;
+    @apply grid grid-cols-4 gap-2 rounded-[1.7rem] border border-border/70 p-2 backdrop-blur;
+    background-color: hsl(var(--panel) / 0.88);
   }
 
   .nav-pill {
