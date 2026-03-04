@@ -181,19 +181,25 @@ All colors MUST be HSL.
   }
 
   .phone-stage {
-    @apply relative flex w-full items-center justify-center;
+    @apply relative flex min-h-full w-full items-center justify-center;
   }
 
   .phone-glow {
-    @apply absolute left-1/2 top-1/2 h-[78vh] max-h-[46rem] w-[20rem] max-w-[75vw] -translate-x-1/2 -translate-y-1/2 rounded-[3rem] blur-3xl;
-    background: radial-gradient(circle, hsl(var(--glow) / 0.34) 0%, transparent 68%);
+    @apply absolute left-1/2 top-1/2 h-[82vh] max-h-[48rem] w-[22rem] max-w-[82vw] -translate-x-1/2 -translate-y-1/2 rounded-[3.5rem] blur-3xl;
+    background: radial-gradient(circle, hsl(220 30% 8% / 0.22) 0%, transparent 68%);
   }
 
   .phone-device {
-    @apply relative z-10 flex h-[80vh] max-h-[48rem] rounded-[3.2rem] border border-transparent p-[0.55rem] shadow-device transition-transform duration-500 ease-out motion-safe:animate-phone-float;
+    @apply relative z-10 flex h-[80vh] max-h-[48rem] rounded-[3.45rem] border p-[0.42rem] transition-transform duration-500 ease-out motion-safe:animate-phone-float;
     width: min(22rem, 88vw, calc(80vh * 0.5));
+    border-color: hsl(220 10% 24% / 0.9);
     background:
-      linear-gradient(145deg, hsl(var(--device-edge)) 0%, hsl(var(--device)) 22%, hsl(var(--device-edge)) 60%, hsl(var(--device)) 100%);
+      linear-gradient(180deg, hsl(220 8% 18%) 0%, hsl(220 10% 8%) 52%, hsl(220 9% 16%) 100%);
+    box-shadow:
+      0 32px 80px -24px hsl(220 40% 6% / 0.62),
+      0 14px 28px -18px hsl(220 40% 4% / 0.7),
+      inset 0 1px 0 hsl(0 0% 100% / 0.08),
+      inset 0 -2px 10px hsl(0 0% 0% / 0.42);
   }
 
   .phone-device:hover {
@@ -201,24 +207,28 @@ All colors MUST be HSL.
   }
 
   .phone-screen {
-    @apply relative h-full w-full overflow-hidden rounded-[2.7rem] border border-screen-border bg-card;
-    background: linear-gradient(180deg, hsl(var(--screen)) 0%, hsl(var(--card)) 100%);
+    @apply relative h-full w-full overflow-hidden rounded-[3rem];
+    border: 1px solid hsl(220 10% 24% / 0.46);
+    background: hsl(0 0% 4%);
   }
 
   .phone-notch {
-    @apply absolute left-1/2 top-[0.95rem] z-30 h-7 w-[40%] -translate-x-1/2 rounded-b-[1.2rem] rounded-t-[1rem];
-    background: linear-gradient(180deg, hsl(var(--device)) 0%, hsl(var(--device-edge)) 100%);
-    box-shadow: inset 0 -1px 0 hsl(var(--foreground) / 0.08);
+    @apply absolute left-1/2 top-[0.72rem] z-30 h-8 w-[42%] -translate-x-1/2 rounded-[1.1rem];
+    background: linear-gradient(180deg, hsl(0 0% 3%) 0%, hsl(220 8% 8%) 100%);
+    box-shadow:
+      inset 0 -1px 0 hsl(0 0% 100% / 0.04),
+      0 1px 0 hsl(0 0% 0% / 0.85);
   }
 
   .phone-side-button,
   .phone-power-button {
     @apply absolute rounded-full;
-    background: linear-gradient(180deg, hsl(var(--device-edge)) 0%, hsl(var(--device)) 100%);
+    background: linear-gradient(180deg, hsl(220 8% 28%) 0%, hsl(220 8% 10%) 100%);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08);
   }
 
   .phone-side-button {
-    @apply -left-[0.24rem] w-1;
+    @apply -left-[0.18rem] w-[0.18rem];
   }
 
   .phone-side-button-top {
@@ -230,47 +240,67 @@ All colors MUST be HSL.
   }
 
   .phone-power-button {
-    @apply -right-[0.24rem] top-40 h-20 w-1;
+    @apply -right-[0.18rem] top-40 h-20 w-[0.18rem];
   }
 
   .feed-shell {
-    @apply relative h-full;
+    @apply relative h-full bg-black;
   }
 
   .phone-topbar {
-    @apply flex items-center justify-between rounded-[1.5rem] border border-border/70 px-4 pb-3 pt-8 backdrop-blur;
-    background-color: hsl(var(--panel) / 0.8);
+    @apply flex items-center justify-between px-5 pb-0 pt-10;
+    background: transparent;
   }
 
   .phone-topbar-overlay {
-    @apply absolute inset-x-3 top-3 z-20;
+    @apply absolute inset-x-0 top-0 z-20;
   }
 
   .topbar-time {
-    @apply text-sm font-medium tracking-[0.24em] text-foreground;
+    @apply text-[0.72rem] font-medium tracking-[0.18em];
+    color: hsl(var(--primary-foreground) / 0.82);
+    text-shadow: 0 1px 8px hsl(0 0% 0% / 0.72);
   }
 
   .icon-row {
-    @apply flex items-center gap-2;
+    @apply flex items-center gap-3;
   }
 
   .icon-chip {
-    @apply inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/70 bg-secondary/70;
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-full;
+    border: none;
+    background: transparent;
   }
 
   .icon-chip-button {
-    @apply transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5 motion-safe:hover:bg-card;
+    @apply transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:scale-105;
+    opacity: 0.94;
+  }
+
+  .icon-chip-button:hover {
+    opacity: 1;
   }
 
   .phone-icon {
-    @apply h-4 w-4 text-muted-foreground;
+    @apply h-4 w-4;
+  }
+
+  .phone-topbar .phone-icon,
+  .phone-navbar .phone-icon {
+    color: hsl(var(--primary-foreground));
+    filter: drop-shadow(0 2px 8px hsl(0 0% 0% / 0.42));
+  }
+
+  .phone-topbar .phone-icon {
+    @apply h-[1.12rem] w-[1.12rem];
   }
 
   .feedback-pill {
-    @apply absolute left-1/2 top-24 z-20 -translate-x-1/2 rounded-full border px-3 py-2 text-[0.65rem] font-medium uppercase tracking-[0.22em] backdrop-blur;
-    border-color: hsl(var(--card) / 0.3);
-    background-color: hsl(var(--card) / 0.2);
+    @apply absolute left-1/2 top-20 z-20 -translate-x-1/2 rounded-full px-3 py-1.5 text-[0.58rem] font-medium uppercase tracking-[0.22em] backdrop-blur;
+    border: 1px solid hsl(var(--card) / 0.14);
+    background-color: hsl(0 0% 0% / 0.22);
     color: hsl(var(--primary-foreground));
+    box-shadow: 0 10px 30px -18px hsl(0 0% 0% / 0.72);
   }
 
   .feed-scroll {
@@ -315,8 +345,8 @@ All colors MUST be HSL.
   .feed-shade {
     @apply absolute inset-0;
     background:
-      linear-gradient(180deg, hsl(var(--foreground) / 0.18) 0%, transparent 20%, transparent 55%, hsl(var(--foreground) / 0.6) 100%),
-      linear-gradient(0deg, hsl(var(--foreground) / 0.26) 0%, transparent 35%);
+      linear-gradient(180deg, hsl(0 0% 0% / 0.22) 0%, transparent 18%, transparent 56%, hsl(0 0% 0% / 0.72) 100%),
+      linear-gradient(0deg, hsl(0 0% 0% / 0.38) 0%, transparent 38%);
   }
 
   .feed-fallback {
@@ -324,146 +354,142 @@ All colors MUST be HSL.
   }
 
   .feed-fallback-eyebrow {
-    @apply mb-3 rounded-full border bg-card/20 px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.28em] backdrop-blur;
-    border-color: hsl(var(--card) / 0.4);
+    @apply mb-3 rounded-full px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.28em] backdrop-blur;
+    border: 1px solid hsl(var(--card) / 0.28);
+    background: hsl(0 0% 0% / 0.26);
     color: hsl(var(--primary-foreground));
   }
 
   .feed-fallback-title {
     @apply text-4xl text-primary-foreground;
+    text-shadow: 0 10px 28px hsl(0 0% 0% / 0.4);
   }
 
   .feed-fallback-copy {
     @apply mt-3 max-w-xs text-sm leading-6;
-    color: hsl(var(--primary-foreground) / 0.8);
+    color: hsl(var(--primary-foreground) / 0.82);
   }
 
   .feed-actions {
-    @apply absolute right-4 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-3;
+    @apply absolute right-4 top-1/2 z-20 flex -translate-y-1/2 flex-col items-center gap-4;
   }
 
   .action-pill {
-    @apply inline-flex min-w-[4.75rem] flex-col items-center gap-1 rounded-[1.4rem] border px-3 py-3 text-[0.65rem] font-medium uppercase tracking-[0.22em] backdrop-blur transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5;
-    border-color: hsl(var(--card) / 0.26);
-    background-color: hsl(var(--card) / 0.16);
+    @apply inline-flex min-w-0 flex-col items-center gap-1 p-0 text-[0.65rem] font-medium transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:scale-105;
+    border: none;
+    background: transparent;
     color: hsl(var(--primary-foreground));
-  }
-
-  .action-pill:hover {
-    background-color: hsl(var(--card) / 0.26);
+    text-shadow: 0 2px 10px hsl(0 0% 0% / 0.54);
   }
 
   .action-pill-active {
-    background-color: hsl(var(--card) / 0.34);
-    border-color: hsl(var(--card) / 0.44);
+    color: hsl(var(--primary-foreground));
   }
 
   .action-icon {
-    @apply h-5 w-5;
+    @apply h-7 w-7;
+    filter: drop-shadow(0 4px 12px hsl(0 0% 0% / 0.52));
   }
 
   .action-count {
-    @apply text-sm font-medium;
+    @apply text-[0.72rem] font-medium leading-none;
     color: hsl(var(--primary-foreground));
   }
 
   .action-label {
-    color: hsl(var(--primary-foreground) / 0.88);
+    display: none;
   }
 
   .feed-meta {
-    @apply absolute inset-x-0 bottom-0 z-20 flex flex-col gap-4 px-5 pb-28 pt-24;
+    @apply absolute inset-x-0 bottom-0 z-20 px-4 pb-24 pt-24;
   }
 
-  .video-badge {
-    @apply inline-flex w-fit items-center gap-2 rounded-full border bg-card/20 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] backdrop-blur;
-    border-color: hsl(var(--card) / 0.3);
-    color: hsl(var(--primary-foreground));
-  }
-
-  .video-badge-icon {
-    @apply h-3.5 w-3.5;
+  .video-badge,
+  .feed-founder,
+  .feed-startup {
+    display: none;
   }
 
   .feed-bottom-row {
-    @apply flex items-end justify-between gap-4;
+    @apply flex items-end justify-between gap-3;
   }
 
   .feed-copy {
-    @apply max-w-[15rem] space-y-3;
+    @apply space-y-2;
+    max-width: calc(100% - 5.5rem);
   }
 
   .feed-handle {
-    @apply text-sm font-medium uppercase tracking-[0.2em];
-    color: hsl(var(--primary-foreground) / 0.76);
-  }
-
-  .feed-founder {
-    @apply text-3xl text-primary-foreground;
-  }
-
-  .feed-startup {
-    @apply text-sm font-medium uppercase tracking-[0.22em];
-    color: hsl(var(--primary-foreground) / 0.7);
+    @apply text-[1rem] font-bold normal-case tracking-normal;
+    color: hsl(var(--primary-foreground));
+    text-shadow: 0 3px 12px hsl(0 0% 0% / 0.52);
   }
 
   .feed-caption {
-    @apply text-sm leading-6;
-    color: hsl(var(--primary-foreground) / 0.88);
+    @apply text-[0.96rem] leading-[1.4];
+    color: hsl(var(--primary-foreground) / 0.96);
+    text-shadow: 0 3px 14px hsl(0 0% 0% / 0.54);
   }
 
   .tag-row {
-    @apply flex flex-wrap gap-2;
+    @apply flex flex-wrap gap-x-2 gap-y-1;
   }
 
   .tag-pill {
-    @apply rounded-full border px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.2em] backdrop-blur;
-    border-color: hsl(var(--card) / 0.24);
-    background-color: hsl(var(--card) / 0.16);
-    color: hsl(var(--primary-foreground) / 0.86);
+    @apply p-0 text-[0.86rem] font-medium normal-case tracking-normal;
+    border: none;
+    background: transparent;
+    color: hsl(var(--primary-foreground) / 0.9);
+    text-shadow: 0 3px 12px hsl(0 0% 0% / 0.52);
   }
 
   .deck-pill {
-    @apply inline-flex items-center rounded-full border px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] backdrop-blur transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5;
-    border-color: hsl(var(--card) / 0.3);
-    background-color: hsl(var(--card) / 0.2);
-    color: hsl(var(--primary-foreground));
-  }
-
-  .deck-pill:hover {
-    background-color: hsl(var(--card) / 0.3);
+    @apply inline-flex items-center rounded-full px-4 py-2.5 text-[0.84rem] font-bold uppercase tracking-[0.08em] transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:scale-[1.03];
+    border: 1px solid hsl(206 95% 66% / 0.82);
+    background: linear-gradient(180deg, hsl(208 96% 58%) 0%, hsl(214 87% 50%) 100%);
+    color: hsl(0 0% 100%);
+    box-shadow: 0 14px 26px -18px hsl(214 87% 40% / 0.9);
   }
 
   .phone-navbar {
-    @apply grid grid-cols-5 gap-2 rounded-[1.7rem] border border-border/70 p-2 backdrop-blur;
-    background-color: hsl(var(--panel) / 0.88);
+    @apply grid grid-cols-5 gap-1 px-2 pb-2 pt-3;
+    border: none;
+    background: linear-gradient(180deg, transparent 0%, hsl(0 0% 0% / 0.26) 18%, hsl(0 0% 0% / 0.72) 100%);
+    backdrop-filter: blur(10px);
   }
 
   .phone-navbar-overlay {
-    @apply absolute inset-x-3 bottom-3 z-20;
+    @apply absolute inset-x-0 bottom-0 z-20;
   }
 
   .nav-pill {
-    @apply inline-flex h-14 flex-col items-center justify-center gap-1 rounded-[1.15rem] border border-transparent bg-secondary/70 px-2 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5 motion-safe:hover:bg-card;
+    @apply inline-flex h-[3.7rem] flex-col items-center justify-center gap-1 rounded-[1rem] px-2 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5;
+    border: none;
+    background: transparent;
+  }
+
+  .nav-pill:hover {
+    background: hsl(var(--card) / 0.08);
   }
 
   .nav-pill-active {
-    background-color: hsl(var(--card));
-    border-color: hsl(var(--border));
-    box-shadow: 0 10px 24px -18px hsl(var(--shadow-soft) / 0.45);
+    background: hsl(var(--card) / 0.08);
+    box-shadow: none;
   }
 
   .nav-icon {
-    @apply h-4 w-4;
+    @apply h-[1.08rem] w-[1.08rem];
   }
 
   .nav-text {
-    @apply text-[0.55rem] font-medium uppercase tracking-[0.18em] text-muted-foreground;
+    @apply text-[0.62rem] font-medium normal-case tracking-normal;
+    color: hsl(var(--primary-foreground) / 0.76);
+    text-shadow: 0 2px 10px hsl(0 0% 0% / 0.52);
   }
 
   .nav-pill-active .nav-text,
   .nav-pill-active .nav-icon {
-    color: hsl(var(--foreground));
+    color: hsl(var(--primary-foreground));
   }
 
   .utility-panel-overlay,

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
-  BatteryFull,
   Bookmark,
   CirclePlus,
   Clapperboard,
@@ -9,11 +8,11 @@ import {
   Heart,
   Inbox,
   MessageCircle,
+  MoreHorizontal,
   Search,
   Send,
-  Signal,
+  SlidersHorizontal,
   UserRound,
-  Wifi,
   X,
 } from "lucide-react";
 import videoSlide1 from "@/assets/video_slide_1.mp4";
@@ -23,7 +22,7 @@ import refillrouteDeckPdf from "@/assets/refillroute_pitch_deck.pdf";
 import invoiceguardDeckPdf from "@/assets/invoiceguard_pitch_deck.pdf";
 import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
 
-const topIcons = [Search, Signal, Wifi, BatteryFull];
+const topIcons = [Search, SlidersHorizontal, MoreHorizontal];
 
 const feed = [
   {
