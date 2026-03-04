@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
 import {
   BatteryFull,
   Bookmark,
@@ -13,6 +14,7 @@ import {
   Signal,
   UserRound,
   Wifi,
+  X,
 } from "lucide-react";
 
 const topIcons = [Search, Signal, Wifi, BatteryFull];
@@ -25,6 +27,8 @@ const feedItems = [
     handle: "@fluxnote.ai",
     caption: "AI meeting memory that turns loose conversations into searchable product decisions.",
     tags: ["#agentic-ai", "#founder-demo", "#productivity"],
+    likeCount: 124,
+    starterComments: ["Love how clear the problem framing is.", "Would absolutely want the full deck."],
     videoSrc: "/videos/1.mp4",
     deckPdfSrc: "/decks/1.pdf",
   },
@@ -35,6 +39,8 @@ const feedItems = [
     handle: "@cinder.health",
     caption: "A patient follow-up layer that closes care gaps with personalized post-visit flows.",
     tags: ["#healthtech", "#care-ops", "#seed"],
+    likeCount: 86,
+    starterComments: ["This feels urgent and useful.", "The patient journey angle is strong."],
     videoSrc: "/videos/2.mp4",
     deckPdfSrc: "/decks/2.pdf",
   },
@@ -45,6 +51,8 @@ const feedItems = [
     handle: "@parcel.os",
     caption: "One command center for modern logistics teams balancing cost, speed, and margin.",
     tags: ["#logistics", "#b2b-saas", "#ops"],
+    likeCount: 203,
+    starterComments: ["Ops people will get this instantly.", "Great wedge for mid-market teams."],
     videoSrc: "/videos/3.mp4",
     deckPdfSrc: "/decks/3.pdf",
   },
@@ -58,17 +66,50 @@ const navItems = [
   { id: "Profile", label: "Profile", icon: UserRound },
 ] as const;
 
-const actionItems = [
-  { id: "Like", label: "Like", icon: Heart },
-  { id: "Comment", label: "Comment", icon: MessageCircle },
-  { id: "Share", label: "Share", icon: Send },
-  { id: "Save", label: "Save", icon: Bookmark },
-] as const;
+type NavTab = (typeof navItems)[number]["id"];
+type FeedItem = (typeof feedItems)[number];
+
+const LIKED_STORAGE_KEY = "pitch-feed-liked";
+const SAVED_STORAGE_KEY = "pitch-feed-saved";
+const LIKE_COUNTS_STORAGE_KEY = "pitch-feed-like-counts";
+const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
+
+const starterLikeCounts = Object.fromEntries(feedItems.map((item) => [item.id, item.likeCount]));
+const starterComments = Object.fromEntries(feedItems.map((item) => [item.id, [...item.starterComments]]));
 
 const Index = () => {
   const [failedVideos, setFailedVideos] = useState<Record<string, boolean>>({});
-  const [activeTab, setActiveTab] = useState<(typeof navItems)[number]["id"]>("Home");
+  const [activeTab, setActiveTab] = useState<NavTab>("Home");
   const [feedbackMessage, setFeedbackMessage] = useState("Home opened");
+  const [likedVideos, setLikedVideos] = useState<Record<string, boolean>>({});
+  const [savedVideos, setSavedVideos] = useState<Record<string, boolean>>({});
+  const [likeCounts, setLikeCounts] = useState<Record<string, number>>(starterLikeCounts);
+  const [commentsByVideo, setCommentsByVideo] = useState<Record<string, string[]>>(starterComments);
+  const [activeCommentVideoId, setActiveCommentVideoId] = useState<string | null>(null);
+  const [commentInput, setCommentInput] = useState("");
+
+  const activeCommentVideo = useMemo(
+    () => feedItems.find((item) => item.id === activeCommentVideoId) ?? null,
+    [activeCommentVideoId],
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    try {
+      const storedLiked = window.localStorage.getItem(LIKED_STORAGE_KEY);
+      const storedSaved = window.localStorage.getItem(SAVED_STORAGE_KEY);
+      const storedLikeCounts = window.localStorage.getItem(LIKE_COUNTS_STORAGE_KEY);
+      const storedComments = window.localStorage.getItem(COMMENTS_STORAGE_KEY);
+
+      if (storedLiked) setLikedVideos(JSON.parse(storedLiked));
+      if (storedSaved) setSavedVideos(JSON.parse(storedSaved));
+      if (storedLikeCounts) setLikeCounts({ ...starterLikeCounts, ...JSON.parse(storedLikeCounts) });
+      if (storedComments) setCommentsByVideo({ ...starterComments, ...JSON.parse(storedComments) });
+    } catch {
+      // ignore corrupted localStorage and keep defaults
+    }
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setFeedbackMessage(""), 1600);
@@ -76,17 +117,46 @@ const Index = () => {
     return () => window.clearTimeout(timer);
   }, [feedbackMessage]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify(likedVideos));
+  }, [likedVideos]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedVideos));
+  }, [savedVideos]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(LIKE_COUNTS_STORAGE_KEY, JSON.stringify(likeCounts));
+  }, [likeCounts]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(commentsByVideo));
+  }, [commentsByVideo]);
+
+  useEffect(() => {
+    if (!activeCommentVideoId) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveCommentVideoId(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [activeCommentVideoId]);
+
   const handleVideoError = (id: string) => {
     setFailedVideos((current) => (current[id] ? current : { ...current, [id]: true }));
   };
 
-  const handleNavClick = (tab: (typeof navItems)[number]["id"]) => {
+  const handleNavClick = (tab: NavTab) => {
     setActiveTab(tab);
     setFeedbackMessage(`${tab} opened`);
-  };
-
-  const handleActionClick = (action: (typeof actionItems)[number]["id"], startupName: string) => {
-    setFeedbackMessage(`${action} tapped on ${startupName}`);
   };
 
   const handleTopIconClick = (index: number) => {
@@ -95,6 +165,70 @@ const Index = () => {
 
   const handleDeckClick = (startupName: string) => {
     setFeedbackMessage(`${startupName} deck coming soon`);
+  };
+
+  const handleLikeToggle = (item: FeedItem) => {
+    const isLiked = Boolean(likedVideos[item.id]);
+
+    setLikedVideos((current) => ({
+      ...current,
+      [item.id]: !isLiked,
+    }));
+
+    setLikeCounts((current) => ({
+      ...current,
+      [item.id]: Math.max((current[item.id] ?? item.likeCount) + (isLiked ? -1 : 1), 0),
+    }));
+  };
+
+  const handleSaveToggle = (item: FeedItem) => {
+    const nextSaved = !savedVideos[item.id];
+
+    setSavedVideos((current) => ({
+      ...current,
+      [item.id]: nextSaved,
+    }));
+
+    setFeedbackMessage(nextSaved ? `${item.startupName} saved` : `${item.startupName} unsaved`);
+  };
+
+  const handleShare = async (item: FeedItem) => {
+    const shareUrl = `${window.location.origin}/?v=${item.id}`;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast.success("Copied!");
+      setFeedbackMessage("Copied!");
+    } catch {
+      toast.error("Copy failed");
+      setFeedbackMessage("Copy failed");
+    }
+  };
+
+  const handleOpenComments = (itemId: string) => {
+    setActiveCommentVideoId(itemId);
+    setCommentInput("");
+  };
+
+  const handleCloseComments = () => {
+    setActiveCommentVideoId(null);
+    setCommentInput("");
+  };
+
+  const handleAddComment = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const nextComment = commentInput.trim();
+    if (!activeCommentVideoId || !nextComment) return;
+
+    setCommentsByVideo((current) => ({
+      ...current,
+      [activeCommentVideoId]: [...(current[activeCommentVideoId] ?? []), nextComment],
+    }));
+
+    setCommentInput("");
+    toast.success("Comment added");
+    setFeedbackMessage("Comment added");
   };
 
   return (
@@ -140,6 +274,9 @@ const Index = () => {
                 <div className="feed-scroll" aria-label="Founder pitch feed">
                   {feedItems.map((item) => {
                     const videoFailed = failedVideos[item.id];
+                    const isLiked = Boolean(likedVideos[item.id]);
+                    const isSaved = Boolean(savedVideos[item.id]);
+                    const commentCount = commentsByVideo[item.id]?.length ?? item.starterComments.length;
 
                     return (
                       <article className="feed-item" key={item.id}>
@@ -166,18 +303,49 @@ const Index = () => {
                           )}
 
                           <div className="feed-actions" aria-label="Video actions">
-                            {actionItems.map(({ id, label, icon: Icon }) => (
-                              <button
-                                className="action-pill"
-                                key={`${item.id}-${id}`}
-                                onClick={() => handleActionClick(id, item.startupName)}
-                                type="button"
-                                aria-label={`${label} ${item.startupName}`}
-                              >
-                                <Icon className="action-icon" aria-hidden="true" />
-                                <span className="action-label">{label}</span>
-                              </button>
-                            ))}
+                            <button
+                              className={isLiked ? "action-pill action-pill-active" : "action-pill"}
+                              onClick={() => handleLikeToggle(item)}
+                              type="button"
+                              aria-label={`Like ${item.startupName}`}
+                              aria-pressed={isLiked}
+                            >
+                              <Heart className="action-icon" aria-hidden="true" fill={isLiked ? "currentColor" : "none"} />
+                              <span className="action-count">{likeCounts[item.id] ?? item.likeCount}</span>
+                              <span className="action-label">Like</span>
+                            </button>
+
+                            <button
+                              className="action-pill"
+                              onClick={() => handleOpenComments(item.id)}
+                              type="button"
+                              aria-label={`Comment on ${item.startupName}`}
+                            >
+                              <MessageCircle className="action-icon" aria-hidden="true" />
+                              <span className="action-count">{commentCount}</span>
+                              <span className="action-label">Comment</span>
+                            </button>
+
+                            <button
+                              className="action-pill"
+                              onClick={() => handleShare(item)}
+                              type="button"
+                              aria-label={`Share ${item.startupName}`}
+                            >
+                              <Send className="action-icon" aria-hidden="true" />
+                              <span className="action-label">Share</span>
+                            </button>
+
+                            <button
+                              className={isSaved ? "action-pill action-pill-active" : "action-pill"}
+                              onClick={() => handleSaveToggle(item)}
+                              type="button"
+                              aria-label={`Save ${item.startupName}`}
+                              aria-pressed={isSaved}
+                            >
+                              <Bookmark className="action-icon" aria-hidden="true" fill={isSaved ? "currentColor" : "none"} />
+                              <span className="action-label">{isSaved ? "Saved" : "Save"}</span>
+                            </button>
                           </div>
 
                           <div className="feed-meta">
@@ -240,6 +408,56 @@ const Index = () => {
                     );
                   })}
                 </nav>
+
+                {activeCommentVideo ? (
+                  <div className="comment-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="comment-modal-title" onClick={handleCloseComments}>
+                    <div className="comment-modal" onClick={(event) => event.stopPropagation()}>
+                      <div className="comment-modal-header">
+                        <div>
+                          <p className="comment-modal-kicker">Comments</p>
+                          <h2 className="comment-modal-title" id="comment-modal-title">
+                            {activeCommentVideo.startupName}
+                          </h2>
+                        </div>
+
+                        <button className="comment-close-button" onClick={handleCloseComments} type="button" aria-label="Close comments">
+                          <X className="comment-close-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className="comment-list" aria-label="Comments list">
+                        {(commentsByVideo[activeCommentVideo.id] ?? []).map((comment, index) => (
+                          <div className="comment-card" key={`${activeCommentVideo.id}-${index}`}>
+                            <span className="comment-author">Viewer {index + 1}</span>
+                            <p className="comment-body">{comment}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <form className="comment-form" onSubmit={handleAddComment}>
+                        <label className="comment-label" htmlFor="comment-input">
+                          Add comment
+                        </label>
+                        <textarea
+                          className="comment-input"
+                          id="comment-input"
+                          onChange={(event) => setCommentInput(event.target.value)}
+                          placeholder="Write a quick reaction..."
+                          rows={3}
+                          value={commentInput}
+                        />
+                        <div className="comment-form-actions">
+                          <button className="comment-secondary-button" onClick={handleCloseComments} type="button">
+                            Close
+                          </button>
+                          <button className="comment-primary-button" type="submit">
+                            Add comment
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>
