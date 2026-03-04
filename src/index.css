@@ -49,6 +49,12 @@ All colors MUST be HSL.
     --video-start: 199 76% 88%;
     --video-mid: 33 78% 86%;
     --video-end: 14 80% 83%;
+    --video-start-alt: 187 58% 82%;
+    --video-mid-alt: 214 64% 78%;
+    --video-end-alt: 254 70% 82%;
+    --video-start-third: 28 88% 82%;
+    --video-mid-third: 350 72% 84%;
+    --video-end-third: 42 84% 84%;
     --glow: 190 81% 74%;
     --shadow-soft: 212 45% 22%;
 
@@ -100,6 +106,12 @@ All colors MUST be HSL.
     --video-start: 199 48% 30%;
     --video-mid: 34 50% 29%;
     --video-end: 14 54% 28%;
+    --video-start-alt: 188 46% 26%;
+    --video-mid-alt: 220 42% 28%;
+    --video-end-alt: 254 44% 30%;
+    --video-start-third: 28 58% 30%;
+    --video-mid-third: 350 46% 31%;
+    --video-end-third: 42 56% 30%;
     --glow: 190 72% 42%;
     --shadow-soft: 220 70% 4%;
 
@@ -130,6 +142,11 @@ All colors MUST be HSL.
       radial-gradient(circle at top left, hsl(var(--page-sheen)) 0%, transparent 34%),
       linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--secondary)) 100%);
     min-height: 100vh;
+    overflow: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
   }
 
   h1,
@@ -143,27 +160,11 @@ All colors MUST be HSL.
 
 @layer components {
   .page-shell {
-    @apply relative min-h-screen overflow-hidden;
+    @apply relative h-screen overflow-hidden;
   }
 
   .content-wrap {
-    @apply container relative flex min-h-screen flex-col items-center justify-center gap-10 py-10 md:gap-14 md:py-16;
-  }
-
-  .intro-copy {
-    @apply relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-4 text-center;
-  }
-
-  .eyebrow {
-    @apply rounded-full border border-border bg-card/70 px-4 py-2 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground shadow-soft;
-  }
-
-  .hero-title {
-    @apply max-w-4xl text-balance text-5xl text-foreground md:text-6xl;
-  }
-
-  .hero-description {
-    @apply max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg;
+    @apply container relative flex h-screen items-center justify-center py-4;
   }
 
   .ambient-orb {
@@ -180,7 +181,7 @@ All colors MUST be HSL.
   }
 
   .phone-stage {
-    @apply relative flex w-full justify-center;
+    @apply relative flex w-full items-center justify-center;
   }
 
   .phone-glow {
@@ -200,13 +201,12 @@ All colors MUST be HSL.
   }
 
   .phone-screen {
-    @apply relative flex h-full w-full flex-col gap-3 overflow-hidden rounded-[2.7rem] border border-screen-border bg-card p-3;
-    background:
-      linear-gradient(180deg, hsl(var(--screen)) 0%, hsl(var(--card)) 100%);
+    @apply relative h-full w-full overflow-hidden rounded-[2.7rem] border border-screen-border bg-card;
+    background: linear-gradient(180deg, hsl(var(--screen)) 0%, hsl(var(--card)) 100%);
   }
 
   .phone-notch {
-    @apply absolute left-1/2 top-[0.95rem] z-20 h-7 w-[40%] -translate-x-1/2 rounded-b-[1.2rem] rounded-t-[1rem];
+    @apply absolute left-1/2 top-[0.95rem] z-30 h-7 w-[40%] -translate-x-1/2 rounded-b-[1.2rem] rounded-t-[1rem];
     background: linear-gradient(180deg, hsl(var(--device)) 0%, hsl(var(--device-edge)) 100%);
     box-shadow: inset 0 -1px 0 hsl(var(--foreground) / 0.08);
   }
@@ -233,9 +233,17 @@ All colors MUST be HSL.
     @apply -right-[0.24rem] top-40 h-20 w-1;
   }
 
+  .feed-shell {
+    @apply relative h-full;
+  }
+
   .phone-topbar {
     @apply flex items-center justify-between rounded-[1.5rem] border border-border/70 px-4 pb-3 pt-8 backdrop-blur;
     background-color: hsl(var(--panel) / 0.8);
+  }
+
+  .phone-topbar-overlay {
+    @apply absolute inset-x-3 top-3 z-20;
   }
 
   .topbar-time {
@@ -254,31 +262,102 @@ All colors MUST be HSL.
     @apply h-4 w-4 text-muted-foreground;
   }
 
-  .video-panel {
-    @apply flex-1 overflow-hidden rounded-[2.2rem] border border-transparent p-5 shadow-soft;
+  .feed-scroll {
+    @apply relative h-full snap-y snap-mandatory overflow-y-auto overscroll-contain scroll-smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .feed-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .feed-item {
+    @apply relative h-full snap-start;
+  }
+
+  .feed-media {
+    @apply relative h-full overflow-hidden;
+  }
+
+  .feed-gradient {
+    @apply absolute inset-0;
+    background: linear-gradient(165deg, hsl(var(--video-start)) 0%, hsl(var(--video-mid)) 52%, hsl(var(--video-end)) 100%);
+  }
+
+  .feed-item:nth-child(2) .feed-gradient {
+    background: linear-gradient(165deg, hsl(var(--video-start-alt)) 0%, hsl(var(--video-mid-alt)) 52%, hsl(var(--video-end-alt)) 100%);
+  }
+
+  .feed-item:nth-child(3) .feed-gradient {
+    background: linear-gradient(165deg, hsl(var(--video-start-third)) 0%, hsl(var(--video-mid-third)) 52%, hsl(var(--video-end-third)) 100%);
+  }
+
+  .feed-video {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+
+  .feed-video-hidden {
+    opacity: 0;
+  }
+
+  .feed-shade {
+    @apply absolute inset-0;
     background:
-      linear-gradient(165deg, hsl(var(--video-start)) 0%, hsl(var(--video-mid)) 52%, hsl(var(--video-end)) 100%);
-    min-height: 0;
+      linear-gradient(180deg, hsl(var(--foreground) / 0.18) 0%, transparent 20%, transparent 55%, hsl(var(--foreground) / 0.6) 100%),
+      linear-gradient(0deg, hsl(var(--foreground) / 0.26) 0%, transparent 35%);
+  }
+
+  .feed-fallback {
+    @apply absolute inset-0 z-10 flex flex-col items-center justify-center px-8 text-center;
+  }
+
+  .feed-fallback-eyebrow {
+    @apply mb-3 rounded-full border border-card/40 bg-card/20 px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.28em] text-primary-foreground backdrop-blur;
+  }
+
+  .feed-fallback-title {
+    @apply text-4xl text-primary-foreground;
+  }
+
+  .feed-fallback-copy {
+    @apply mt-3 max-w-xs text-sm leading-6 text-primary-foreground/80;
+  }
+
+  .feed-meta {
+    @apply absolute inset-x-0 bottom-0 z-20 flex flex-col gap-4 px-5 pb-28 pt-24;
   }
 
   .video-badge {
-    @apply inline-flex w-fit items-center gap-2 rounded-full border border-foreground/10 bg-card/65 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] text-foreground backdrop-blur;
+    @apply inline-flex w-fit items-center gap-2 rounded-full border border-card/30 bg-card/20 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] text-primary-foreground backdrop-blur;
   }
 
   .video-badge-icon {
     @apply h-3.5 w-3.5;
   }
 
-  .video-copy {
-    @apply mt-auto space-y-2;
+  .feed-copy {
+    @apply space-y-3;
   }
 
-  .video-kicker {
-    @apply text-xs font-medium uppercase tracking-[0.26em] text-foreground/70;
+  .feed-heading-row {
+    @apply flex items-end justify-between gap-3;
   }
 
-  .video-title {
-    @apply text-4xl leading-none text-foreground md:text-5xl;
+  .feed-founder {
+    @apply text-3xl text-primary-foreground;
+  }
+
+  .feed-startup {
+    @apply text-sm font-medium uppercase tracking-[0.22em] text-primary-foreground/70;
+  }
+
+  .feed-caption {
+    @apply max-w-[16rem] text-sm leading-6 text-primary-foreground/88;
+  }
+
+  .deck-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-card/30 bg-card/20 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] text-primary-foreground backdrop-blur transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5;
   }
 
   .phone-navbar {
@@ -286,11 +365,11 @@ All colors MUST be HSL.
     background-color: hsl(var(--panel) / 0.88);
   }
 
-  .nav-pill {
-    @apply inline-flex h-12 items-center justify-center rounded-[1.15rem] border border-transparent bg-secondary/70 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5 motion-safe:hover:bg-card;
+  .phone-navbar-overlay {
+    @apply absolute inset-x-3 bottom-3 z-20;
   }
 
-  .shadow-soft {
-    box-shadow: 0 12px 36px -24px hsl(var(--shadow-soft) / 0.25);
+  .nav-pill {
+    @apply inline-flex h-12 items-center justify-center rounded-[1.15rem] border border-transparent bg-secondary/70 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5 motion-safe:hover:bg-card;
   }
 }
