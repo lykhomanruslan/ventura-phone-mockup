@@ -313,7 +313,9 @@ All colors MUST be HSL.
   }
 
   .feed-fallback-eyebrow {
-    @apply mb-3 rounded-full border border-card/40 bg-card/20 px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.28em] text-primary-foreground backdrop-blur;
+    @apply mb-3 rounded-full border bg-card/20 px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.28em] backdrop-blur;
+    border-color: hsl(var(--card) / 0.4);
+    color: hsl(var(--primary-foreground));
   }
 
   .feed-fallback-title {
@@ -321,7 +323,8 @@ All colors MUST be HSL.
   }
 
   .feed-fallback-copy {
-    @apply mt-3 max-w-xs text-sm leading-6 text-primary-foreground/80;
+    @apply mt-3 max-w-xs text-sm leading-6;
+    color: hsl(var(--primary-foreground) / 0.8);
   }
 
   .feed-meta {
@@ -329,7 +332,9 @@ All colors MUST be HSL.
   }
 
   .video-badge {
-    @apply inline-flex w-fit items-center gap-2 rounded-full border border-card/30 bg-card/20 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] text-primary-foreground backdrop-blur;
+    @apply inline-flex w-fit items-center gap-2 rounded-full border bg-card/20 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] backdrop-blur;
+    border-color: hsl(var(--card) / 0.3);
+    color: hsl(var(--primary-foreground));
   }
 
   .video-badge-icon {
@@ -349,15 +354,19 @@ All colors MUST be HSL.
   }
 
   .feed-startup {
-    @apply text-sm font-medium uppercase tracking-[0.22em] text-primary-foreground/70;
+    @apply text-sm font-medium uppercase tracking-[0.22em];
+    color: hsl(var(--primary-foreground) / 0.7);
   }
 
   .feed-caption {
-    @apply max-w-[16rem] text-sm leading-6 text-primary-foreground/88;
+    @apply max-w-[16rem] text-sm leading-6;
+    color: hsl(var(--primary-foreground) / 0.88);
   }
 
   .deck-pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-card/30 bg-card/20 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] text-primary-foreground backdrop-blur transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5;
+    @apply inline-flex items-center gap-2 rounded-full border bg-card/20 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] backdrop-blur transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5;
+    border-color: hsl(var(--card) / 0.3);
+    color: hsl(var(--primary-foreground));
   }
 
   .phone-navbar {
