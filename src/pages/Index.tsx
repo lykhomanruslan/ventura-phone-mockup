@@ -30,7 +30,7 @@ const feedItems = [
     likeCount: 124,
     starterComments: ["Love how clear the problem framing is.", "Would absolutely want the full deck."],
     videoSrc: "/videos/1.mp4",
-    deckPdfSrc: "/decks/1.pdf",
+    deckPdfSrc: "/decks/deck1.pdf",
   },
   {
     id: "pitch-2",
@@ -42,7 +42,7 @@ const feedItems = [
     likeCount: 86,
     starterComments: ["This feels urgent and useful.", "The patient journey angle is strong."],
     videoSrc: "/videos/2.mp4",
-    deckPdfSrc: "/decks/2.pdf",
+    deckPdfSrc: "/decks/deck2.pdf",
   },
   {
     id: "pitch-3",
@@ -54,7 +54,7 @@ const feedItems = [
     likeCount: 203,
     starterComments: ["Ops people will get this instantly.", "Great wedge for mid-market teams."],
     videoSrc: "/videos/3.mp4",
-    deckPdfSrc: "/decks/3.pdf",
+    deckPdfSrc: "/decks/deck3.pdf",
   },
 ] as const;
 
@@ -66,8 +66,55 @@ const navItems = [
   { id: "Profile", label: "Profile", icon: UserRound },
 ] as const;
 
+const inboxMessages = [
+  {
+    id: "msg-1",
+    name: "Avery Kim",
+    snippet: "Loved the Fluxnote storytelling — can we chat traction?",
+    conversation: [
+      { from: "them", text: "Loved the Fluxnote storytelling — can we chat traction?" },
+      { from: "you", text: "Absolutely. We crossed 1.8k weekly active teams this month." },
+      { from: "them", text: "That’s compelling. Send the latest deck when ready." },
+    ],
+  },
+  {
+    id: "msg-2",
+    name: "Jordan Lee",
+    snippet: "Cinder Health feels timely. Curious about pilots.",
+    conversation: [
+      { from: "them", text: "Cinder Health feels timely. Curious about pilots." },
+      { from: "you", text: "We have 4 active pilots with regional clinic groups." },
+      { from: "them", text: "Nice. Would love a deeper product walkthrough." },
+    ],
+  },
+  {
+    id: "msg-3",
+    name: "Priya Nair",
+    snippet: "Parcel OS is sharp. Margin controls are a big unlock.",
+    conversation: [
+      { from: "them", text: "Parcel OS is sharp. Margin controls are a big unlock." },
+      { from: "you", text: "Thanks — dispatch teams use it to compare every route decision live." },
+      { from: "them", text: "Makes sense. Keep me posted on the fundraise timeline." },
+    ],
+  },
+] as const;
+
+const profileData = {
+  founderName: "Maya Chen",
+  role: "Founder & CEO",
+  company: "Fluxnote",
+  bio: "Building the memory layer for high-velocity product teams — from messy meetings to sharp decisions.",
+  location: "San Francisco, CA",
+  myPitches: [
+    { id: "mp-1", title: "Pitch Video 1", stage: "Live", focus: "Product story" },
+    { id: "mp-2", title: "Pitch Video 2", stage: "Draft", focus: "GTM motion" },
+    { id: "mp-3", title: "Pitch Video 3", stage: "Queued", focus: "Fundraising update" },
+  ],
+} as const;
+
 type NavTab = (typeof navItems)[number]["id"];
 type FeedItem = (typeof feedItems)[number];
+type InboxMessage = (typeof inboxMessages)[number];
 
 const LIKED_STORAGE_KEY = "pitch-feed-liked";
 const SAVED_STORAGE_KEY = "pitch-feed-saved";
@@ -86,11 +133,18 @@ const Index = () => {
   const [likeCounts, setLikeCounts] = useState<Record<string, number>>(starterLikeCounts);
   const [commentsByVideo, setCommentsByVideo] = useState<Record<string, string[]>>(starterComments);
   const [activeCommentVideoId, setActiveCommentVideoId] = useState<string | null>(null);
+  const [activeDeck, setActiveDeck] = useState<{ title: string; src: string } | null>(null);
+  const [selectedMessageId, setSelectedMessageId] = useState<string>(inboxMessages[0].id);
   const [commentInput, setCommentInput] = useState("");
 
   const activeCommentVideo = useMemo(
     () => feedItems.find((item) => item.id === activeCommentVideoId) ?? null,
     [activeCommentVideoId],
+  );
+
+  const selectedMessage = useMemo<InboxMessage | null>(
+    () => inboxMessages.find((message) => message.id === selectedMessageId) ?? null,
+    [selectedMessageId],
   );
 
   useEffect(() => {
@@ -113,7 +167,6 @@ const Index = () => {
 
   useEffect(() => {
     const timer = window.setTimeout(() => setFeedbackMessage(""), 1600);
-
     return () => window.clearTimeout(timer);
   }, [feedbackMessage]);
 
@@ -138,17 +191,19 @@ const Index = () => {
   }, [commentsByVideo]);
 
   useEffect(() => {
-    if (!activeCommentVideoId) return;
-
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveCommentVideoId(null);
+        setActiveDeck(null);
+        if (activeTab === "Inbox" || activeTab === "Profile") {
+          setActiveTab("Home");
+        }
       }
     };
 
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, [activeCommentVideoId]);
+  }, [activeTab]);
 
   const handleVideoError = (id: string) => {
     setFailedVideos((current) => (current[id] ? current : { ...current, [id]: true }));
@@ -157,14 +212,26 @@ const Index = () => {
   const handleNavClick = (tab: NavTab) => {
     setActiveTab(tab);
     setFeedbackMessage(`${tab} opened`);
+
+    if (tab === "Inbox") {
+      setSelectedMessageId(inboxMessages[0].id);
+    }
   };
 
   const handleTopIconClick = (index: number) => {
     setFeedbackMessage(`Top action ${index + 1} tapped`);
   };
 
-  const handleDeckClick = (startupName: string) => {
-    setFeedbackMessage(`${startupName} deck coming soon`);
+  const handleDeckOpen = (item: FeedItem) => {
+    setActiveDeck({
+      title: `${item.startupName} deck`,
+      src: item.deckPdfSrc,
+    });
+    setFeedbackMessage(`${item.startupName} deck opened`);
+  };
+
+  const handleClosePanels = () => {
+    setActiveTab("Home");
   };
 
   const handleLikeToggle = (item: FeedItem) => {
@@ -375,7 +442,7 @@ const Index = () => {
 
                               <button
                                 className="deck-pill"
-                                onClick={() => handleDeckClick(item.startupName)}
+                                onClick={() => handleDeckOpen(item)}
                                 type="button"
                                 aria-label={`Open ${item.startupName} deck`}
                               >
@@ -408,6 +475,119 @@ const Index = () => {
                     );
                   })}
                 </nav>
+
+                {activeTab === "Inbox" ? (
+                  <div className="utility-panel-overlay" role="dialog" aria-modal="true" aria-labelledby="inbox-panel-title" onClick={handleClosePanels}>
+                    <div className="utility-panel" onClick={(event) => event.stopPropagation()}>
+                      <div className="utility-panel-header">
+                        <div>
+                          <p className="utility-panel-kicker">Inbox</p>
+                          <h2 className="utility-panel-title" id="inbox-panel-title">Messages</h2>
+                        </div>
+                        <button className="panel-close-button" onClick={handleClosePanels} type="button" aria-label="Close inbox">
+                          <X className="panel-close-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className="message-list" aria-label="Message list">
+                        {inboxMessages.map((message) => {
+                          const isSelected = selectedMessageId === message.id;
+                          return (
+                            <button
+                              className={isSelected ? "message-pill message-pill-active" : "message-pill"}
+                              key={message.id}
+                              onClick={() => setSelectedMessageId(message.id)}
+                              type="button"
+                              aria-pressed={isSelected}
+                            >
+                              <span className="message-pill-name">{message.name}</span>
+                              <span className="message-pill-snippet">{message.snippet}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {selectedMessage ? (
+                        <div className="conversation-panel">
+                          <div className="conversation-header">
+                            <p className="conversation-name">{selectedMessage.name}</p>
+                            <p className="conversation-subtitle">Simple conversation view</p>
+                          </div>
+                          <div className="conversation-thread">
+                            {selectedMessage.conversation.map((entry, index) => (
+                              <div className={entry.from === "you" ? "message-bubble message-bubble-self" : "message-bubble"} key={`${selectedMessage.id}-${index}`}>
+                                {entry.text}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : null}
+
+                {activeTab === "Profile" ? (
+                  <div className="utility-panel-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-panel-title" onClick={handleClosePanels}>
+                    <div className="utility-panel" onClick={(event) => event.stopPropagation()}>
+                      <div className="utility-panel-header">
+                        <div>
+                          <p className="utility-panel-kicker">Profile</p>
+                          <h2 className="utility-panel-title" id="profile-panel-title">Founder profile</h2>
+                        </div>
+                        <button className="panel-close-button" onClick={handleClosePanels} type="button" aria-label="Close profile">
+                          <X className="panel-close-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className="profile-card">
+                        <p className="profile-eyebrow">{profileData.company}</p>
+                        <h3 className="profile-name">{profileData.founderName}</h3>
+                        <p className="profile-role">{profileData.role}</p>
+                        <p className="profile-bio">{profileData.bio}</p>
+                        <p className="profile-location">{profileData.location}</p>
+                      </div>
+
+                      <div className="pitch-stack">
+                        <div className="pitch-stack-header">
+                          <p className="utility-panel-kicker">My pitches</p>
+                        </div>
+                        {profileData.myPitches.map((pitch) => (
+                          <div className="pitch-card" key={pitch.id}>
+                            <div>
+                              <p className="pitch-title">{pitch.title}</p>
+                              <p className="pitch-focus">{pitch.focus}</p>
+                            </div>
+                            <span className="pitch-stage">{pitch.stage}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {activeDeck ? (
+                  <div className="deck-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deck-modal-title" onClick={() => setActiveDeck(null)}>
+                    <div className="deck-modal" onClick={(event) => event.stopPropagation()}>
+                      <div className="utility-panel-header">
+                        <div>
+                          <p className="utility-panel-kicker">Deck viewer</p>
+                          <h2 className="utility-panel-title" id="deck-modal-title">{activeDeck.title}</h2>
+                        </div>
+                        <button className="panel-close-button" onClick={() => setActiveDeck(null)} type="button" aria-label="Close deck viewer">
+                          <X className="panel-close-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className="deck-frame-wrap">
+                        <iframe className="deck-frame" src={activeDeck.src} title={activeDeck.title} />
+                      </div>
+
+                      <a className="deck-link" href={activeDeck.src} target="_blank" rel="noreferrer">
+                        Open PDF in new tab
+                      </a>
+                    </div>
+                  </div>
+                ) : null}
 
                 {activeCommentVideo ? (
                   <div className="comment-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="comment-modal-title" onClick={handleCloseComments}>
