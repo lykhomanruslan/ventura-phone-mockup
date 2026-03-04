@@ -1,25 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BatteryFull,
+  Bookmark,
+  CirclePlus,
   Clapperboard,
   Compass,
-  FileText,
-  House,
+  Heart,
+  Inbox,
+  MessageCircle,
   Search,
+  Send,
   Signal,
-  SquareUserRound,
+  UserRound,
   Wifi,
 } from "lucide-react";
 
 const topIcons = [Search, Signal, Wifi, BatteryFull];
-const bottomIcons = [House, Compass, Clapperboard, SquareUserRound];
 
 const feedItems = [
   {
     id: "pitch-1",
     founderName: "Maya Chen",
     startupName: "Fluxnote",
+    handle: "@fluxnote.ai",
     caption: "AI meeting memory that turns loose conversations into searchable product decisions.",
+    tags: ["#agentic-ai", "#founder-demo", "#productivity"],
     videoSrc: "/videos/1.mp4",
     deckPdfSrc: "/decks/1.pdf",
   },
@@ -27,7 +32,9 @@ const feedItems = [
     id: "pitch-2",
     founderName: "Daniel Brooks",
     startupName: "Cinder Health",
+    handle: "@cinder.health",
     caption: "A patient follow-up layer that closes care gaps with personalized post-visit flows.",
+    tags: ["#healthtech", "#care-ops", "#seed"],
     videoSrc: "/videos/2.mp4",
     deckPdfSrc: "/decks/2.pdf",
   },
@@ -35,17 +42,59 @@ const feedItems = [
     id: "pitch-3",
     founderName: "Amara Singh",
     startupName: "Parcel OS",
+    handle: "@parcel.os",
     caption: "One command center for modern logistics teams balancing cost, speed, and margin.",
+    tags: ["#logistics", "#b2b-saas", "#ops"],
     videoSrc: "/videos/3.mp4",
     deckPdfSrc: "/decks/3.pdf",
   },
-];
+] as const;
+
+const navItems = [
+  { id: "Home", label: "Home", icon: Clapperboard },
+  { id: "Discover", label: "Discover", icon: Compass },
+  { id: "Post", label: "Post", icon: CirclePlus },
+  { id: "Inbox", label: "Inbox", icon: Inbox },
+  { id: "Profile", label: "Profile", icon: UserRound },
+] as const;
+
+const actionItems = [
+  { id: "Like", label: "Like", icon: Heart },
+  { id: "Comment", label: "Comment", icon: MessageCircle },
+  { id: "Share", label: "Share", icon: Send },
+  { id: "Save", label: "Save", icon: Bookmark },
+] as const;
 
 const Index = () => {
   const [failedVideos, setFailedVideos] = useState<Record<string, boolean>>({});
+  const [activeTab, setActiveTab] = useState<(typeof navItems)[number]["id"]>("Home");
+  const [feedbackMessage, setFeedbackMessage] = useState("Home opened");
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setFeedbackMessage(""), 1600);
+
+    return () => window.clearTimeout(timer);
+  }, [feedbackMessage]);
 
   const handleVideoError = (id: string) => {
     setFailedVideos((current) => (current[id] ? current : { ...current, [id]: true }));
+  };
+
+  const handleNavClick = (tab: (typeof navItems)[number]["id"]) => {
+    setActiveTab(tab);
+    setFeedbackMessage(`${tab} opened`);
+  };
+
+  const handleActionClick = (action: (typeof actionItems)[number]["id"], startupName: string) => {
+    setFeedbackMessage(`${action} tapped on ${startupName}`);
+  };
+
+  const handleTopIconClick = (index: number) => {
+    setFeedbackMessage(`Top action ${index + 1} tapped`);
+  };
+
+  const handleDeckClick = (startupName: string) => {
+    setFeedbackMessage(`${startupName} deck coming soon`);
   };
 
   return (
@@ -69,12 +118,24 @@ const Index = () => {
                   <span className="topbar-time">9:41</span>
                   <div className="icon-row">
                     {topIcons.map((Icon, index) => (
-                      <span className="icon-chip" key={index}>
+                      <button
+                        className="icon-chip icon-chip-button"
+                        key={index}
+                        onClick={() => handleTopIconClick(index)}
+                        type="button"
+                        aria-label={`Top action ${index + 1}`}
+                      >
                         <Icon className="phone-icon" aria-hidden="true" />
-                      </span>
+                      </button>
                     ))}
                   </div>
                 </header>
+
+                {feedbackMessage ? (
+                  <div className="feedback-pill" role="status" aria-live="polite">
+                    {feedbackMessage}
+                  </div>
+                ) : null}
 
                 <div className="feed-scroll" aria-label="Founder pitch feed">
                   {feedItems.map((item) => {
@@ -104,26 +165,54 @@ const Index = () => {
                             </div>
                           )}
 
+                          <div className="feed-actions" aria-label="Video actions">
+                            {actionItems.map(({ id, label, icon: Icon }) => (
+                              <button
+                                className="action-pill"
+                                key={`${item.id}-${id}`}
+                                onClick={() => handleActionClick(id, item.startupName)}
+                                type="button"
+                                aria-label={`${label} ${item.startupName}`}
+                              >
+                                <Icon className="action-icon" aria-hidden="true" />
+                                <span className="action-label">{label}</span>
+                              </button>
+                            ))}
+                          </div>
+
                           <div className="feed-meta">
                             <div className="video-badge">
                               <Clapperboard className="video-badge-icon" aria-hidden="true" />
                               <span>Founder reel</span>
                             </div>
 
-                            <div className="feed-copy">
-                              <div className="feed-heading-row">
+                            <div className="feed-bottom-row">
+                              <div className="feed-copy">
                                 <div>
+                                  <p className="feed-handle">{item.handle}</p>
                                   <p className="feed-founder">{item.founderName}</p>
                                   <p className="feed-startup">{item.startupName}</p>
                                 </div>
 
-                                <a className="deck-pill" href={item.deckPdfSrc} target="_blank" rel="noreferrer">
-                                  <FileText className="video-badge-icon" aria-hidden="true" />
-                                  <span>Deck</span>
-                                </a>
+                                <p className="feed-caption">{item.caption}</p>
+
+                                <div className="tag-row" aria-label="Video tags">
+                                  {item.tags.map((tag) => (
+                                    <span className="tag-pill" key={tag}>
+                                      {tag}
+                                    </span>
+                                  ))}
+                                </div>
                               </div>
 
-                              <p className="feed-caption">{item.caption}</p>
+                              <button
+                                className="deck-pill"
+                                onClick={() => handleDeckClick(item.startupName)}
+                                type="button"
+                                aria-label={`Open ${item.startupName} deck`}
+                              >
+                                <span>DECK</span>
+                              </button>
                             </div>
                           </div>
                         </div>
@@ -132,12 +221,24 @@ const Index = () => {
                   })}
                 </div>
 
-                <nav className="phone-navbar phone-navbar-overlay" aria-label="Bottom navigation placeholder">
-                  {bottomIcons.map((Icon, index) => (
-                    <button className="nav-pill" key={index} type="button" aria-label={`Navigation placeholder ${index + 1}`}>
-                      <Icon className="phone-icon" aria-hidden="true" />
-                    </button>
-                  ))}
+                <nav className="phone-navbar phone-navbar-overlay" aria-label="Bottom navigation">
+                  {navItems.map(({ id, label, icon: Icon }) => {
+                    const isActive = activeTab === id;
+
+                    return (
+                      <button
+                        className={isActive ? "nav-pill nav-pill-active" : "nav-pill"}
+                        key={id}
+                        onClick={() => handleNavClick(id)}
+                        type="button"
+                        aria-label={label}
+                        aria-pressed={isActive}
+                      >
+                        <Icon className="phone-icon nav-icon" aria-hidden="true" />
+                        <span className="nav-text">{label}</span>
+                      </button>
+                    );
+                  })}
                 </nav>
               </div>
             </div>
