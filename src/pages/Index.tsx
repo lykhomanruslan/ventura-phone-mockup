@@ -16,45 +16,51 @@ import {
   Wifi,
   X,
 } from "lucide-react";
+import videoSlide1 from "@/assets/video_slide_1.mp4";
+import videoSlide2 from "@/assets/video_slide_2.mp4";
+import videoSlide3 from "@/assets/video_slide_3.mp4";
+import refillrouteDeckPdf from "@/assets/refillroute_pitch_deck.pdf";
+import invoiceguardDeckPdf from "@/assets/invoiceguard_pitch_deck.pdf";
+import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
 
 const topIcons = [Search, Signal, Wifi, BatteryFull];
 
-const feedItems = [
+const feed = [
   {
     id: "pitch-1",
     founderName: "Maya Chen",
-    startupName: "Fluxnote",
-    handle: "@fluxnote.ai",
-    caption: "AI meeting memory that turns loose conversations into searchable product decisions.",
-    tags: ["#agentic-ai", "#founder-demo", "#productivity"],
+    startupName: "RefillRoute",
+    handle: "@refillroute",
+    caption: "Route planning and refill operations for field teams that need faster stops and tighter margins.",
+    tags: ["#logistics", "#field-ops", "#efficiency"],
     likeCount: 124,
-    starterComments: ["Love how clear the problem framing is.", "Would absolutely want the full deck."],
-    videoSrc: "/videos/1.mp4",
-    deckPdfSrc: "/decks/deck1.pdf",
+    starterComments: ["Love how clear the route optimization story is.", "Would like to see the full deck."],
+    videoSrc: videoSlide1,
+    deckPdfSrc: refillrouteDeckPdf,
   },
   {
     id: "pitch-2",
     founderName: "Daniel Brooks",
-    startupName: "Cinder Health",
-    handle: "@cinder.health",
-    caption: "A patient follow-up layer that closes care gaps with personalized post-visit flows.",
-    tags: ["#healthtech", "#care-ops", "#seed"],
+    startupName: "InvoiceGuard",
+    handle: "@invoiceguard",
+    caption: "Catching billing errors before they leak margin across finance, AP, and vendor workflows.",
+    tags: ["#fintech", "#ap-automation", "#b2b-saas"],
     likeCount: 86,
-    starterComments: ["This feels urgent and useful.", "The patient journey angle is strong."],
-    videoSrc: "/videos/2.mp4",
-    deckPdfSrc: "/decks/deck2.pdf",
+    starterComments: ["Strong problem setup.", "This feels like a very sellable wedge."],
+    videoSrc: videoSlide2,
+    deckPdfSrc: invoiceguardDeckPdf,
   },
   {
     id: "pitch-3",
     founderName: "Amara Singh",
-    startupName: "Parcel OS",
-    handle: "@parcel.os",
-    caption: "One command center for modern logistics teams balancing cost, speed, and margin.",
-    tags: ["#logistics", "#b2b-saas", "#ops"],
+    startupName: "PlantPulse",
+    handle: "@plantpulse",
+    caption: "Operational visibility for plant teams tracking throughput, downtime, and performance in one place.",
+    tags: ["#industrial", "#operations", "#analytics"],
     likeCount: 203,
-    starterComments: ["Ops people will get this instantly.", "Great wedge for mid-market teams."],
-    videoSrc: "/videos/3.mp4",
-    deckPdfSrc: "/decks/deck3.pdf",
+    starterComments: ["Clear value prop for operators.", "Would absolutely open this deck."],
+    videoSrc: videoSlide3,
+    deckPdfSrc: plantpulseDeckPdf,
   },
 ] as const;
 
@@ -113,7 +119,7 @@ const profileData = {
 } as const;
 
 type NavTab = (typeof navItems)[number]["id"];
-type FeedItem = (typeof feedItems)[number];
+type FeedItem = (typeof feed)[number];
 type InboxMessage = (typeof inboxMessages)[number];
 
 const LIKED_STORAGE_KEY = "pitch-feed-liked";
@@ -121,8 +127,8 @@ const SAVED_STORAGE_KEY = "pitch-feed-saved";
 const LIKE_COUNTS_STORAGE_KEY = "pitch-feed-like-counts";
 const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
 
-const starterLikeCounts = Object.fromEntries(feedItems.map((item) => [item.id, item.likeCount]));
-const starterComments = Object.fromEntries(feedItems.map((item) => [item.id, [...item.starterComments]]));
+const starterLikeCounts = Object.fromEntries(feed.map((item) => [item.id, item.likeCount]));
+const starterComments = Object.fromEntries(feed.map((item) => [item.id, [...item.starterComments]]));
 
 const Index = () => {
   const [failedVideos, setFailedVideos] = useState<Record<string, boolean>>({});
@@ -138,7 +144,7 @@ const Index = () => {
   const [commentInput, setCommentInput] = useState("");
 
   const activeCommentVideo = useMemo(
-    () => feedItems.find((item) => item.id === activeCommentVideoId) ?? null,
+    () => feed.find((item) => item.id === activeCommentVideoId) ?? null,
     [activeCommentVideoId],
   );
 
@@ -339,7 +345,7 @@ const Index = () => {
                 ) : null}
 
                 <div className="feed-scroll" aria-label="Founder pitch feed">
-                  {feedItems.map((item) => {
+                  {feed.map((item) => {
                     const videoFailed = failedVideos[item.id];
                     const isLiked = Boolean(likedVideos[item.id]);
                     const isSaved = Boolean(savedVideos[item.id]);
