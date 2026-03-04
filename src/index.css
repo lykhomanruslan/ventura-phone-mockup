@@ -1,88 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
 All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 42 33% 98%;
+    --foreground: 212 26% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 212 26% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 212 26% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 218 44% 18%;
+    --primary-foreground: 44 47% 97%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 35 43% 94%;
+    --secondary-foreground: 214 22% 23%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 34 34% 92%;
+    --muted-foreground: 214 16% 43%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 194 66% 58%;
+    --accent-foreground: 214 30% 13%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 32 25% 87%;
+    --input: 32 25% 87%;
+    --ring: 194 66% 58%;
 
-    --radius: 0.5rem;
+    --radius: 1.75rem;
+
+    --page-sheen: 42 40% 96%;
+    --panel: 0 0% 100%;
+    --device: 220 12% 14%;
+    --device-edge: 220 12% 24%;
+    --screen: 36 57% 97%;
+    --screen-border: 36 32% 88%;
+    --video-start: 199 76% 88%;
+    --video-mid: 33 78% 86%;
+    --video-end: 14 80% 83%;
+    --glow: 190 81% 74%;
+    --shadow-soft: 212 45% 22%;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 218 35% 10%;
+    --foreground: 40 30% 96%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 220 24% 12%;
+    --card-foreground: 40 30% 96%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 24% 12%;
+    --popover-foreground: 40 30% 96%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 40 30% 96%;
+    --primary-foreground: 218 35% 10%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 220 18% 18%;
+    --secondary-foreground: 40 30% 96%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 220 18% 18%;
+    --muted-foreground: 215 14% 72%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 194 66% 58%;
+    --accent-foreground: 218 35% 10%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 220 18% 22%;
+    --input: 220 18% 22%;
+    --ring: 194 66% 58%;
+
+    --page-sheen: 220 18% 14%;
+    --panel: 220 20% 12%;
+    --device: 220 10% 12%;
+    --device-edge: 220 10% 22%;
+    --screen: 220 20% 15%;
+    --screen-border: 220 16% 24%;
+    --video-start: 199 48% 30%;
+    --video-mid: 34 50% 29%;
+    --video-end: 14 54% 28%;
+    --glow: 190 72% 42%;
+    --shadow-soft: 220 70% 4%;
+
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -99,7 +119,185 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: "DM Sans", sans-serif;
+    background-image:
+      radial-gradient(circle at top left, hsl(var(--page-sheen)) 0%, transparent 34%),
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--secondary)) 100%);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply relative min-h-screen overflow-hidden;
+  }
+
+  .content-wrap {
+    @apply container relative flex min-h-screen flex-col items-center justify-center gap-10 py-10 md:gap-14 md:py-16;
+  }
+
+  .intro-copy {
+    @apply relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-4 text-center;
+  }
+
+  .eyebrow {
+    @apply rounded-full border border-border bg-card/70 px-4 py-2 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground shadow-soft;
+  }
+
+  .hero-title {
+    @apply max-w-4xl text-balance text-5xl text-foreground md:text-6xl;
+  }
+
+  .hero-description {
+    @apply max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg;
+  }
+
+  .ambient-orb {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
+    background: radial-gradient(circle, hsl(var(--glow) / 0.28) 0%, transparent 68%);
+  }
+
+  .ambient-orb-left {
+    @apply left-[-6rem] top-[10vh] h-64 w-64 md:h-96 md:w-96;
+  }
+
+  .ambient-orb-right {
+    @apply bottom-[8vh] right-[-4rem] h-72 w-72 md:h-[28rem] md:w-[28rem];
+  }
+
+  .phone-stage {
+    @apply relative flex w-full justify-center;
+  }
+
+  .phone-glow {
+    @apply absolute left-1/2 top-1/2 h-[78vh] max-h-[46rem] w-[20rem] max-w-[75vw] -translate-x-1/2 -translate-y-1/2 rounded-[3rem] blur-3xl;
+    background: radial-gradient(circle, hsl(var(--glow) / 0.34) 0%, transparent 68%);
+  }
+
+  .phone-device {
+    @apply relative z-10 flex h-[80vh] max-h-[48rem] w-[min(22rem,88vw)] rounded-[3.2rem] border border-transparent p-[0.55rem] shadow-device transition-transform duration-500 ease-out motion-safe:animate-phone-float;
+    background:
+      linear-gradient(145deg, hsl(var(--device-edge)) 0%, hsl(var(--device)) 22%, hsl(var(--device-edge)) 60%, hsl(var(--device)) 100%);
+  }
+
+  .phone-device:hover {
+    @apply motion-safe:-translate-y-1;
+  }
+
+  .phone-screen {
+    @apply relative flex h-full w-full flex-col overflow-hidden rounded-[2.7rem] border border-screen-border bg-card p-3;
+    background:
+      linear-gradient(180deg, hsl(var(--screen)) 0%, hsl(var(--card)) 100%);
+  }
+
+  .phone-notch {
+    @apply absolute left-1/2 top-[0.95rem] z-20 h-7 w-[40%] -translate-x-1/2 rounded-b-[1.2rem] rounded-t-[1rem];
+    background: linear-gradient(180deg, hsl(var(--device)) 0%, hsl(var(--device-edge)) 100%);
+    box-shadow: inset 0 -1px 0 hsl(var(--foreground) / 0.08);
+  }
+
+  .phone-side-button,
+  .phone-power-button {
+    @apply absolute rounded-full;
+    background: linear-gradient(180deg, hsl(var(--device-edge)) 0%, hsl(var(--device)) 100%);
+  }
+
+  .phone-side-button {
+    @apply -left-[0.24rem] w-1;
+  }
+
+  .phone-side-button-top {
+    @apply top-32 h-12;
+  }
+
+  .phone-side-button-bottom {
+    @apply top-48 h-16;
+  }
+
+  .phone-power-button {
+    @apply -right-[0.24rem] top-40 h-20 w-1;
+  }
+
+  .phone-topbar {
+    @apply flex items-center justify-between rounded-[1.5rem] border border-border/70 bg-panel/80 px-4 pb-3 pt-8 backdrop-blur;
+  }
+
+  .topbar-time {
+    @apply text-sm font-medium tracking-[0.24em] text-foreground;
+  }
+
+  .icon-row {
+    @apply flex items-center gap-2;
+  }
+
+  .icon-chip {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/70 bg-secondary/70;
+  }
+
+  .phone-icon {
+    @apply h-4 w-4 text-muted-foreground;
+  }
+
+  .video-panel {
+    @apply my-3 flex flex-1 flex-col justify-between overflow-hidden rounded-[2.2rem] border border-transparent p-5 shadow-soft;
+    background:
+      linear-gradient(165deg, hsl(var(--video-start)) 0%, hsl(var(--video-mid)) 52%, hsl(var(--video-end)) 100%);
+    aspect-ratio: 9 / 16;
+    min-height: 0;
+  }
+
+  .video-badge {
+    @apply inline-flex w-fit items-center gap-2 rounded-full border border-foreground/10 bg-card/65 px-3 py-2 text-xs font-medium uppercase tracking-[0.24em] text-foreground backdrop-blur;
+  }
+
+  .video-badge-icon {
+    @apply h-3.5 w-3.5;
+  }
+
+  .video-copy {
+    @apply mt-auto space-y-2;
+  }
+
+  .video-kicker {
+    @apply text-xs font-medium uppercase tracking-[0.26em] text-foreground/70;
+  }
+
+  .video-title {
+    @apply text-4xl leading-none text-foreground md:text-5xl;
+  }
+
+  .phone-navbar {
+    @apply grid grid-cols-4 gap-2 rounded-[1.7rem] border border-border/70 bg-panel/88 p-2 backdrop-blur;
+  }
+
+  .nav-pill {
+    @apply inline-flex h-12 items-center justify-center rounded-[1.15rem] border border-transparent bg-secondary/70 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5 motion-safe:hover:bg-card;
+  }
+
+  .shadow-soft {
+    box-shadow: 0 12px 36px -24px hsl(var(--shadow-soft) / 0.25);
+  }
+
+  .bg-panel\/80,
+  .bg-panel\/88 {
+    background-color: hsl(var(--panel) / 0.8);
+  }
+
+  .bg-panel\/88 {
+    background-color: hsl(var(--panel) / 0.88);
   }
 }
