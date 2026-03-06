@@ -339,6 +339,12 @@ const Index = () => {
       setShowFilterSheet(true);
       return;
     }
+    if (index === 2) {
+      // Open investor menu for current visible pitch
+      const currentId = filteredFeed[0]?.id;
+      if (currentId) setInvestorMenuId(currentId);
+      return;
+    }
     setFeedbackMessage(`Top action ${index + 1} tapped`);
   };
 
