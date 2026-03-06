@@ -1002,7 +1002,27 @@ All colors MUST be HSL.
     color: hsl(142 60% 55%);
   }
 
-  .pitch-stack {
+  .profile-quick-actions {
+    @apply flex gap-2 mt-4 w-full justify-center;
+  }
+
+  .profile-quick-btn {
+    @apply inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[0.68rem] font-medium transition-all;
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 100% / 0.85);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+    text-decoration: none;
+  }
+  .profile-quick-btn:hover {
+    background: hsl(0 0% 100% / 0.14);
+  }
+  .profile-quick-btn-active {
+    background: hsl(142 60% 55% / 0.15);
+    color: hsl(142 60% 55%);
+    border-color: hsl(142 60% 55% / 0.3);
+  }
+
+
     @apply mt-4 flex flex-col gap-3;
   }
 
