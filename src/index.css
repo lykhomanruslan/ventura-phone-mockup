@@ -809,62 +809,66 @@ All colors MUST be HSL.
   /* ── Inbox full-screen ── */
 
   .inbox-fullscreen {
-    @apply absolute inset-0 z-40 flex flex-col;
-    background-color: hsl(220 15% 8%);
+    @apply absolute inset-0 z-10 flex flex-col;
+    background: hsl(0 0% 0% / 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     color: hsl(0 0% 92%);
   }
 
   .inbox-fs-header {
-    @apply flex items-center gap-3 px-4 py-3 border-b;
-    border-color: hsl(220 10% 18%);
-    padding-top: max(env(safe-area-inset-top, 12px), 48px);
+    @apply flex items-center gap-3 px-4 py-2.5;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.08);
+    padding-top: max(env(safe-area-inset-top, 8px), 44px);
   }
 
   .inbox-fs-title {
-    @apply text-base font-semibold;
-    color: hsl(0 0% 95%);
+    @apply text-[0.85rem] font-semibold tracking-wide uppercase;
+    color: hsl(0 0% 100% / 0.9);
+    letter-spacing: 0.08em;
   }
 
   .inbox-fs-back {
-    @apply inline-flex items-center justify-center rounded-full h-8 w-8 -ml-1 transition-colors;
-    color: hsl(0 0% 90%);
+    @apply inline-flex items-center justify-center rounded-full h-7 w-7 -ml-1 transition-colors;
+    color: hsl(0 0% 100% / 0.85);
   }
 
-  .inbox-fs-back:hover {
-    background-color: hsl(220 10% 16%);
+  .inbox-fs-back:active {
+    background-color: hsl(0 0% 100% / 0.1);
   }
 
   .inbox-fs-list {
     @apply flex-1 overflow-y-auto;
+    padding-bottom: 72px;
   }
 
   .inbox-fs-thread-btn {
-    @apply flex items-center gap-3 w-full px-4 py-3 text-left transition-colors border-b;
-    border-color: hsl(220 10% 14%);
+    @apply flex items-center gap-3 w-full px-4 py-3 text-left transition-colors;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.06);
   }
 
-  .inbox-fs-thread-btn:hover {
-    background-color: hsl(220 10% 12%);
+  .inbox-fs-thread-btn:active {
+    background-color: hsl(0 0% 100% / 0.06);
   }
 
   .inbox-fs-avatar {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold;
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold;
+    background: hsl(0 0% 100% / 0.12);
+    color: hsl(0 0% 100% / 0.8);
   }
 
   .inbox-fs-thread-info {
-    @apply flex flex-col min-w-0;
+    @apply flex flex-col min-w-0 gap-0.5;
   }
 
   .inbox-fs-thread-name {
-    @apply text-sm font-medium truncate;
-    color: hsl(0 0% 92%);
+    @apply text-[0.8rem] font-medium truncate;
+    color: hsl(0 0% 100% / 0.92);
   }
 
   .inbox-fs-thread-snippet {
-    @apply text-xs truncate;
-    color: hsl(220 10% 55%);
+    @apply text-[0.7rem] truncate;
+    color: hsl(0 0% 100% / 0.45);
   }
 
   .inbox-fs-conversation {
@@ -873,18 +877,41 @@ All colors MUST be HSL.
 
   .inbox-fs-messages {
     @apply flex-1 overflow-y-auto px-4 py-3 space-y-2;
+    padding-bottom: 8px;
   }
 
   .inbox-fs-empty {
-    @apply py-10 text-center text-xs italic;
-    color: hsl(220 10% 50%);
+    @apply py-10 text-center text-[0.7rem] italic;
+    color: hsl(0 0% 100% / 0.35);
   }
 
   .inbox-fs-conversation .inbox-reply-form {
-    @apply mx-3 mb-3 mt-0;
-    margin-bottom: max(env(safe-area-inset-bottom, 12px), 70px);
-    border-color: hsl(220 10% 18%);
-    background-color: hsl(220 12% 12%);
+    @apply mx-3 mt-0 flex items-center gap-2 rounded-full px-3 py-2;
+    margin-bottom: max(env(safe-area-inset-bottom, 8px), 72px);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+    background: hsl(0 0% 100% / 0.06);
+  }
+
+  .inbox-fs-conversation .inbox-reply-input {
+    color: hsl(0 0% 100% / 0.9);
+  }
+
+  .inbox-fs-conversation .inbox-reply-input::placeholder {
+    color: hsl(0 0% 100% / 0.3);
+  }
+
+  .inbox-fs-conversation .inbox-reply-send {
+    color: hsl(0 0% 100% / 0.7);
+  }
+
+  .inbox-fs-conversation .message-bubble {
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 100% / 0.88);
+  }
+
+  .inbox-fs-conversation .message-bubble-self {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
   .profile-card {
