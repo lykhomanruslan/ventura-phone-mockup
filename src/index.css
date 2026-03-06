@@ -265,6 +265,14 @@ All colors MUST be HSL.
     margin-top: -2px;
   }
 
+  .topbar-time-notch {
+    @apply absolute z-30 text-[0.68rem] font-medium tracking-[0.18em];
+    color: hsl(var(--primary-foreground) / 0.82);
+    text-shadow: 0 1px 8px hsl(0 0% 0% / 0.72);
+    top: 0.82rem;
+    left: 1.4rem;
+  }
+
   .icon-row {
     @apply flex items-center gap-3;
   }
@@ -782,10 +790,15 @@ All colors MUST be HSL.
 
   .conversation-panel,
   .pitch-card,
-  .comment-card,
   .deck-frame-wrap {
     @apply rounded-[1.4rem] border bg-card;
     border-color: hsl(var(--border));
+  }
+
+  .comment-card {
+    border-radius: 0;
+    border: none;
+    background: transparent;
   }
 
   .conversation-panel {
