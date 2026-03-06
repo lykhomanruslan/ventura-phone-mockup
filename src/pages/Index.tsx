@@ -5,6 +5,7 @@ import {
   CirclePlus,
   Clapperboard,
   Compass,
+  Filter,
   Heart,
   Inbox,
   MessageCircle,
@@ -14,6 +15,7 @@ import {
   Search,
   SlidersHorizontal,
   Send,
+  ShieldCheck,
   UserRound,
   X,
 } from "lucide-react";
@@ -25,6 +27,23 @@ import invoiceguardDeckPdf from "@/assets/invoiceguard_pitch_deck.pdf";
 import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
 
 const topIcons = [Search, SlidersHorizontal, MoreHorizontal];
+
+type Stage = "Pre-seed" | "Seed" | "Series A";
+type Sector = "Fintech" | "SaaS" | "Climate";
+type Region = "EU" | "US" | "Global";
+
+const STAGES: Stage[] = ["Pre-seed", "Seed", "Series A"];
+const SECTORS: Sector[] = ["Fintech", "SaaS", "Climate"];
+const REGIONS: Region[] = ["EU", "US", "Global"];
+
+interface Filters {
+  stage: Stage | "All";
+  sector: Sector | "All";
+  region: Region | "All";
+  verifiedOnly: boolean;
+}
+
+const DEFAULT_FILTERS: Filters = { stage: "All", sector: "All", region: "All", verifiedOnly: false };
 
 const feed = [
   {
@@ -38,6 +57,10 @@ const feed = [
     starterComments: ["Love how clear the route optimization story is.", "Would like to see the full deck."],
     videoSrc: videoSlide1,
     deckPdfSrc: refillrouteDeckPdf,
+    stage: "Seed" as Stage,
+    sector: "Climate" as Sector,
+    region: "US" as Region,
+    isVerified: true,
   },
   {
     id: "pitch-2",
@@ -50,6 +73,10 @@ const feed = [
     starterComments: ["Strong problem setup.", "This feels like a very sellable wedge."],
     videoSrc: videoSlide2,
     deckPdfSrc: invoiceguardDeckPdf,
+    stage: "Pre-seed" as Stage,
+    sector: "Fintech" as Sector,
+    region: "EU" as Region,
+    isVerified: false,
   },
   {
     id: "pitch-3",
@@ -62,8 +89,12 @@ const feed = [
     starterComments: ["Clear value prop for operators.", "Would absolutely open this deck."],
     videoSrc: videoSlide3,
     deckPdfSrc: plantpulseDeckPdf,
+    stage: "Series A" as Stage,
+    sector: "SaaS" as Sector,
+    region: "Global" as Region,
+    isVerified: true,
   },
-] as const;
+];
 
 const navItems = [
   { id: "Home", label: "Home", icon: Clapperboard },
