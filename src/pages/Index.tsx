@@ -5,6 +5,7 @@ import {
   CirclePlus,
   Clapperboard,
   Compass,
+  Filter,
   Heart,
   Inbox,
   MessageCircle,
@@ -14,6 +15,7 @@ import {
   Search,
   SlidersHorizontal,
   Send,
+  ShieldCheck,
   UserRound,
   X,
 } from "lucide-react";
@@ -25,6 +27,23 @@ import invoiceguardDeckPdf from "@/assets/invoiceguard_pitch_deck.pdf";
 import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
 
 const topIcons = [Search, SlidersHorizontal, MoreHorizontal];
+
+type Stage = "Pre-seed" | "Seed" | "Series A";
+type Sector = "Fintech" | "SaaS" | "Climate";
+type Region = "EU" | "US" | "Global";
+
+const STAGES: Stage[] = ["Pre-seed", "Seed", "Series A"];
+const SECTORS: Sector[] = ["Fintech", "SaaS", "Climate"];
+const REGIONS: Region[] = ["EU", "US", "Global"];
+
+interface Filters {
+  stage: Stage | "All";
+  sector: Sector | "All";
+  region: Region | "All";
+  verifiedOnly: boolean;
+}
+
+const DEFAULT_FILTERS: Filters = { stage: "All", sector: "All", region: "All", verifiedOnly: false };
 
 const feed = [
   {
@@ -38,6 +57,10 @@ const feed = [
     starterComments: ["Love how clear the route optimization story is.", "Would like to see the full deck."],
     videoSrc: videoSlide1,
     deckPdfSrc: refillrouteDeckPdf,
+    stage: "Seed" as Stage,
+    sector: "Climate" as Sector,
+    region: "US" as Region,
+    isVerified: true,
   },
   {
     id: "pitch-2",
@@ -50,6 +73,10 @@ const feed = [
     starterComments: ["Strong problem setup.", "This feels like a very sellable wedge."],
     videoSrc: videoSlide2,
     deckPdfSrc: invoiceguardDeckPdf,
+    stage: "Pre-seed" as Stage,
+    sector: "Fintech" as Sector,
+    region: "EU" as Region,
+    isVerified: false,
   },
   {
     id: "pitch-3",
@@ -62,8 +89,12 @@ const feed = [
     starterComments: ["Clear value prop for operators.", "Would absolutely open this deck."],
     videoSrc: videoSlide3,
     deckPdfSrc: plantpulseDeckPdf,
+    stage: "Series A" as Stage,
+    sector: "SaaS" as Sector,
+    region: "Global" as Region,
+    isVerified: true,
   },
-] as const;
+];
 
 const navItems = [
   { id: "Home", label: "Home", icon: Clapperboard },
@@ -149,6 +180,18 @@ const Index = () => {
   const [playPauseState, setPlayPauseState] = useState<"play" | "pause">("play");
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const feedScrollRef = useRef<HTMLDivElement | null>(null);
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [showFilterSheet, setShowFilterSheet] = useState(false);
+
+  const filteredFeed = useMemo(() => {
+    return feed.filter((item) => {
+      if (filters.stage !== "All" && item.stage !== filters.stage) return false;
+      if (filters.sector !== "All" && item.sector !== filters.sector) return false;
+      if (filters.region !== "All" && item.region !== filters.region) return false;
+      if (filters.verifiedOnly && !item.isVerified) return false;
+      return true;
+    });
+  }, [filters]);
 
   const activeCommentVideo = useMemo(
     () => feed.find((item) => item.id === activeCommentVideoId) ?? null,
@@ -208,6 +251,7 @@ const Index = () => {
       if (event.key === "Escape") {
         setActiveCommentVideoId(null);
         setActiveDeck(null);
+        setShowFilterSheet(false);
         if (activeTab === "Inbox" || activeTab === "Profile") {
           setActiveTab("Home");
         }
@@ -232,6 +276,11 @@ const Index = () => {
   };
 
   const handleTopIconClick = (index: number) => {
+    // index 1 = filter icon (SlidersHorizontal)
+    if (index === 1) {
+      setShowFilterSheet(true);
+      return;
+    }
     setFeedbackMessage(`Top action ${index + 1} tapped`);
   };
 
@@ -262,13 +311,11 @@ const Index = () => {
   }, []);
 
   const handleDiscoverCardClick = useCallback((itemId: string) => {
-    const index = feed.findIndex((f) => f.id === itemId);
     setActiveTab("Home");
-    // Allow DOM to update before scrolling
     requestAnimationFrame(() => {
       const container = feedScrollRef.current;
       if (!container) return;
-      const target = container.children[index] as HTMLElement | undefined;
+      const target = container.querySelector(`[data-pitch-id="${itemId}"]`) as HTMLElement | null;
       target?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }, []);
@@ -390,14 +437,14 @@ const Index = () => {
                 ) : null}
 
                 <div className="feed-scroll" ref={feedScrollRef} aria-label="Founder pitch feed">
-                  {feed.map((item) => {
+                  {filteredFeed.map((item) => {
                     const videoFailed = failedVideos[item.id];
                     const isLiked = Boolean(likedVideos[item.id]);
                     const isSaved = Boolean(savedVideos[item.id]);
                     const commentCount = commentsByVideo[item.id]?.length ?? item.starterComments.length;
 
                     return (
-                      <article className="feed-item" key={item.id}>
+                      <article className="feed-item" key={item.id} data-pitch-id={item.id}>
                         <div className="feed-media" onClick={() => handleVideoTap(item.id)}>
                           <div className="feed-gradient" aria-hidden="true" />
                           <video
@@ -549,7 +596,7 @@ const Index = () => {
                       </header>
 
                       <div className="discover-grid">
-                        {feed.map((item) => (
+                        {filteredFeed.map((item) => (
                           <button
                             className="discover-card"
                             key={item.id}
@@ -732,6 +779,92 @@ const Index = () => {
                           <Send className="h-4 w-4" />
                         </button>
                       </form>
+                    </div>
+                  </div>
+                ) : null}
+
+                {showFilterSheet ? (
+                  <div className="comment-modal-overlay" role="dialog" aria-modal="true" onClick={() => setShowFilterSheet(false)}>
+                    <div className="filter-sheet" onClick={(e) => e.stopPropagation()}>
+                      <div className="comment-modal-handle" aria-hidden="true" />
+                      <div className="filter-sheet-header">
+                        <h2 className="comment-modal-title">Filters</h2>
+                        <button className="comment-close-button" onClick={() => setShowFilterSheet(false)} type="button" aria-label="Close filters">
+                          <X className="comment-close-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className="filter-sheet-body">
+                        <div className="filter-group">
+                          <p className="filter-group-label">Stage</p>
+                          <div className="filter-chips">
+                            {(["All", ...STAGES] as const).map((opt) => (
+                              <button
+                                key={opt}
+                                className={`filter-chip ${filters.stage === opt ? "filter-chip-active" : ""}`}
+                                onClick={() => setFilters((f) => ({ ...f, stage: opt }))}
+                                type="button"
+                              >{opt}</button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="filter-group">
+                          <p className="filter-group-label">Sector</p>
+                          <div className="filter-chips">
+                            {(["All", ...SECTORS] as const).map((opt) => (
+                              <button
+                                key={opt}
+                                className={`filter-chip ${filters.sector === opt ? "filter-chip-active" : ""}`}
+                                onClick={() => setFilters((f) => ({ ...f, sector: opt }))}
+                                type="button"
+                              >{opt}</button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="filter-group">
+                          <p className="filter-group-label">Region</p>
+                          <div className="filter-chips">
+                            {(["All", ...REGIONS] as const).map((opt) => (
+                              <button
+                                key={opt}
+                                className={`filter-chip ${filters.region === opt ? "filter-chip-active" : ""}`}
+                                onClick={() => setFilters((f) => ({ ...f, region: opt }))}
+                                type="button"
+                              >{opt}</button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="filter-group">
+                          <button
+                            className="filter-toggle-row"
+                            onClick={() => setFilters((f) => ({ ...f, verifiedOnly: !f.verifiedOnly }))}
+                            type="button"
+                          >
+                            <span className="filter-group-label" style={{ margin: 0 }}>
+                              <ShieldCheck className="inline-block h-3.5 w-3.5 mr-1.5 -mt-0.5" /> Verified only
+                            </span>
+                            <span className={`filter-toggle ${filters.verifiedOnly ? "filter-toggle-on" : ""}`}>
+                              <span className="filter-toggle-thumb" />
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="filter-sheet-actions">
+                        <button
+                          className="filter-reset-btn"
+                          onClick={() => setFilters(DEFAULT_FILTERS)}
+                          type="button"
+                        >Reset</button>
+                        <button
+                          className="filter-apply-btn"
+                          onClick={() => setShowFilterSheet(false)}
+                          type="button"
+                        >Apply</button>
+                      </div>
                     </div>
                   </div>
                 ) : null}

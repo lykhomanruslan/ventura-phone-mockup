@@ -856,4 +856,100 @@ All colors MUST be HSL.
   .share-toast {
     @apply rounded-full text-sm;
   }
+
+  /* Filter sheet */
+  .filter-sheet {
+    @apply flex w-full flex-col overflow-hidden border-0 p-0 shadow-device;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: hsl(220 10% 12%);
+    max-height: 70%;
+    margin-top: auto;
+    animation: slide-up-modal 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .filter-sheet-header {
+    @apply flex items-center justify-between gap-3 px-4 py-3;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .filter-sheet-body {
+    @apply flex flex-col gap-5 overflow-y-auto px-4 py-4;
+  }
+
+  .filter-group {
+    @apply flex flex-col gap-2;
+  }
+
+  .filter-group-label {
+    @apply text-[0.7rem] font-semibold uppercase tracking-[0.18em];
+    color: hsl(0 0% 60%);
+  }
+
+  .filter-chips {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .filter-chip {
+    @apply rounded-full px-3 py-1.5 text-[0.72rem] font-medium transition-all duration-200;
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 70%);
+    border: 1px solid transparent;
+  }
+
+  .filter-chip:active {
+    transform: scale(0.95);
+  }
+
+  .filter-chip-active {
+    background: hsl(0 0% 100% / 0.15);
+    color: hsl(0 0% 95%);
+    border-color: hsl(0 0% 100% / 0.25);
+  }
+
+  .filter-toggle-row {
+    @apply flex w-full items-center justify-between py-1;
+  }
+
+  .filter-toggle {
+    @apply relative inline-block h-5 w-9 rounded-full transition-colors duration-200;
+    background: hsl(0 0% 100% / 0.15);
+  }
+
+  .filter-toggle-on {
+    background: hsl(210 100% 55%);
+  }
+
+  .filter-toggle-thumb {
+    @apply absolute left-0.5 top-0.5 h-4 w-4 rounded-full transition-transform duration-200;
+    background: hsl(0 0% 100%);
+  }
+
+  .filter-toggle-on .filter-toggle-thumb {
+    transform: translateX(1rem);
+  }
+
+  .filter-sheet-actions {
+    @apply flex items-center gap-3 px-4 py-3;
+    border-top: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .filter-reset-btn {
+    @apply flex-1 rounded-full py-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.15em] transition-all duration-200;
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 70%);
+  }
+
+  .filter-reset-btn:active {
+    transform: scale(0.97);
+  }
+
+  .filter-apply-btn {
+    @apply flex-1 rounded-full py-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.15em] transition-all duration-200;
+    background: hsl(0 0% 100%);
+    color: hsl(220 10% 10%);
+  }
+
+  .filter-apply-btn:active {
+    transform: scale(0.97);
+  }
 }
