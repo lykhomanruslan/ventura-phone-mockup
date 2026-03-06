@@ -892,16 +892,101 @@ All colors MUST be HSL.
     background-color: hsl(0 0% 100% / 0.08);
   }
 
+  /* ── Profile full-screen ── */
+
+  .profile-fullscreen {
+    @apply absolute inset-0 z-40 flex flex-col;
+    background: hsl(0 0% 0% / 0.85);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
+    color: hsl(0 0% 92%);
+  }
+
+  .profile-fs-header {
+    @apply flex items-center justify-between px-4 py-2.5;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.08);
+    padding-top: max(env(safe-area-inset-top, 12px), 48px);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: inherit;
+    -webkit-backdrop-filter: inherit;
+    backdrop-filter: inherit;
+  }
+
+  .profile-fs-title {
+    @apply text-sm font-semibold tracking-wide uppercase;
+    color: hsl(0 0% 100% / 0.9);
+    letter-spacing: 0.06em;
+  }
+
+  .profile-fs-settings {
+    @apply inline-flex items-center justify-center rounded-full h-8 w-8 transition-colors;
+    color: hsl(0 0% 100% / 0.6);
+  }
+
+  .profile-fs-settings:hover {
+    background-color: hsl(0 0% 100% / 0.1);
+    color: hsl(0 0% 100% / 0.85);
+  }
+
+  .profile-fs-scroll {
+    @apply flex-1 overflow-y-auto;
+    padding-bottom: max(env(safe-area-inset-bottom, 12px), 70px);
+  }
+
+  .profile-fs-card {
+    @apply px-4 pt-6 pb-4 text-center;
+  }
+
+  .profile-fs-avatar {
+    @apply mx-auto flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold mb-3;
+    background: hsl(0 0% 100% / 0.12);
+    color: hsl(0 0% 100% / 0.85);
+  }
+
+  .profile-fs-section {
+    @apply px-4 pt-4;
+  }
+
+  .profile-fs-section-title {
+    @apply text-[0.65rem] font-medium uppercase tracking-[0.24em] mb-3;
+    color: hsl(0 0% 100% / 0.45);
+  }
+
+  .profile-fs-pitch {
+    @apply flex items-center justify-between gap-3 px-3 py-3 rounded-xl mb-2;
+    background: hsl(0 0% 100% / 0.06);
+    border: 1px solid hsl(0 0% 100% / 0.06);
+  }
+
   .profile-card {
     @apply p-4;
   }
 
   .profile-eyebrow {
-    @apply text-[0.65rem] font-medium uppercase tracking-[0.24em] text-muted-foreground;
+    @apply text-[0.65rem] font-medium uppercase tracking-[0.24em];
+    color: hsl(0 0% 100% / 0.45);
+  }
+
+  .profile-name {
+    @apply text-lg font-semibold mt-1;
+    color: hsl(0 0% 100% / 0.95);
+  }
+
+  .profile-role {
+    @apply text-xs;
+    color: hsl(0 0% 100% / 0.55);
   }
 
   .profile-bio {
-    @apply mt-3 text-sm leading-6 text-foreground;
+    @apply mt-3 text-sm leading-6;
+    color: hsl(0 0% 100% / 0.75);
+  }
+
+  .profile-location {
+    @apply mt-2 text-xs;
+    color: hsl(0 0% 100% / 0.4);
   }
 
   .pitch-stack {
