@@ -3,12 +3,14 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   Bookmark,
+  Check,
   ChevronDown,
   CirclePlus,
   Clapperboard,
   Compass,
   ExternalLink,
   Eye,
+  FileText,
   Filter,
   FolderKanban,
   Handshake,
@@ -22,6 +24,7 @@ import {
   Pause,
   Play,
   PlusCircle,
+  Rocket,
   Search,
   Send,
   Share2,
@@ -343,6 +346,10 @@ const Index = () => {
 
   // ── Post tab sub-view: "wizard" or "drafts" ──
   const [postView, setPostView] = useState<"wizard" | "drafts">("wizard");
+  const [showPreview, setShowPreview] = useState(false);
+  const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
+  const [showSuccessScreen, setShowSuccessScreen] = useState(false);
+  const [lastPublishedPitchId, setLastPublishedPitchId] = useState<string | null>(null);
 
   const validatePitchDetails = useCallback(() => {
     const errors: Partial<Record<keyof PitchDetails, string>> = {};
@@ -380,20 +387,40 @@ const Index = () => {
       isVerified: pitchDetails.isVerified,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
-    // Prepend so it appears first in feed
     setUserPitches((prev) => [newPitch, ...prev]);
-    toast.success(`${newPitch.startupName} is now live!`);
+    setShowPreview(false);
+    setLastPublishedPitchId(newPitch.id);
+    setShowSuccessScreen(true);
+  }, [pitchDetails, pitchVideoUrl, pitchDeckUrl, validatePitchDetails]);
+
+  const handleViewPublishedPitch = useCallback(() => {
+    if (!lastPublishedPitchId) return;
+    setShowSuccessScreen(false);
     setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
     setActiveTab("Home");
-    // Jump reel to the new pitch after DOM updates
     requestAnimationFrame(() => {
       const container = feedScrollRef.current;
       if (!container) return;
-      const target = container.querySelector(`[data-pitch-id="${newPitch.id}"]`) as HTMLElement | null;
+      const target = container.querySelector(`[data-pitch-id="${lastPublishedPitchId}"]`) as HTMLElement | null;
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      setCurrentVisibleId(newPitch.id);
+      setCurrentVisibleId(lastPublishedPitchId);
     });
-  }, [pitchDetails, pitchVideoUrl, pitchDeckUrl, validatePitchDetails]);
+  }, [lastPublishedPitchId]);
+
+  const handleDiscardPitch = useCallback(() => {
+    setShowDiscardConfirm(false);
+    setPitchStep(1);
+    if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
+    setPitchVideoUrl(null);
+    setPitchVideoSource(null);
+    if (pitchDeckSource === "upload" && pitchDeckUrl) URL.revokeObjectURL(pitchDeckUrl);
+    setPitchDeckUrl(null);
+    setPitchDeckSource(null);
+    setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
+    setPitchFormErrors({});
+    setActiveTab("Home");
+    toast("Pitch discarded");
+  }, [pitchVideoSource, pitchVideoUrl, pitchDeckSource, pitchDeckUrl]);
 
   const handleSaveDraft = useCallback(() => {
     const draft = {
