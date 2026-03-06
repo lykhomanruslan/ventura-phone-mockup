@@ -178,6 +178,9 @@ const SAVED_STORAGE_KEY = "pitch-feed-saved";
 const LIKE_COUNTS_STORAGE_KEY = "pitch-feed-like-counts";
 const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
 const INBOX_STORAGE_KEY = "pitch-feed-inbox";
+const PIPELINE_STORAGE_KEY = "pitch-feed-pipeline";
+
+const PASS_REASONS = ["Not the right sector", "Too early stage", "Valuation concerns", "Competitive landscape", "Other"];
 
 const starterLikeCounts = Object.fromEntries(feed.map((item) => [item.id, item.likeCount]));
 const starterComments = Object.fromEntries(feed.map((item) => [item.id, [...item.starterComments]]));
