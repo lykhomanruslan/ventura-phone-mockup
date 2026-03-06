@@ -210,6 +210,14 @@ const Index = () => {
   const [selectedThreadId, setSelectedThreadId] = useState<string>(defaultInboxThreads[0].id);
   const [inboxReplyInput, setInboxReplyInput] = useState("");
 
+  // ── Investor actions state ──
+  const [investorMenuId, setInvestorMenuId] = useState<string | null>(null);
+  const [pipelineIds, setPipelineIds] = useState<string[]>([]);
+  const [passModalId, setPassModalId] = useState<string | null>(null);
+  const [introModalId, setIntroModalId] = useState<string | null>(null);
+  const [discoverSubTab, setDiscoverSubTab] = useState<"explore" | "pipeline">("explore");
+  const longPressTimer = useRef<number | null>(null);
+
   const selectedThread = useMemo(
     () => inboxThreads.find((t) => t.id === selectedThreadId) ?? null,
     [inboxThreads, selectedThreadId],
