@@ -866,7 +866,14 @@ const Index = () => {
 
                       {discoverSubTab === "explore" ? (
                         <div className="discover-grid">
-                          {filteredFeed.map((item) => (
+                          {filteredFeed.filter((item) => {
+                            const q = searchState.query.trim().toLowerCase();
+                            if (!q) return true;
+                            return item.tags.some((t) => t.toLowerCase().includes(q)) ||
+                              item.startupName.toLowerCase().includes(q) ||
+                              item.founderName.toLowerCase().includes(q) ||
+                              item.caption.toLowerCase().includes(q);
+                          }).map((item) => (
                             <button className="discover-card" key={item.id} onClick={() => handleDiscoverCardClick(item.id)} type="button">
                               <div className="discover-thumb">
                                 <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
