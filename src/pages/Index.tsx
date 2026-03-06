@@ -998,19 +998,30 @@ const Index = () => {
                         </div>
                       </div>
                       <div className="profile-fs-section">
-                        <p className="profile-fs-section-title">About the pitch</p>
-                        <div className="profile-fs-pitch">
-                          <div>
-                            <p className="pitch-title">{selectedFounder.startupName}</p>
-                            <p className="pitch-focus">{selectedFounder.stage} · {selectedFounder.sector} · {selectedFounder.region}</p>
-                          </div>
-                          <button
-                            className="deck-pill"
-                            onClick={() => handleDeckOpen(selectedFounder)}
-                            type="button"
-                          >
-                            <span>DECK</span>
-                          </button>
+                        <p className="profile-fs-section-title">My pitches</p>
+                        <div className="profile-pitches-list">
+                          {selectedFounder.pitches.map((pitch, idx) => (
+                            <button
+                              key={idx}
+                              className="profile-pitch-card"
+                              type="button"
+                              onClick={() => {
+                                handleDiscoverCardClick(selectedFounder.id);
+                              }}
+                            >
+                              <div className="profile-pitch-card-top">
+                                <span className="profile-pitch-card-title">{pitch.title}</span>
+                                <span className={`profile-pitch-status ${pitch.status === "LIVE" ? "profile-pitch-status-live" : "profile-pitch-status-draft"}`}>
+                                  {pitch.status}
+                                </span>
+                              </div>
+                              <div className="profile-pitch-card-metrics">
+                                <span className="profile-pitch-metric"><Eye size={12} /> {pitch.views}</span>
+                                <span className="profile-pitch-metric"><Bookmark size={12} /> {pitch.saves}</span>
+                                <span className="profile-pitch-metric"><FolderKanban size={12} /> {pitch.deckOpens}</span>
+                              </div>
+                            </button>
+                          ))}
                         </div>
                       </div>
                     </div>
