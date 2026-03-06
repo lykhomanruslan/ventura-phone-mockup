@@ -554,8 +554,7 @@ All colors MUST be HSL.
     color: hsl(var(--primary-foreground));
   }
 
-  .utility-panel-overlay,
-  .deck-modal-overlay {
+  .utility-panel-overlay {
     @apply absolute inset-0 z-40 flex items-end justify-center px-3 pb-20 pt-24;
     background: linear-gradient(180deg, hsl(var(--foreground) / 0.18) 0%, hsl(var(--foreground) / 0.56) 100%);
   }
@@ -639,8 +638,7 @@ All colors MUST be HSL.
     color: hsl(0 0% 70%);
   }
 
-  .utility-panel,
-  .deck-modal {
+  .utility-panel {
     @apply flex max-h-full w-full flex-col overflow-hidden rounded-[2rem] border p-4 shadow-device;
     border-color: hsl(var(--border));
     background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(var(--secondary)) 100%);
