@@ -544,6 +544,76 @@ All colors MUST be HSL.
     @apply z-50;
   }
 
+  /* Discover panel */
+  .discover-overlay {
+    @apply absolute inset-0 z-40 flex flex-col;
+    background: hsl(220 12% 10%);
+  }
+
+  .discover-panel {
+    @apply flex h-full flex-col overflow-hidden;
+  }
+
+  .discover-header {
+    @apply flex items-center justify-between px-4 pb-3 pt-14;
+  }
+
+  .discover-title {
+    @apply text-lg font-semibold;
+    color: hsl(0 0% 95%);
+    font-family: "DM Sans", sans-serif;
+  }
+
+  .discover-grid {
+    @apply flex-1 grid grid-cols-2 gap-2.5 overflow-y-auto px-3 pb-20;
+  }
+
+  .discover-card {
+    @apply flex flex-col overflow-hidden rounded-xl text-left transition-transform duration-200;
+    background: hsl(220 12% 15%);
+  }
+
+  .discover-card:active {
+    transform: scale(0.97);
+  }
+
+  .discover-thumb {
+    @apply relative aspect-[4/3] w-full overflow-hidden;
+  }
+
+  .discover-thumb-video {
+    @apply h-full w-full object-cover;
+  }
+
+  .discover-thumb-overlay {
+    @apply absolute inset-0;
+    background: linear-gradient(180deg, transparent 50%, hsl(220 12% 15%) 100%);
+  }
+
+  .discover-card-body {
+    @apply flex flex-col gap-1 px-2.5 pb-2.5 pt-1.5;
+  }
+
+  .discover-startup {
+    @apply text-xs font-semibold;
+    color: hsl(0 0% 92%);
+  }
+
+  .discover-founder {
+    @apply text-[0.65rem];
+    color: hsl(0 0% 58%);
+  }
+
+  .discover-tags {
+    @apply mt-1 flex flex-wrap gap-1;
+  }
+
+  .discover-tag {
+    @apply rounded-full px-1.5 py-0.5 text-[0.55rem];
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 70%);
+  }
+
   .utility-panel,
   .deck-modal {
     @apply flex max-h-full w-full flex-col overflow-hidden rounded-[2rem] border p-4 shadow-device;

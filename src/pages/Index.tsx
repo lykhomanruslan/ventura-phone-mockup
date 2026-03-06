@@ -148,6 +148,7 @@ const Index = () => {
   const [playPauseIconId, setPlayPauseIconId] = useState<string | null>(null);
   const [playPauseState, setPlayPauseState] = useState<"play" | "pause">("play");
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const feedScrollRef = useRef<HTMLDivElement | null>(null);
 
   const activeCommentVideo = useMemo(
     () => feed.find((item) => item.id === activeCommentVideoId) ?? null,
@@ -258,6 +259,18 @@ const Index = () => {
     }
     setPlayPauseIconId(itemId);
     setTimeout(() => setPlayPauseIconId(null), 800);
+  }, []);
+
+  const handleDiscoverCardClick = useCallback((itemId: string) => {
+    const index = feed.findIndex((f) => f.id === itemId);
+    setActiveTab("Home");
+    // Allow DOM to update before scrolling
+    requestAnimationFrame(() => {
+      const container = feedScrollRef.current;
+      if (!container) return;
+      const target = container.children[index] as HTMLElement | undefined;
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }, []);
 
   const handleLikeToggle = (item: FeedItem) => {
@@ -376,7 +389,7 @@ const Index = () => {
                   </div>
                 ) : null}
 
-                <div className="feed-scroll" aria-label="Founder pitch feed">
+                <div className="feed-scroll" ref={feedScrollRef} aria-label="Founder pitch feed">
                   {feed.map((item) => {
                     const videoFailed = failedVideos[item.id];
                     const isLiked = Boolean(likedVideos[item.id]);
@@ -524,6 +537,50 @@ const Index = () => {
                     );
                   })}
                 </nav>
+
+                {activeTab === "Discover" ? (
+                  <div className="discover-overlay" role="dialog" aria-modal="true" aria-labelledby="discover-title">
+                    <div className="discover-panel">
+                      <header className="discover-header">
+                        <h2 className="discover-title" id="discover-title">Discover</h2>
+                        <button className="comment-close-button" onClick={handleClosePanels} type="button" aria-label="Close discover">
+                          <X className="comment-close-icon" aria-hidden="true" />
+                        </button>
+                      </header>
+
+                      <div className="discover-grid">
+                        {feed.map((item) => (
+                          <button
+                            className="discover-card"
+                            key={item.id}
+                            onClick={() => handleDiscoverCardClick(item.id)}
+                            type="button"
+                          >
+                            <div className="discover-thumb">
+                              <video
+                                className="discover-thumb-video"
+                                src={item.videoSrc}
+                                muted
+                                preload="metadata"
+                                playsInline
+                              />
+                              <div className="discover-thumb-overlay" />
+                            </div>
+                            <div className="discover-card-body">
+                              <p className="discover-startup">{item.startupName}</p>
+                              <p className="discover-founder">{item.founderName}</p>
+                              <div className="discover-tags">
+                                {item.tags.slice(0, 2).map((tag) => (
+                                  <span className="discover-tag" key={tag}>{tag}</span>
+                                ))}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
 
                 {activeTab === "Inbox" ? (
                   <div className="utility-panel-overlay" role="dialog" aria-modal="true" aria-labelledby="inbox-panel-title" onClick={handleClosePanels}>
