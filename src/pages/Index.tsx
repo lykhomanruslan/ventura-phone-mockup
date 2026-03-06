@@ -8,6 +8,7 @@ import {
   Filter,
   Heart,
   Inbox,
+  Mail,
   MessageCircle,
   MoreHorizontal,
   Pause,
