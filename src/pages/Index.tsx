@@ -1117,37 +1117,36 @@ const Index = () => {
                   </div>
                 ) : null}
 
-                {/* ── Deck modal ── */}
+                {/* ── Deck full-screen ── */}
                 {activeDeck ? (
-                  <div className="deck-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deck-modal-title" onClick={() => setActiveDeck(null)}>
-                    <div className="deck-modal" onClick={(event) => event.stopPropagation()}>
-                      <div className="utility-panel-header">
-                        <div>
-                          <p className="utility-panel-kicker">Deck viewer</p>
-                          <h2 className="utility-panel-title" id="deck-modal-title">{activeDeck.title}</h2>
-                        </div>
-                        <button className="panel-close-button" onClick={() => setActiveDeck(null)} type="button" aria-label="Close deck viewer">
-                          <X className="panel-close-icon" aria-hidden="true" />
-                        </button>
+                  <div className="deck-fullscreen">
+                    <div className="deck-fs-header">
+                      <button className="deck-fs-back" onClick={() => setActiveDeck(null)} type="button" aria-label="Back">
+                        <ArrowLeft size={18} />
+                        <span>Back</span>
+                      </button>
+                      <div className="deck-fs-title-group">
+                        <span className="deck-fs-label">Deck</span>
+                        <span className="deck-fs-title">{activeDeck.title}</span>
                       </div>
+                    </div>
 
-                      <div className="deck-frame-wrap">
-                        <iframe className="deck-frame" src={activeDeck.src} title={activeDeck.title} />
-                      </div>
+                    <div className="deck-fs-body">
+                      <iframe className="deck-fs-frame" src={activeDeck.src} title={activeDeck.title} />
+                    </div>
 
-                      <div className="deck-actions-row">
-                        <a className="deck-link" href={activeDeck.src} target="_blank" rel="noreferrer">
-                          Open PDF in new tab
-                        </a>
-                        <button
-                          className="deck-message-btn"
-                          onClick={() => handleMessageFounder(activeDeck.founderName, activeDeck.startupName)}
-                          type="button"
-                        >
-                          <Mail className="h-3.5 w-3.5 mr-1.5" />
-                          Message founder
-                        </button>
-                      </div>
+                    <div className="deck-fs-actions">
+                      <a className="deck-link" href={activeDeck.src} target="_blank" rel="noreferrer">
+                        Open in new tab
+                      </a>
+                      <button
+                        className="deck-message-btn"
+                        onClick={() => handleMessageFounder(activeDeck.founderName, activeDeck.startupName)}
+                        type="button"
+                      >
+                        <Mail className="h-3.5 w-3.5 mr-1.5" />
+                        Message founder
+                      </button>
                     </div>
                   </div>
                 ) : null}

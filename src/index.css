@@ -567,9 +567,7 @@ All colors MUST be HSL.
     padding: 0;
   }
 
-  .deck-modal-overlay {
-    @apply z-50;
-  }
+  /* deck-modal-overlay removed — deck is now full-screen */
 
   /* Discover panel */
   .discover-overlay {
