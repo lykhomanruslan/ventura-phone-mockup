@@ -591,7 +591,12 @@ const Index = () => {
     const existingThread = inboxThreads.find((t) => t.name === founderName);
     if (existingThread) {
       setSelectedThreadId(existingThread.id);
-      setInboxReplyInput(draftText);
+      // Only prefill greeting if conversation is empty
+      if (existingThread.conversation.length === 0) {
+        setInboxReplyInput(draftText);
+      } else {
+        setInboxReplyInput("");
+      }
     } else {
       const newThread: InboxThread = {
         id: `msg-founder-${Date.now()}`,
