@@ -200,6 +200,34 @@ const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
 const INBOX_STORAGE_KEY = "pitch-feed-inbox";
 const PIPELINE_STORAGE_KEY = "pitch-feed-pipeline";
 const NOTES_STORAGE_KEY = "pitch-feed-notes";
+const DRAFTS_STORAGE_KEY = "pitch-feed-drafts";
+const USER_PITCHES_STORAGE_KEY = "pitch-feed-user-pitches";
+
+interface PitchDetails {
+  startupName: string;
+  founderName: string;
+  handle: string;
+  oneLiner: string;
+  tagsRaw: string;
+  stage: Stage;
+  sector: Sector;
+  region: Region;
+  visibility: "public" | "draft";
+  isVerified: boolean;
+}
+
+const DEFAULT_PITCH_DETAILS: PitchDetails = {
+  startupName: "",
+  founderName: "",
+  handle: "",
+  oneLiner: "",
+  tagsRaw: "",
+  stage: "Pre-seed",
+  sector: "SaaS",
+  region: "US",
+  visibility: "public",
+  isVerified: false,
+};
 
 const PASS_REASONS = ["Not the right sector", "Too early stage", "Valuation concerns", "Competitive landscape", "Other"];
 
