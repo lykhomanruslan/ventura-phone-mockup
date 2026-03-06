@@ -1795,4 +1795,23 @@ All colors MUST be HSL.
   .pitch-placeholder-step {
     @apply flex flex-col items-center gap-5 w-full py-8;
   }
+
+  .pitch-deck-confirm {
+    @apply flex items-center justify-between w-full rounded-lg px-4 py-3;
+    background: hsl(var(--muted));
+  }
+
+  .pitch-deck-confirm-text {
+    @apply text-[0.8rem] font-medium;
+    color: hsl(142 70% 50%);
+  }
+
+  .pitch-deck-test-btn {
+    @apply inline-flex items-center gap-1.5 text-[0.75rem] font-medium transition-colors duration-150;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-deck-test-btn:hover {
+    color: hsl(var(--foreground));
+  }
 }
