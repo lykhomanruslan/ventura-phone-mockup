@@ -436,7 +436,11 @@ All colors MUST be HSL.
   }
 
   .feed-meta {
-    @apply absolute inset-x-0 bottom-0 z-20 px-4 pb-24 pt-24;
+    @apply pointer-events-none absolute inset-x-0 bottom-0 z-20 px-4 pb-24 pt-24;
+  }
+
+  .feed-meta * {
+    pointer-events: auto;
   }
 
   .video-badge,
