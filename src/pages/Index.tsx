@@ -376,6 +376,18 @@ const Index = () => {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [activeTab]);
 
+  // Auto-play the currently visible video and pause all others
+  useEffect(() => {
+    Object.entries(videoRefs.current).forEach(([id, video]) => {
+      if (!video) return;
+      if (id === currentVisibleId) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [currentVisibleId]);
+
   const handleVideoError = (id: string) => {
     setFailedVideos((current) => (current[id] ? current : { ...current, [id]: true }));
   };
