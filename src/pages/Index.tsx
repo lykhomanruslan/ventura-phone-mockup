@@ -240,6 +240,7 @@ const Index = () => {
   const [introModalId, setIntroModalId] = useState<string | null>(null);
   const [discoverSubTab, setDiscoverSubTab] = useState<"explore" | "pipeline">("explore");
   const longPressTimer = useRef<number | null>(null);
+  const [currentVisibleId, setCurrentVisibleId] = useState<string>(feed[0].id);
   const [selectedPitchId, setSelectedPitchId] = useState<string>(feed[0].id);
   const [founderNotes, setFounderNotes] = useState<Record<string, string>>({});
   const [notesOpen, setNotesOpen] = useState(false);
@@ -401,8 +402,7 @@ const Index = () => {
       return;
     }
     if (index === 2) {
-      const currentId = filteredFeed[0]?.id;
-      if (currentId) setInvestorMenuId(currentId);
+      if (currentVisibleId) setInvestorMenuId(currentVisibleId);
       return;
     }
   };
@@ -505,6 +505,7 @@ const Index = () => {
       return;
     }
     setPipelineIds((prev) => [...prev, item.id]);
+    setSavedVideos((current) => ({ ...current, [item.id]: true }));
     toast.success(`${item.startupName} saved to pipeline`, { position: "bottom-center", duration: 2000 });
   };
 
@@ -672,7 +673,27 @@ const Index = () => {
                   </div>
                 ) : null}
 
-                <div className="feed-scroll" ref={feedScrollRef} aria-label="Founder pitch feed">
+                <div
+                  className="feed-scroll"
+                  ref={feedScrollRef}
+                  aria-label="Founder pitch feed"
+                  onScroll={(e) => {
+                    const container = e.currentTarget;
+                    const children = container.querySelectorAll("[data-pitch-id]");
+                    let closestId = currentVisibleId;
+                    let closestDist = Infinity;
+                    children.forEach((child) => {
+                      const rect = (child as HTMLElement).getBoundingClientRect();
+                      const containerRect = container.getBoundingClientRect();
+                      const dist = Math.abs(rect.top - containerRect.top);
+                      if (dist < closestDist) {
+                        closestDist = dist;
+                        closestId = (child as HTMLElement).dataset.pitchId ?? closestId;
+                      }
+                    });
+                    if (closestId !== currentVisibleId) setCurrentVisibleId(closestId);
+                  }}
+                >
                   {filteredFeed.map((item) => {
                     const videoFailed = failedVideos[item.id];
                     const isLiked = Boolean(likedVideos[item.id]);
@@ -1040,12 +1061,12 @@ const Index = () => {
                           <span className="profile-stat-label">Pitches</span>
                         </div>
                         <div className="profile-stat">
-                          <span className="profile-stat-num">{selectedFounder.pitches.reduce((s, p) => s + p.views, 0)}</span>
-                          <span className="profile-stat-label">Views</span>
+                          <span className="profile-stat-num">{selectedFounder.pitches.reduce((s, p) => s + p.saves, 0)}</span>
+                          <span className="profile-stat-label">Pipeline saves</span>
                         </div>
                         <div className="profile-stat">
-                          <span className="profile-stat-num">{selectedFounder.pitches.reduce((s, p) => s + p.saves, 0)}</span>
-                          <span className="profile-stat-label">Saves</span>
+                          <span className="profile-stat-num">{selectedFounder.pitches.reduce((s, p) => s + p.deckOpens, 0)}</span>
+                          <span className="profile-stat-label">Messages</span>
                         </div>
                       </div>
 
@@ -1112,6 +1133,10 @@ const Index = () => {
                               className="profile-pitch-card"
                               type="button"
                               onClick={() => {
+                                if (pitch.status === "DRAFT") {
+                                  toast("Not filmed yet", { position: "bottom-center", duration: 2000 });
+                                  return;
+                                }
                                 handleDiscoverCardClick(selectedFounder.id);
                               }}
                             >
