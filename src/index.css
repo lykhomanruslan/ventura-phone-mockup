@@ -1022,6 +1022,52 @@ All colors MUST be HSL.
     border-color: hsl(142 60% 55% / 0.3);
   }
 
+  .profile-pitches-list {
+    @apply flex flex-col gap-2;
+  }
+
+  .profile-pitch-card {
+    @apply w-full text-left px-4 py-3 rounded-xl transition-all;
+    background: hsl(0 0% 100% / 0.06);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+  }
+  .profile-pitch-card:hover {
+    background: hsl(0 0% 100% / 0.1);
+  }
+  .profile-pitch-card:active {
+    transform: scale(0.98);
+  }
+
+  .profile-pitch-card-top {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .profile-pitch-card-title {
+    @apply text-[0.78rem] font-medium;
+    color: hsl(0 0% 100% / 0.9);
+  }
+
+  .profile-pitch-status {
+    @apply text-[0.58rem] font-semibold uppercase tracking-[0.16em] px-2 py-0.5 rounded-full;
+  }
+  .profile-pitch-status-live {
+    background: hsl(142 60% 55% / 0.15);
+    color: hsl(142 60% 55%);
+  }
+  .profile-pitch-status-draft {
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 100% / 0.4);
+  }
+
+  .profile-pitch-card-metrics {
+    @apply flex gap-4 mt-2;
+  }
+
+  .profile-pitch-metric {
+    @apply inline-flex items-center gap-1 text-[0.62rem];
+    color: hsl(0 0% 100% / 0.45);
+  }
+
   .pitch-stack {
     @apply mt-4 flex flex-col gap-3;
   }
