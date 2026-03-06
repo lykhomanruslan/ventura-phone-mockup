@@ -1814,4 +1814,120 @@ All colors MUST be HSL.
   .pitch-deck-test-btn:hover {
     color: hsl(var(--foreground));
   }
+
+  /* ── Step 3 Details form ── */
+  .pitch-form {
+    @apply flex flex-col gap-3 w-full text-left;
+  }
+
+  .pitch-field {
+    @apply flex flex-col gap-1;
+  }
+
+  .pitch-field-label {
+    @apply text-[0.7rem] font-semibold uppercase tracking-[0.1em];
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-char-count {
+    @apply font-normal normal-case tracking-normal;
+    color: hsl(var(--muted-foreground) / 0.6);
+  }
+
+  .pitch-field-input {
+    @apply w-full rounded-lg px-3 py-2 text-[0.8rem] outline-none transition-colors duration-150;
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+    border: 1px solid transparent;
+  }
+
+  .pitch-field-input:focus {
+    border-color: hsl(var(--primary));
+  }
+
+  .pitch-field-input::placeholder {
+    color: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  select.pitch-field-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+
+  .pitch-field-error {
+    border-color: hsl(0 70% 55%) !important;
+  }
+
+  .pitch-error-text {
+    @apply text-[0.68rem];
+    color: hsl(0 70% 55%);
+  }
+
+  .pitch-field-row {
+    @apply flex gap-2;
+  }
+
+  .pitch-field-third {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pitch-field-half {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pitch-tag-pills {
+    @apply flex flex-wrap gap-1 pt-1;
+  }
+
+  .pitch-tag-pill {
+    @apply rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium;
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+  }
+
+  .pitch-toggle-field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .pitch-toggle {
+    @apply relative w-10 h-5 rounded-full transition-colors duration-200 cursor-pointer;
+    background: hsl(var(--muted));
+  }
+
+  .pitch-toggle-on {
+    background: hsl(var(--primary));
+  }
+
+  .pitch-toggle-thumb {
+    @apply absolute top-0.5 left-0.5 w-4 h-4 rounded-full transition-transform duration-200;
+    background: hsl(var(--foreground));
+  }
+
+  .pitch-toggle-on .pitch-toggle-thumb {
+    transform: translateX(20px);
+    background: hsl(var(--primary-foreground));
+  }
+
+  .pitch-wizard-nav-final {
+    @apply pt-3;
+  }
+
+  .pitch-final-actions {
+    @apply flex items-center gap-2;
+  }
+
+  .pitch-draft-btn {
+    @apply rounded-full px-5 py-2.5 text-[0.78rem] font-medium transition-all duration-150;
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-draft-btn:active {
+    transform: scale(0.96);
+  }
 }
