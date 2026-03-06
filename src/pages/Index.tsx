@@ -637,6 +637,26 @@ const Index = () => {
                   </div>
                 </header>
 
+                {/* Search bar */}
+                {searchState.open && (
+                  <div className="search-bar-overlay" onClick={() => setSearchState({ open: false, query: "" })}>
+                    <form className="search-bar" onClick={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); handleSearchSubmit(); }}>
+                      <Search size={14} className="search-bar-icon" />
+                      <input
+                        className="search-bar-input"
+                        autoFocus
+                        placeholder="Search startups, tags…"
+                        value={searchState.query}
+                        onChange={(e) => setSearchState((s) => ({ ...s, query: e.target.value }))}
+                      />
+                      <button className="search-bar-btn" type="submit">Search</button>
+                      <button className="search-bar-close" type="button" onClick={() => setSearchState({ open: false, query: "" })}>
+                        <X size={14} />
+                      </button>
+                    </form>
+                  </div>
+                )}
+
                 {feedbackMessage ? (
                   <div className="feedback-pill" role="status" aria-live="polite">
                     {feedbackMessage}
@@ -978,8 +998,7 @@ const Index = () => {
                         <ArrowLeft size={20} />
                       </button>
                       <h2 className="profile-fs-title" id="profile-panel-title">{selectedFounder.handle}</h2>
-                      <button className="profile-fs-settings" type="button" aria-label="Settings">
-                        <SlidersHorizontal size={18} />
+                    </header>
                       </button>
                     </header>
                     <div className="profile-fs-scroll">
