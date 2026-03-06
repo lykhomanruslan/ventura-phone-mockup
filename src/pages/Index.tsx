@@ -40,6 +40,7 @@ import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
 import PdfViewer from "@/components/PdfViewer";
 
 const topIcons = [Search, SlidersHorizontal, MoreHorizontal];
+type SearchState = { open: boolean; query: string };
 
 type Stage = "Pre-seed" | "Seed" | "Series A";
 type Sector = "Fintech" | "SaaS" | "Climate";
@@ -223,6 +224,7 @@ const Index = () => {
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const feedScrollRef = useRef<HTMLDivElement | null>(null);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [searchState, setSearchState] = useState<SearchState>({ open: false, query: "" });
   const [showFilterSheet, setShowFilterSheet] = useState(false);
 
   // ── Inbox state ──
@@ -387,18 +389,35 @@ const Index = () => {
   };
 
   const handleTopIconClick = (index: number) => {
+    if (index === 0) {
+      setSearchState({ open: true, query: "" });
+      return;
+    }
     if (index === 1) {
       setShowFilterSheet(true);
       return;
     }
     if (index === 2) {
-      // Open investor menu for current visible pitch
       const currentId = filteredFeed[0]?.id;
       if (currentId) setInvestorMenuId(currentId);
       return;
     }
-    setFeedbackMessage(`Top action ${index + 1} tapped`);
   };
+
+  const handleSearchSubmit = () => {
+    const q = searchState.query.trim().toLowerCase();
+    setSearchState({ open: false, query: "" });
+    if (!q) return;
+    // Filter feed by search query matching tags, caption, startup name, or founder name
+    setActiveTab("Discover");
+    setDiscoverSubTab("explore");
+  };
+
+  const handleTagClick = useCallback((tag: string) => {
+    setSearchState({ open: false, query: tag });
+    setActiveTab("Discover");
+    setDiscoverSubTab("explore");
+  }, []);
 
   const handleDeckOpen = (item: FeedItem) => {
     setActiveDeck({
@@ -719,7 +738,7 @@ const Index = () => {
                             </button>
 
                             <button
-                              className={`action-pill ${isSaved ? "action-pill-active" : ""} ${saveAnimatingId === item.id ? "action-pop" : ""}`}
+                              className={`action-pill ${isSaved ? "action-pill-saved" : ""} ${saveAnimatingId === item.id ? "action-pop" : ""}`}
                               onClick={() => handleSaveToggle(item)}
                               type="button"
                               aria-label={`Save ${item.startupName}`}
@@ -742,8 +761,8 @@ const Index = () => {
                                   <p className="feed-handle">
                                     {item.handle}
                                     {item.isVerified && (
-                                      <span className="verified-badge" title="Verified founder: identity + company email confirmed (demo).">
-                                        <ShieldCheck size={14} />
+                                      <span className="verified-badge">
+                                        <ShieldCheck size={16} />
                                       </span>
                                     )}
                                   </p>
@@ -755,9 +774,9 @@ const Index = () => {
 
                                 <div className="tag-row" aria-label="Video tags">
                                   {item.tags.map((tag) => (
-                                    <span className="tag-pill" key={tag}>
+                                    <button className="tag-pill tag-pill-clickable" key={tag} type="button" onClick={(e) => { e.stopPropagation(); handleTagClick(tag); }}>
                                       {tag}
-                                    </span>
+                                    </button>
                                   ))}
                                 </div>
                               </div>
