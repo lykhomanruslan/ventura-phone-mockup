@@ -1140,9 +1140,39 @@ const Index = () => {
                     </div>
 
                     <div className="deck-fs-actions">
-                      <a className="deck-link" href={activeDeck.src} target="_blank" rel="noreferrer">
-                        Open in new tab
-                      </a>
+                      <div className="deck-fs-actions-secondary">
+                        <button
+                          className={`deck-action-icon ${pipelineIds.includes(activeDeck.id) ? "deck-action-icon-active" : ""}`}
+                          onClick={() => {
+                            if (pipelineIds.includes(activeDeck.id)) {
+                              setPipelineIds((prev) => prev.filter((id) => id !== activeDeck.id));
+                              toast("Removed from pipeline", { position: "bottom-center" });
+                            } else {
+                              setPipelineIds((prev) => [...prev, activeDeck.id]);
+                              toast.success(`${activeDeck.startupName} saved to pipeline`, { position: "bottom-center", duration: 2000 });
+                            }
+                          }}
+                          type="button"
+                          aria-label={pipelineIds.includes(activeDeck.id) ? "Remove from pipeline" : "Save to pipeline"}
+                        >
+                          <Bookmark size={15} />
+                        </button>
+                        <button
+                          className="deck-action-icon"
+                          onClick={() => {
+                            const url = `${window.location.origin}/?deck=${activeDeck.id}`;
+                            navigator.clipboard.writeText(url);
+                            toast.success("Copied!", { position: "bottom-center", duration: 1500 });
+                          }}
+                          type="button"
+                          aria-label="Copy deck link"
+                        >
+                          <Link2 size={15} />
+                        </button>
+                        <a className="deck-action-icon" href={activeDeck.src} target="_blank" rel="noreferrer" aria-label="Open in new tab">
+                          <ExternalLink size={15} />
+                        </a>
+                      </div>
                       <button
                         className="deck-message-btn"
                         onClick={() => handleMessageFounder(activeDeck.founderName, activeDeck.startupName)}
