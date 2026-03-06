@@ -248,6 +248,14 @@ const Index = () => {
   const handleOpenProfile = useCallback((pitchId: string) => {
     setSelectedPitchId(pitchId);
     setActiveTab("Profile");
+    setNotesOpen(false);
+    // Load note for this founder
+    try {
+      const stored = window.localStorage.getItem(NOTES_STORAGE_KEY);
+      const all = stored ? JSON.parse(stored) : {};
+      setNoteInput(all[pitchId] ?? "");
+      setFounderNotes(all);
+    } catch { setNoteInput(""); }
   }, []);
 
   const selectedThread = useMemo(
@@ -289,6 +297,8 @@ const Index = () => {
         const parsed = JSON.parse(storedPipeline);
         if (Array.isArray(parsed)) setPipelineIds(parsed);
       }
+      const storedNotes = window.localStorage.getItem(NOTES_STORAGE_KEY);
+      if (storedNotes) setFounderNotes(JSON.parse(storedNotes));
       if (storedInbox) {
         const parsed = JSON.parse(storedInbox) as InboxThread[];
         if (Array.isArray(parsed) && parsed.length > 0) {
