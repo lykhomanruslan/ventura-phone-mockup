@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   Bookmark,
+  ChevronDown,
   CirclePlus,
   Clapperboard,
   Compass,
@@ -15,6 +16,7 @@ import {
   Mail,
   MessageCircle,
   MoreHorizontal,
+  NotebookPen,
   Pause,
   Play,
   PlusCircle,
@@ -193,6 +195,7 @@ const LIKE_COUNTS_STORAGE_KEY = "pitch-feed-like-counts";
 const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
 const INBOX_STORAGE_KEY = "pitch-feed-inbox";
 const PIPELINE_STORAGE_KEY = "pitch-feed-pipeline";
+const NOTES_STORAGE_KEY = "pitch-feed-notes";
 
 const PASS_REASONS = ["Not the right sector", "Too early stage", "Valuation concerns", "Competitive landscape", "Other"];
 
@@ -233,6 +236,9 @@ const Index = () => {
   const [discoverSubTab, setDiscoverSubTab] = useState<"explore" | "pipeline">("explore");
   const longPressTimer = useRef<number | null>(null);
   const [selectedPitchId, setSelectedPitchId] = useState<string>(feed[0].id);
+  const [founderNotes, setFounderNotes] = useState<Record<string, string>>({});
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [noteInput, setNoteInput] = useState("");
 
   const selectedFounder = useMemo(
     () => feed.find((f) => f.id === selectedPitchId) ?? feed[0],
@@ -242,6 +248,14 @@ const Index = () => {
   const handleOpenProfile = useCallback((pitchId: string) => {
     setSelectedPitchId(pitchId);
     setActiveTab("Profile");
+    setNotesOpen(false);
+    // Load note for this founder
+    try {
+      const stored = window.localStorage.getItem(NOTES_STORAGE_KEY);
+      const all = stored ? JSON.parse(stored) : {};
+      setNoteInput(all[pitchId] ?? "");
+      setFounderNotes(all);
+    } catch { setNoteInput(""); }
   }, []);
 
   const selectedThread = useMemo(
@@ -283,6 +297,8 @@ const Index = () => {
         const parsed = JSON.parse(storedPipeline);
         if (Array.isArray(parsed)) setPipelineIds(parsed);
       }
+      const storedNotes = window.localStorage.getItem(NOTES_STORAGE_KEY);
+      if (storedNotes) setFounderNotes(JSON.parse(storedNotes));
       if (storedInbox) {
         const parsed = JSON.parse(storedInbox) as InboxThread[];
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -1057,6 +1073,45 @@ const Index = () => {
                             </button>
                           ))}
                         </div>
+                      </div>
+
+                      {/* Divider */}
+                      <div className="profile-divider" />
+
+                      {/* Notes section */}
+                      <div className="profile-notes-section">
+                        <button
+                          className="profile-notes-toggle"
+                          type="button"
+                          onClick={() => setNotesOpen((o) => !o)}
+                        >
+                          <NotebookPen size={13} />
+                          <span>Notes</span>
+                          <ChevronDown size={14} className={`profile-notes-chevron ${notesOpen ? "profile-notes-chevron-open" : ""}`} />
+                        </button>
+                        {notesOpen && (
+                          <div className="profile-notes-body">
+                            <textarea
+                              className="profile-notes-textarea"
+                              placeholder="Add private notes about this founder…"
+                              value={noteInput}
+                              onChange={(e) => setNoteInput(e.target.value)}
+                              rows={3}
+                            />
+                            <button
+                              className="profile-notes-save"
+                              type="button"
+                              onClick={() => {
+                                const updated = { ...founderNotes, [selectedFounder.id]: noteInput };
+                                setFounderNotes(updated);
+                                window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(updated));
+                                toast.success("Saved", { position: "bottom-center", duration: 1500 });
+                              }}
+                            >
+                              Save
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
