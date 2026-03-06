@@ -1206,14 +1206,94 @@ const Index = () => {
                         )}
 
                         {pitchStep === 3 && (
-                          <div className="pitch-placeholder-step">
+                          <>
                             <p className="create-pitch-step-title">Details</p>
-                            <p className="create-pitch-subheader">Add caption and tags (coming soon)</p>
-                            <div className="pitch-wizard-nav">
-                              <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(2)}>Back</button>
-                              <button className="create-pitch-start-btn" type="button" onClick={() => { toast("Pitch published (demo)"); setActiveTab("Home"); }}>Publish</button>
+                            <p className="create-pitch-subheader">Fill in your pitch details</p>
+
+                            <div className="pitch-form">
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">Startup name *</span>
+                                <input className={`pitch-field-input ${pitchFormErrors.startupName ? "pitch-field-error" : ""}`} type="text" placeholder="e.g. RefillRoute" value={pitchDetails.startupName} onChange={(e) => setPitchDetails((p) => ({ ...p, startupName: e.target.value }))} />
+                                {pitchFormErrors.startupName && <span className="pitch-error-text">{pitchFormErrors.startupName}</span>}
+                              </label>
+
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">Founder name *</span>
+                                <input className={`pitch-field-input ${pitchFormErrors.founderName ? "pitch-field-error" : ""}`} type="text" placeholder="e.g. Maya Chen" value={pitchDetails.founderName} onChange={(e) => setPitchDetails((p) => ({ ...p, founderName: e.target.value }))} />
+                                {pitchFormErrors.founderName && <span className="pitch-error-text">{pitchFormErrors.founderName}</span>}
+                              </label>
+
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">Handle *</span>
+                                <input className={`pitch-field-input ${pitchFormErrors.handle ? "pitch-field-error" : ""}`} type="text" placeholder="@yourhandle" value={pitchDetails.handle} onChange={(e) => setPitchDetails((p) => ({ ...p, handle: e.target.value }))} />
+                                {pitchFormErrors.handle && <span className="pitch-error-text">{pitchFormErrors.handle}</span>}
+                              </label>
+
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">One-liner * <span className="pitch-char-count">{pitchDetails.oneLiner.length}/120</span></span>
+                                <input className={`pitch-field-input ${pitchFormErrors.oneLiner ? "pitch-field-error" : ""}`} type="text" maxLength={120} placeholder="What does your startup do?" value={pitchDetails.oneLiner} onChange={(e) => setPitchDetails((p) => ({ ...p, oneLiner: e.target.value }))} />
+                                {pitchFormErrors.oneLiner && <span className="pitch-error-text">{pitchFormErrors.oneLiner}</span>}
+                              </label>
+
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">Tags (comma-separated)</span>
+                                <input className="pitch-field-input" type="text" placeholder="#fintech, #b2b, #saas" value={pitchDetails.tagsRaw} onChange={(e) => setPitchDetails((p) => ({ ...p, tagsRaw: e.target.value }))} />
+                                {pitchDetails.tagsRaw && (
+                                  <div className="pitch-tag-pills">
+                                    {pitchDetails.tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).map((t, i) => (
+                                      <span className="pitch-tag-pill" key={i}>{t.startsWith("#") ? t : `#${t}`}</span>
+                                    ))}
+                                  </div>
+                                )}
+                              </label>
+
+                              <div className="pitch-field-row">
+                                <label className="pitch-field pitch-field-third">
+                                  <span className="pitch-field-label">Stage</span>
+                                  <select className="pitch-field-input" value={pitchDetails.stage} onChange={(e) => setPitchDetails((p) => ({ ...p, stage: e.target.value as Stage }))}>
+                                    {STAGES.map((s) => <option key={s} value={s}>{s}</option>)}
+                                  </select>
+                                </label>
+                                <label className="pitch-field pitch-field-third">
+                                  <span className="pitch-field-label">Sector</span>
+                                  <select className="pitch-field-input" value={pitchDetails.sector} onChange={(e) => setPitchDetails((p) => ({ ...p, sector: e.target.value as Sector }))}>
+                                    {SECTORS.map((s) => <option key={s} value={s}>{s}</option>)}
+                                  </select>
+                                </label>
+                                <label className="pitch-field pitch-field-third">
+                                  <span className="pitch-field-label">Region</span>
+                                  <select className="pitch-field-input" value={pitchDetails.region} onChange={(e) => setPitchDetails((p) => ({ ...p, region: e.target.value as Region }))}>
+                                    {REGIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+                                  </select>
+                                </label>
+                              </div>
+
+                              <div className="pitch-field-row">
+                                <label className="pitch-field pitch-field-half">
+                                  <span className="pitch-field-label">Visibility</span>
+                                  <select className="pitch-field-input" value={pitchDetails.visibility} onChange={(e) => setPitchDetails((p) => ({ ...p, visibility: e.target.value as "public" | "draft" }))}>
+                                    <option value="public">Public (in feed)</option>
+                                    <option value="draft">Draft (only in My drafts)</option>
+                                  </select>
+                                </label>
+                                <label className="pitch-toggle-field pitch-field-half">
+                                  <span className="pitch-field-label">Verified founder</span>
+                                  <button type="button" className={`pitch-toggle ${pitchDetails.isVerified ? "pitch-toggle-on" : ""}`} onClick={() => setPitchDetails((p) => ({ ...p, isVerified: !p.isVerified }))}>
+                                    <span className="pitch-toggle-thumb" />
+                                  </button>
+                                </label>
+                              </div>
                             </div>
-                          </div>
+
+                            {/* Actions */}
+                            <div className="pitch-wizard-nav pitch-wizard-nav-final">
+                              <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(2)}>Back</button>
+                              <div className="pitch-final-actions">
+                                <button className="pitch-draft-btn" type="button" onClick={handleSaveDraft}>Save draft</button>
+                                <button className="create-pitch-start-btn" type="button" onClick={handlePublishPitch}>Publish</button>
+                              </div>
+                            </div>
+                          </>
                         )}
                       </div>
                     </div>
