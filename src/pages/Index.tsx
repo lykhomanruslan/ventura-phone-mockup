@@ -1165,13 +1165,51 @@ const Index = () => {
                 {/* ── Create Pitch (Post) full-screen view ── */}
                 {activeTab === "Post" ? (
                   <div className="profile-fullscreen" aria-labelledby="create-pitch-title">
+                    {/* ── Success screen ── */}
+                    {showSuccessScreen ? (
+                      <div className="pitch-success-screen">
+                        <div className="pitch-success-icon"><Rocket size={40} /></div>
+                        <h2 className="pitch-success-title">Pitch is live! 🎉</h2>
+                        <p className="pitch-success-sub">{pitchDetails.startupName || "Your pitch"} is now in the feed.</p>
+                        <div className="pitch-success-actions">
+                          <button className="create-pitch-start-btn" type="button" onClick={handleViewPublishedPitch}>
+                            <Eye size={16} /> View pitch
+                          </button>
+                          <button className="pitch-draft-btn" type="button" onClick={() => { setShowSuccessScreen(false); setPitchDetails({ ...DEFAULT_PITCH_DETAILS }); setActiveTab("Inbox"); }}>
+                            <Mail size={16} /> Message inbox
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                    <>
                     <header className="profile-fs-header">
-                      <button className="inbox-fs-back" onClick={() => postView === "drafts" ? setPostView("wizard") : setActiveTab("Home")} type="button" aria-label="Back">
+                      <button className="inbox-fs-back" onClick={() => {
+                        if (postView === "drafts") { setPostView("wizard"); return; }
+                        const hasContent = pitchVideoUrl || pitchDeckUrl || pitchDetails.startupName.trim();
+                        if (hasContent) { setShowDiscardConfirm(true); } else { setActiveTab("Home"); }
+                      }} type="button" aria-label="Back">
                         <ArrowLeft size={20} />
                       </button>
                       <h2 className="profile-fs-title" id="create-pitch-title">{postView === "drafts" ? "Drafts" : "Create pitch"}</h2>
                       {postView === "wizard" && <span className="pitch-step-indicator">{pitchStep} / 3</span>}
                     </header>
+
+                    {/* ── Progress bar ── */}
+                    {postView === "wizard" && (
+                      <div className="pitch-progress-bar">
+                        <div className="pitch-progress-track">
+                          <div className="pitch-progress-fill" style={{ width: `${(pitchStep / 3) * 100}%` }} />
+                        </div>
+                        <div className="pitch-progress-labels">
+                          {["Video", "Deck", "Details"].map((label, i) => (
+                            <span key={label} className={`pitch-progress-label ${pitchStep > i ? "pitch-progress-label-done" : pitchStep === i + 1 ? "pitch-progress-label-active" : ""}`}>
+                              {pitchStep > i + 1 ? <Check size={10} /> : null} {label}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     <div className="profile-fs-scroll">
                       {postView === "wizard" ? (
                       <div className="create-pitch-container">
