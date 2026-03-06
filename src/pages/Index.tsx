@@ -251,6 +251,7 @@ const Index = () => {
       if (event.key === "Escape") {
         setActiveCommentVideoId(null);
         setActiveDeck(null);
+        setShowFilterSheet(false);
         if (activeTab === "Inbox" || activeTab === "Profile") {
           setActiveTab("Home");
         }
@@ -275,6 +276,11 @@ const Index = () => {
   };
 
   const handleTopIconClick = (index: number) => {
+    // index 1 = filter icon (SlidersHorizontal)
+    if (index === 1) {
+      setShowFilterSheet(true);
+      return;
+    }
     setFeedbackMessage(`Top action ${index + 1} tapped`);
   };
 
