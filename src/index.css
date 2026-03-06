@@ -1278,6 +1278,43 @@ All colors MUST be HSL.
     color: hsl(0 0% 50%);
   }
 
+  .deck-pdf-error {
+    @apply flex flex-col items-center justify-center gap-3 px-6 py-12 text-center;
+  }
+
+  .deck-pdf-error-icon {
+    color: hsl(0 0% 45%);
+  }
+
+  .deck-pdf-error-title {
+    @apply text-sm font-semibold;
+    color: hsl(0 0% 80%);
+  }
+
+  .deck-pdf-error-desc {
+    @apply text-xs leading-relaxed;
+    color: hsl(0 0% 55%);
+    max-width: 260px;
+  }
+
+  .deck-pdf-error-actions {
+    @apply flex items-center gap-2 mt-1;
+  }
+
+  .deck-pdf-error-btn {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.65rem] font-medium uppercase tracking-widest transition-colors;
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 80%);
+  }
+  .deck-pdf-error-btn:hover {
+    background: hsl(0 0% 100% / 0.14);
+  }
+
+  .deck-pdf-error-link {
+    @apply mt-1 max-w-full truncate text-[0.6rem] underline underline-offset-2;
+    color: hsl(var(--primary) / 0.7);
+  }
+
   .deck-fs-actions {
     @apply flex items-center gap-2 px-3 py-2.5;
     border-top: 1px solid hsl(0 0% 100% / 0.08);
