@@ -1695,4 +1695,34 @@ All colors MUST be HSL.
     from { transform: translateY(100%); }
     to { transform: translateY(0); }
   }
+
+  /* ── Create Pitch screen ── */
+  .create-pitch-container {
+    @apply flex flex-col items-center justify-center gap-6 px-6 py-16 text-center;
+  }
+
+  .create-pitch-subheader {
+    @apply text-[0.85rem] leading-relaxed;
+    color: hsl(var(--muted-foreground));
+    max-width: 260px;
+  }
+
+  .create-pitch-start-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-10 py-3 text-[0.85rem] font-semibold uppercase tracking-[0.15em] transition-all duration-200;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .create-pitch-start-btn:active {
+    transform: scale(0.96);
+  }
+
+  .create-pitch-drafts-btn {
+    @apply text-[0.8rem] font-medium transition-colors duration-200;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .create-pitch-drafts-btn:hover {
+    color: hsl(var(--foreground));
+  }
 }
