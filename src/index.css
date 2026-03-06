@@ -806,7 +806,85 @@ All colors MUST be HSL.
     opacity: 0.3;
   }
 
-  .profile-card {
+  /* ── Inbox full-screen ── */
+
+  .inbox-fullscreen {
+    @apply absolute inset-0 z-40 flex flex-col;
+    background-color: hsl(var(--background));
+  }
+
+  .inbox-fs-header {
+    @apply flex items-center gap-3 px-4 py-3 border-b;
+    border-color: hsl(var(--border));
+    padding-top: max(env(safe-area-inset-top, 12px), 48px);
+  }
+
+  .inbox-fs-title {
+    @apply text-base font-semibold;
+    color: hsl(var(--foreground));
+  }
+
+  .inbox-fs-back {
+    @apply inline-flex items-center justify-center rounded-full h-8 w-8 -ml-1 transition-colors;
+    color: hsl(var(--foreground));
+  }
+
+  .inbox-fs-back:hover {
+    background-color: hsl(var(--accent));
+  }
+
+  .inbox-fs-list {
+    @apply flex-1 overflow-y-auto;
+  }
+
+  .inbox-fs-thread-btn {
+    @apply flex items-center gap-3 w-full px-4 py-3 text-left transition-colors border-b;
+    border-color: hsl(var(--border) / 0.5);
+  }
+
+  .inbox-fs-thread-btn:hover {
+    background-color: hsl(var(--accent));
+  }
+
+  .inbox-fs-avatar {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold;
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .inbox-fs-thread-info {
+    @apply flex flex-col min-w-0;
+  }
+
+  .inbox-fs-thread-name {
+    @apply text-sm font-medium truncate;
+    color: hsl(var(--foreground));
+  }
+
+  .inbox-fs-thread-snippet {
+    @apply text-xs truncate;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .inbox-fs-conversation {
+    @apply flex-1 flex flex-col overflow-hidden;
+  }
+
+  .inbox-fs-messages {
+    @apply flex-1 overflow-y-auto px-4 py-3 space-y-2;
+  }
+
+  .inbox-fs-empty {
+    @apply py-10 text-center text-xs italic;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .inbox-fs-conversation .inbox-reply-form {
+    @apply mx-3 mb-3 mt-0;
+    margin-bottom: max(env(safe-area-inset-bottom, 12px), 70px);
+  }
+
+
     @apply p-4;
   }
 
