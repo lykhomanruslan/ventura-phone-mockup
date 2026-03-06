@@ -439,7 +439,7 @@ const Index = () => {
                 ) : null}
 
                 <div className="feed-scroll" ref={feedScrollRef} aria-label="Founder pitch feed">
-                  {feed.map((item) => {
+                  {filteredFeed.map((item) => {
                     const videoFailed = failedVideos[item.id];
                     const isLiked = Boolean(likedVideos[item.id]);
                     const isSaved = Boolean(savedVideos[item.id]);
@@ -598,7 +598,7 @@ const Index = () => {
                       </header>
 
                       <div className="discover-grid">
-                        {feed.map((item) => (
+                        {filteredFeed.map((item) => (
                           <button
                             className="discover-card"
                             key={item.id}
