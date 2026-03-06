@@ -834,71 +834,67 @@ const Index = () => {
                   </div>
                 ) : null}
 
-                {/* ── Inbox panel ── */}
+                {/* ── Inbox full-screen view ── */}
                 {activeTab === "Inbox" ? (
-                  <div className="utility-panel-overlay" role="dialog" aria-modal="true" aria-labelledby="inbox-panel-title" onClick={handleClosePanels}>
-                    <div className="utility-panel" onClick={(event) => event.stopPropagation()}>
-                      <div className="utility-panel-header">
-                        <div>
-                          <p className="utility-panel-kicker">Inbox</p>
-                          <h2 className="utility-panel-title" id="inbox-panel-title">Messages</h2>
-                        </div>
-                        <button className="panel-close-button" onClick={handleClosePanels} type="button" aria-label="Close inbox">
-                          <X className="panel-close-icon" aria-hidden="true" />
-                        </button>
-                      </div>
-
-                      <div className="message-list" aria-label="Message list">
-                        {inboxThreads.map((thread) => {
-                          const isSelected = selectedThreadId === thread.id;
-                          return (
+                  <div className="inbox-fullscreen" aria-labelledby="inbox-panel-title">
+                    {inboxView === "list" ? (
+                      <>
+                        <header className="inbox-fs-header">
+                          <h2 className="inbox-fs-title" id="inbox-panel-title">Messages</h2>
+                        </header>
+                        <div className="inbox-fs-list" aria-label="Message list">
+                          {inboxThreads.map((thread) => (
                             <button
-                              className={isSelected ? "message-pill message-pill-active" : "message-pill"}
+                              className="inbox-fs-thread-btn"
                               key={thread.id}
-                              onClick={() => { setSelectedThreadId(thread.id); setInboxReplyInput(""); }}
+                              onClick={() => { setSelectedThreadId(thread.id); setInboxReplyInput(""); setInboxView("thread"); }}
                               type="button"
-                              aria-pressed={isSelected}
                             >
-                              <span className="message-pill-name">{thread.name}</span>
-                              <span className="message-pill-snippet">{thread.snippet}</span>
+                              <div className="inbox-fs-avatar">{thread.name.charAt(0)}</div>
+                              <div className="inbox-fs-thread-info">
+                                <span className="inbox-fs-thread-name">{thread.name}</span>
+                                <span className="inbox-fs-thread-snippet">{thread.snippet}</span>
+                              </div>
                             </button>
-                          );
-                        })}
-                      </div>
-
-                      {selectedThread ? (
-                        <div className="conversation-panel">
-                          <div className="conversation-header">
-                            <p className="conversation-name">{selectedThread.name}</p>
-                            <p className="conversation-subtitle">
-                              {selectedThread.conversation.length === 0 ? "New conversation" : "Conversation"}
-                            </p>
-                          </div>
-                          <div className="conversation-thread">
-                            {selectedThread.conversation.length === 0 ? (
-                              <p className="conversation-empty">No messages yet — send your first one below.</p>
-                            ) : (
-                              selectedThread.conversation.map((entry, index) => (
-                                <div className={entry.from === "you" ? "message-bubble message-bubble-self" : "message-bubble"} key={`${selectedThread.id}-${index}`}>
-                                  {entry.text}
-                                </div>
-                              ))
-                            )}
-                          </div>
-                          <form className="inbox-reply-form" onSubmit={handleSendInboxReply}>
-                            <input
-                              className="inbox-reply-input"
-                              value={inboxReplyInput}
-                              onChange={(e) => setInboxReplyInput(e.target.value)}
-                              placeholder="Type a message…"
-                            />
-                            <button className="inbox-reply-send" type="submit" disabled={!inboxReplyInput.trim()}>
-                              <Send className="h-4 w-4" />
-                            </button>
-                          </form>
+                          ))}
                         </div>
-                      ) : null}
-                    </div>
+                      </>
+                    ) : (
+                      <>
+                        <header className="inbox-fs-header">
+                          <button className="inbox-fs-back" onClick={() => setInboxView("list")} type="button" aria-label="Back to messages">
+                            <ArrowLeft size={20} />
+                          </button>
+                          <h2 className="inbox-fs-title">{selectedThread?.name ?? "Thread"}</h2>
+                        </header>
+                        {selectedThread ? (
+                          <div className="inbox-fs-conversation">
+                            <div className="inbox-fs-messages">
+                              {selectedThread.conversation.length === 0 ? (
+                                <p className="inbox-fs-empty">No messages yet — send your first one below.</p>
+                              ) : (
+                                selectedThread.conversation.map((entry, index) => (
+                                  <div className={entry.from === "you" ? "message-bubble message-bubble-self" : "message-bubble"} key={`${selectedThread.id}-${index}`}>
+                                    {entry.text}
+                                  </div>
+                                ))
+                              )}
+                            </div>
+                            <form className="inbox-reply-form" onSubmit={handleSendInboxReply}>
+                              <input
+                                className="inbox-reply-input"
+                                value={inboxReplyInput}
+                                onChange={(e) => setInboxReplyInput(e.target.value)}
+                                placeholder="Type a message…"
+                              />
+                              <button className="inbox-reply-send" type="submit" disabled={!inboxReplyInput.trim()}>
+                                <Send className="h-4 w-4" />
+                              </button>
+                            </form>
+                          </div>
+                        ) : null}
+                      </>
+                    )}
                   </div>
                 ) : null}
 
