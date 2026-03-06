@@ -444,7 +444,7 @@ const Index = () => {
                     const commentCount = commentsByVideo[item.id]?.length ?? item.starterComments.length;
 
                     return (
-                      <article className="feed-item" key={item.id}>
+                      <article className="feed-item" key={item.id} data-pitch-id={item.id}>
                         <div className="feed-media" onClick={() => handleVideoTap(item.id)}>
                           <div className="feed-gradient" aria-hidden="true" />
                           <video
