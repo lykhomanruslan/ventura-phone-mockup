@@ -787,16 +787,6 @@ const Index = () => {
                               <span className="action-label">Message</span>
                             </button>
 
-                            <button
-                              className={`action-pill ${isSaved ? "action-pill-saved" : ""} ${saveAnimatingId === item.id ? "action-pop" : ""}`}
-                              onClick={() => handleSaveToggle(item)}
-                              type="button"
-                              aria-label={`Save ${item.startupName}`}
-                              aria-pressed={isSaved}
-                            >
-                              <Bookmark className="action-icon" aria-hidden="true" fill={isSaved ? "currentColor" : "none"} />
-                              <span className="action-label">{isSaved ? "Saved" : "Save"}</span>
-                            </button>
                           </div>
 
                           <div className="feed-meta">
