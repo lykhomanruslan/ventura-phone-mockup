@@ -247,11 +247,16 @@ const Index = () => {
       const storedLikeCounts = window.localStorage.getItem(LIKE_COUNTS_STORAGE_KEY);
       const storedComments = window.localStorage.getItem(COMMENTS_STORAGE_KEY);
       const storedInbox = window.localStorage.getItem(INBOX_STORAGE_KEY);
+      const storedPipeline = window.localStorage.getItem(PIPELINE_STORAGE_KEY);
 
       if (storedLiked) setLikedVideos(JSON.parse(storedLiked));
       if (storedSaved) setSavedVideos(JSON.parse(storedSaved));
       if (storedLikeCounts) setLikeCounts({ ...starterLikeCounts, ...JSON.parse(storedLikeCounts) });
       if (storedComments) setCommentsByVideo({ ...starterComments, ...JSON.parse(storedComments) });
+      if (storedPipeline) {
+        const parsed = JSON.parse(storedPipeline);
+        if (Array.isArray(parsed)) setPipelineIds(parsed);
+      }
       if (storedInbox) {
         const parsed = JSON.parse(storedInbox) as InboxThread[];
         if (Array.isArray(parsed) && parsed.length > 0) {
