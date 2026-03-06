@@ -1988,4 +1988,192 @@ All colors MUST be HSL.
   .pitch-draft-delete-btn:hover {
     color: hsl(var(--destructive, 0 84% 60%));
   }
+
+  /* ── Progress bar ── */
+  .pitch-progress-bar {
+    @apply px-5 pt-1 pb-2;
+  }
+
+  .pitch-progress-track {
+    @apply w-full h-1 rounded-full overflow-hidden;
+    background: hsl(var(--muted));
+  }
+
+  .pitch-progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    background: hsl(var(--primary));
+  }
+
+  .pitch-progress-labels {
+    @apply flex justify-between mt-1.5;
+  }
+
+  .pitch-progress-label {
+    @apply text-[0.6rem] font-medium flex items-center gap-0.5;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-progress-label-active {
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-progress-label-done {
+    color: hsl(var(--primary));
+  }
+
+  /* ── Preview modal ── */
+  .pitch-preview-overlay {
+    @apply fixed inset-0 z-[200] flex items-center justify-center;
+    background: hsla(0 0% 0% / 0.7);
+    backdrop-filter: blur(8px);
+  }
+
+  .pitch-preview-modal {
+    @apply relative flex flex-col items-center gap-4 rounded-2xl p-5 w-[90%] max-w-[340px] max-h-[85vh] overflow-y-auto;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .pitch-preview-close {
+    @apply absolute top-3 right-3;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-preview-heading {
+    @apply text-[0.85rem] font-bold tracking-wide uppercase;
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-preview-card {
+    @apply w-full flex flex-col gap-3;
+  }
+
+  .pitch-preview-video-wrap {
+    @apply relative w-full rounded-xl overflow-hidden;
+    aspect-ratio: 9/16;
+    max-height: 320px;
+  }
+
+  .pitch-preview-video {
+    @apply w-full h-full object-cover;
+  }
+
+  .pitch-preview-video-overlay {
+    @apply absolute inset-0 flex flex-col justify-end;
+    background: linear-gradient(transparent 50%, hsla(0 0% 0% / 0.7));
+  }
+
+  .pitch-preview-overlay-bottom {
+    @apply p-3 flex flex-col gap-1;
+  }
+
+  .pitch-preview-handle {
+    @apply text-[0.72rem] font-semibold;
+    color: hsl(0 0% 100%);
+  }
+
+  .pitch-preview-oneliner {
+    @apply text-[0.66rem] leading-snug;
+    color: hsl(0 0% 100% / 0.85);
+  }
+
+  .pitch-preview-tags {
+    @apply flex flex-wrap gap-1 mt-1;
+  }
+
+  .pitch-preview-tag {
+    @apply text-[0.58rem] px-1.5 py-0.5 rounded-full;
+    background: hsl(0 0% 100% / 0.15);
+    color: hsl(0 0% 100% / 0.9);
+  }
+
+  .pitch-preview-deck-btn {
+    @apply inline-flex items-center gap-1.5 self-center text-[0.75rem] font-medium px-4 py-2 rounded-full transition-all;
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-preview-deck-btn:active {
+    transform: scale(0.96);
+  }
+
+  .pitch-preview-actions {
+    @apply flex gap-3 w-full;
+  }
+
+  .pitch-preview-actions .pitch-draft-btn,
+  .pitch-preview-actions .create-pitch-start-btn {
+    @apply flex-1 justify-center;
+  }
+
+  /* ── Discard dialog ── */
+  .pitch-discard-modal {
+    @apply flex flex-col items-center gap-3 rounded-2xl p-6 w-[85%] max-w-[300px] text-center;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .pitch-discard-title {
+    @apply text-[0.9rem] font-bold;
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-discard-sub {
+    @apply text-[0.72rem];
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-discard-actions {
+    @apply flex gap-3 w-full mt-1;
+  }
+
+  .pitch-discard-actions .pitch-draft-btn {
+    @apply flex-1;
+  }
+
+  .pitch-discard-confirm-btn {
+    @apply flex-1 rounded-full px-5 py-2.5 text-[0.78rem] font-medium transition-all duration-150;
+    background: hsl(var(--destructive, 0 84% 60%));
+    color: hsl(0 0% 100%);
+  }
+
+  .pitch-discard-confirm-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* ── Success screen ── */
+  .pitch-success-screen {
+    @apply flex flex-col items-center justify-center gap-4 text-center h-full px-6;
+    animation: pitchSuccessFadeIn 0.5s ease-out;
+  }
+
+  @keyframes pitchSuccessFadeIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .pitch-success-icon {
+    @apply flex items-center justify-center w-16 h-16 rounded-full;
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+  }
+
+  .pitch-success-title {
+    @apply text-[1.1rem] font-bold;
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-success-sub {
+    @apply text-[0.78rem];
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-success-actions {
+    @apply flex flex-col gap-2.5 w-full max-w-[220px] mt-2;
+  }
+
+  .pitch-success-actions .create-pitch-start-btn,
+  .pitch-success-actions .pitch-draft-btn {
+    @apply w-full justify-center;
+  }
 }

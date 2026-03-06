@@ -3,12 +3,14 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   Bookmark,
+  Check,
   ChevronDown,
   CirclePlus,
   Clapperboard,
   Compass,
   ExternalLink,
   Eye,
+  FileText,
   Filter,
   FolderKanban,
   Handshake,
@@ -22,6 +24,7 @@ import {
   Pause,
   Play,
   PlusCircle,
+  Rocket,
   Search,
   Send,
   Share2,
@@ -343,6 +346,10 @@ const Index = () => {
 
   // ── Post tab sub-view: "wizard" or "drafts" ──
   const [postView, setPostView] = useState<"wizard" | "drafts">("wizard");
+  const [showPreview, setShowPreview] = useState(false);
+  const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
+  const [showSuccessScreen, setShowSuccessScreen] = useState(false);
+  const [lastPublishedPitchId, setLastPublishedPitchId] = useState<string | null>(null);
 
   const validatePitchDetails = useCallback(() => {
     const errors: Partial<Record<keyof PitchDetails, string>> = {};
@@ -380,20 +387,40 @@ const Index = () => {
       isVerified: pitchDetails.isVerified,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
-    // Prepend so it appears first in feed
     setUserPitches((prev) => [newPitch, ...prev]);
-    toast.success(`${newPitch.startupName} is now live!`);
+    setShowPreview(false);
+    setLastPublishedPitchId(newPitch.id);
+    setShowSuccessScreen(true);
+  }, [pitchDetails, pitchVideoUrl, pitchDeckUrl, validatePitchDetails]);
+
+  const handleViewPublishedPitch = useCallback(() => {
+    if (!lastPublishedPitchId) return;
+    setShowSuccessScreen(false);
     setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
     setActiveTab("Home");
-    // Jump reel to the new pitch after DOM updates
     requestAnimationFrame(() => {
       const container = feedScrollRef.current;
       if (!container) return;
-      const target = container.querySelector(`[data-pitch-id="${newPitch.id}"]`) as HTMLElement | null;
+      const target = container.querySelector(`[data-pitch-id="${lastPublishedPitchId}"]`) as HTMLElement | null;
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      setCurrentVisibleId(newPitch.id);
+      setCurrentVisibleId(lastPublishedPitchId);
     });
-  }, [pitchDetails, pitchVideoUrl, pitchDeckUrl, validatePitchDetails]);
+  }, [lastPublishedPitchId]);
+
+  const handleDiscardPitch = useCallback(() => {
+    setShowDiscardConfirm(false);
+    setPitchStep(1);
+    if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
+    setPitchVideoUrl(null);
+    setPitchVideoSource(null);
+    if (pitchDeckSource === "upload" && pitchDeckUrl) URL.revokeObjectURL(pitchDeckUrl);
+    setPitchDeckUrl(null);
+    setPitchDeckSource(null);
+    setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
+    setPitchFormErrors({});
+    setActiveTab("Home");
+    toast("Pitch discarded");
+  }, [pitchVideoSource, pitchVideoUrl, pitchDeckSource, pitchDeckUrl]);
 
   const handleSaveDraft = useCallback(() => {
     const draft = {
@@ -482,6 +509,10 @@ const Index = () => {
     if (activeTab !== "Post") {
       setPitchStep(1);
       setPostView("wizard");
+      setShowPreview(false);
+      setShowDiscardConfirm(false);
+      setShowSuccessScreen(false);
+      setLastPublishedPitchId(null);
       if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
       setPitchVideoUrl(null);
       setPitchVideoSource(null);
@@ -1134,13 +1165,51 @@ const Index = () => {
                 {/* ── Create Pitch (Post) full-screen view ── */}
                 {activeTab === "Post" ? (
                   <div className="profile-fullscreen" aria-labelledby="create-pitch-title">
+                    {/* ── Success screen ── */}
+                    {showSuccessScreen ? (
+                      <div className="pitch-success-screen">
+                        <div className="pitch-success-icon"><Rocket size={40} /></div>
+                        <h2 className="pitch-success-title">Pitch is live! 🎉</h2>
+                        <p className="pitch-success-sub">{pitchDetails.startupName || "Your pitch"} is now in the feed.</p>
+                        <div className="pitch-success-actions">
+                          <button className="create-pitch-start-btn" type="button" onClick={handleViewPublishedPitch}>
+                            <Eye size={16} /> View pitch
+                          </button>
+                          <button className="pitch-draft-btn" type="button" onClick={() => { setShowSuccessScreen(false); setPitchDetails({ ...DEFAULT_PITCH_DETAILS }); setActiveTab("Inbox"); }}>
+                            <Mail size={16} /> Message inbox
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                    <>
                     <header className="profile-fs-header">
-                      <button className="inbox-fs-back" onClick={() => postView === "drafts" ? setPostView("wizard") : setActiveTab("Home")} type="button" aria-label="Back">
+                      <button className="inbox-fs-back" onClick={() => {
+                        if (postView === "drafts") { setPostView("wizard"); return; }
+                        const hasContent = pitchVideoUrl || pitchDeckUrl || pitchDetails.startupName.trim();
+                        if (hasContent) { setShowDiscardConfirm(true); } else { setActiveTab("Home"); }
+                      }} type="button" aria-label="Back">
                         <ArrowLeft size={20} />
                       </button>
                       <h2 className="profile-fs-title" id="create-pitch-title">{postView === "drafts" ? "Drafts" : "Create pitch"}</h2>
                       {postView === "wizard" && <span className="pitch-step-indicator">{pitchStep} / 3</span>}
                     </header>
+
+                    {/* ── Progress bar ── */}
+                    {postView === "wizard" && (
+                      <div className="pitch-progress-bar">
+                        <div className="pitch-progress-track">
+                          <div className="pitch-progress-fill" style={{ width: `${(pitchStep / 3) * 100}%` }} />
+                        </div>
+                        <div className="pitch-progress-labels">
+                          {["Video", "Deck", "Details"].map((label, i) => (
+                            <span key={label} className={`pitch-progress-label ${pitchStep > i ? "pitch-progress-label-done" : pitchStep === i + 1 ? "pitch-progress-label-active" : ""}`}>
+                              {pitchStep > i + 1 ? <Check size={10} /> : null} {label}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     <div className="profile-fs-scroll">
                       {postView === "wizard" ? (
                       <div className="create-pitch-container">
@@ -1372,7 +1441,7 @@ const Index = () => {
                               <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(2)}>Back</button>
                               <div className="pitch-final-actions">
                                 <button className="pitch-draft-btn" type="button" onClick={handleSaveDraft}>Save draft</button>
-                                <button className="create-pitch-start-btn" type="button" onClick={handlePublishPitch}>Publish</button>
+                                <button className="create-pitch-start-btn" type="button" onClick={() => { if (validatePitchDetails()) setShowPreview(true); }}>Preview & Publish</button>
                               </div>
                             </div>
                           </>
@@ -1414,6 +1483,61 @@ const Index = () => {
                       </div>
                       )}
                     </div>
+
+                    {/* ── Preview modal ── */}
+                    {showPreview && (
+                      <div className="pitch-preview-overlay" onClick={() => setShowPreview(false)}>
+                        <div className="pitch-preview-modal" onClick={(e) => e.stopPropagation()}>
+                          <button className="pitch-preview-close" type="button" onClick={() => setShowPreview(false)}><X size={18} /></button>
+                          <p className="pitch-preview-heading">Preview</p>
+                          <div className="pitch-preview-card">
+                            {pitchVideoUrl && (
+                              <div className="pitch-preview-video-wrap">
+                                <video src={pitchVideoUrl} muted loop playsInline autoPlay className="pitch-preview-video" />
+                                <div className="pitch-preview-video-overlay">
+                                  <div className="pitch-preview-overlay-bottom">
+                                    <p className="pitch-preview-handle">{pitchDetails.handle || "@handle"}</p>
+                                    <p className="pitch-preview-oneliner">{pitchDetails.oneLiner || "One-liner"}</p>
+                                    {pitchDetails.tagsRaw && (
+                                      <div className="pitch-preview-tags">
+                                        {pitchDetails.tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).slice(0, 3).map((t, i) => (
+                                          <span className="pitch-preview-tag" key={i}>{t.startsWith("#") ? t : `#${t}`}</span>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                            {pitchDeckUrl && (
+                              <button className="pitch-preview-deck-btn" type="button" onClick={() => window.open(pitchDeckUrl, "_blank")}>
+                                <FileText size={14} /> View Deck
+                              </button>
+                            )}
+                          </div>
+                          <div className="pitch-preview-actions">
+                            <button className="pitch-draft-btn" type="button" onClick={() => setShowPreview(false)}>Edit</button>
+                            <button className="create-pitch-start-btn" type="button" onClick={handlePublishPitch}>Publish now</button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* ── Discard confirm ── */}
+                    {showDiscardConfirm && (
+                      <div className="pitch-preview-overlay" onClick={() => setShowDiscardConfirm(false)}>
+                        <div className="pitch-discard-modal" onClick={(e) => e.stopPropagation()}>
+                          <p className="pitch-discard-title">Discard pitch?</p>
+                          <p className="pitch-discard-sub">You'll lose all unsaved progress.</p>
+                          <div className="pitch-discard-actions">
+                            <button className="pitch-draft-btn" type="button" onClick={() => setShowDiscardConfirm(false)}>Cancel</button>
+                            <button className="pitch-discard-confirm-btn" type="button" onClick={handleDiscardPitch}>Discard</button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    </>
+                    )}
                   </div>
                 ) : null}
 
