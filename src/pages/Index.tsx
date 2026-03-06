@@ -938,67 +938,101 @@ const Index = () => {
                       <button className="inbox-fs-back" onClick={() => setActiveTab("Home")} type="button" aria-label="Back">
                         <ArrowLeft size={20} />
                       </button>
-                      <h2 className="profile-fs-title" id="profile-panel-title">Profile</h2>
+                      <h2 className="profile-fs-title" id="profile-panel-title">{selectedFounder.handle}</h2>
                       <button className="profile-fs-settings" type="button" aria-label="Settings">
                         <SlidersHorizontal size={18} />
                       </button>
                     </header>
                     <div className="profile-fs-scroll">
-                      <div className="profile-fs-card">
+                      {/* Avatar + name row */}
+                      <div className="profile-top-row">
                         <div className="profile-fs-avatar">{selectedFounder.founderName.charAt(0)}</div>
-                        <p className="profile-eyebrow">{selectedFounder.startupName}</p>
-                        <h3 className="profile-name">{selectedFounder.founderName}</h3>
-                        <p className="profile-role">{selectedFounder.role}</p>
-                        <p className="profile-bio">{selectedFounder.bio}</p>
-                        <p className="profile-location">{selectedFounder.location}</p>
-                        {selectedFounder.website && (
-                          <a className="profile-website" href={selectedFounder.website} target="_blank" rel="noreferrer">
-                            {selectedFounder.website.replace(/^https?:\/\//, "")}
-                          </a>
-                        )}
-                         {selectedFounder.isVerified && (
-                          <div className="profile-verified-badge">
-                            <ShieldCheck size={14} /> Verified founder
-                          </div>
-                        )}
-                        <div className="profile-quick-actions">
-                          <a
-                            className="profile-quick-btn"
-                            href={selectedFounder.deckPdfSrc}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <FolderKanban size={15} />
-                            <span>Open Deck</span>
-                          </a>
-                          <button
-                            className="profile-quick-btn"
-                            type="button"
-                            onClick={() => handleMessageFounder(selectedFounder.founderName, selectedFounder.startupName)}
-                          >
-                            <Mail size={15} />
-                            <span>Message</span>
-                          </button>
-                          <button
-                            className={`profile-quick-btn ${pipelineIds.includes(selectedFounder.id) ? "profile-quick-btn-active" : ""}`}
-                            type="button"
-                            onClick={() => {
-                              if (pipelineIds.includes(selectedFounder.id)) {
-                                setPipelineIds((prev) => prev.filter((id) => id !== selectedFounder.id));
-                                toast("Removed from pipeline", { position: "bottom-center", duration: 1500 });
-                              } else {
-                                setPipelineIds((prev) => [...prev, selectedFounder.id]);
-                                toast.success("Saved to pipeline", { position: "bottom-center", duration: 1500 });
-                              }
-                            }}
-                          >
-                            <Bookmark size={15} fill={pipelineIds.includes(selectedFounder.id) ? "currentColor" : "none"} />
-                            <span>{pipelineIds.includes(selectedFounder.id) ? "In Pipeline" : "Save"}</span>
-                          </button>
+                        <div className="profile-top-info">
+                          <h3 className="profile-name">
+                            {selectedFounder.founderName}
+                            {selectedFounder.isVerified && (
+                              <span className="profile-verified-inline" title="Verified founder">
+                                <ShieldCheck size={14} />
+                              </span>
+                            )}
+                          </h3>
+                          <p className="profile-role">{selectedFounder.role}</p>
+                          <p className="profile-startup-label">{selectedFounder.startupName}</p>
                         </div>
                       </div>
-                      <div className="profile-fs-section">
-                        <p className="profile-fs-section-title">My pitches</p>
+
+                      {/* Stats row */}
+                      <div className="profile-stats-row">
+                        <div className="profile-stat">
+                          <span className="profile-stat-num">{selectedFounder.pitches.length}</span>
+                          <span className="profile-stat-label">Pitches</span>
+                        </div>
+                        <div className="profile-stat">
+                          <span className="profile-stat-num">{selectedFounder.pitches.reduce((s, p) => s + p.views, 0)}</span>
+                          <span className="profile-stat-label">Views</span>
+                        </div>
+                        <div className="profile-stat">
+                          <span className="profile-stat-num">{selectedFounder.pitches.reduce((s, p) => s + p.saves, 0)}</span>
+                          <span className="profile-stat-label">Saves</span>
+                        </div>
+                      </div>
+
+                      {/* Bio */}
+                      <div className="profile-bio-section">
+                        <p className="profile-bio">{selectedFounder.bio}</p>
+                        <div className="profile-meta-row">
+                          <span className="profile-location">{selectedFounder.location}</span>
+                          {selectedFounder.website && (
+                            <a className="profile-website" href={selectedFounder.website} target="_blank" rel="noreferrer">
+                              {selectedFounder.website.replace(/^https?:\/\//, "")}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Quick actions */}
+                      <div className="profile-quick-actions">
+                        <button
+                          className="profile-action-primary"
+                          type="button"
+                          onClick={() => handleMessageFounder(selectedFounder.founderName, selectedFounder.startupName)}
+                        >
+                          <Mail size={14} />
+                          Message
+                        </button>
+                        <a
+                          className="profile-action-secondary"
+                          href={selectedFounder.deckPdfSrc}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <FolderKanban size={14} />
+                          Deck
+                        </a>
+                        <button
+                          className={`profile-action-secondary ${pipelineIds.includes(selectedFounder.id) ? "profile-action-saved" : ""}`}
+                          type="button"
+                          onClick={() => {
+                            if (pipelineIds.includes(selectedFounder.id)) {
+                              setPipelineIds((prev) => prev.filter((id) => id !== selectedFounder.id));
+                              toast("Removed from pipeline", { position: "bottom-center", duration: 1500 });
+                            } else {
+                              setPipelineIds((prev) => [...prev, selectedFounder.id]);
+                              toast.success("Saved to pipeline", { position: "bottom-center", duration: 1500 });
+                            }
+                          }}
+                        >
+                          <Bookmark size={14} fill={pipelineIds.includes(selectedFounder.id) ? "currentColor" : "none"} />
+                          {pipelineIds.includes(selectedFounder.id) ? "Saved" : "Save"}
+                        </button>
+                      </div>
+
+                      {/* Divider */}
+                      <div className="profile-divider" />
+
+                      {/* Pitches section */}
+                      <div className="profile-pitches-section">
+                        <p className="profile-section-label">Pitches</p>
                         <div className="profile-pitches-list">
                           {selectedFounder.pitches.map((pitch, idx) => (
                             <button
