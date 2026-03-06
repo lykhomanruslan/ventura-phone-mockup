@@ -311,13 +311,11 @@ const Index = () => {
   }, []);
 
   const handleDiscoverCardClick = useCallback((itemId: string) => {
-    const index = feed.findIndex((f) => f.id === itemId);
     setActiveTab("Home");
-    // Allow DOM to update before scrolling
     requestAnimationFrame(() => {
       const container = feedScrollRef.current;
       if (!container) return;
-      const target = container.children[index] as HTMLElement | undefined;
+      const target = container.querySelector(`[data-pitch-id="${itemId}"]`) as HTMLElement | null;
       target?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }, []);
