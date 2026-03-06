@@ -1069,6 +1069,78 @@ const Index = () => {
                     </div>
                   </div>
                 ) : null}
+
+                {/* ── Investor actions menu ── */}
+                {investorMenuId ? (() => {
+                  const menuItem = feed.find((f) => f.id === investorMenuId);
+                  if (!menuItem) return null;
+                  return (
+                    <div className="comment-modal-overlay" role="dialog" aria-modal="true" onClick={() => setInvestorMenuId(null)}>
+                      <div className="investor-menu" onClick={(e) => e.stopPropagation()}>
+                        <div className="comment-modal-handle" aria-hidden="true" />
+                        <div className="investor-menu-header">
+                          <h2 className="comment-modal-title">{menuItem.startupName}</h2>
+                          <button className="comment-close-button" onClick={() => setInvestorMenuId(null)} type="button" aria-label="Close menu">
+                            <X className="comment-close-icon" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div className="investor-menu-options">
+                          <button className="investor-menu-option" onClick={() => handleSaveToPipeline(menuItem)} type="button">
+                            <FolderKanban size={18} />
+                            <span>Save to pipeline</span>
+                          </button>
+                          <button className="investor-menu-option" onClick={() => handleShareWithPartner(menuItem)} type="button">
+                            <Share2 size={18} />
+                            <span>Share with partner</span>
+                          </button>
+                          <button className="investor-menu-option" onClick={() => { setInvestorMenuId(null); setPassModalId(menuItem.id); }} type="button">
+                            <ThumbsDown size={18} />
+                            <span>Pass</span>
+                          </button>
+                          <button className="investor-menu-option" onClick={() => handleRequestIntro(menuItem)} type="button">
+                            <Handshake size={18} />
+                            <span>Request intro</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })() : null}
+
+                {/* ── Pass modal ── */}
+                {passModalId ? (
+                  <div className="comment-modal-overlay" role="dialog" aria-modal="true" onClick={() => setPassModalId(null)}>
+                    <div className="investor-menu" onClick={(e) => e.stopPropagation()}>
+                      <div className="comment-modal-handle" aria-hidden="true" />
+                      <div className="investor-menu-header">
+                        <h2 className="comment-modal-title">Pass — reason (optional)</h2>
+                        <button className="comment-close-button" onClick={() => setPassModalId(null)} type="button" aria-label="Close">
+                          <X className="comment-close-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+                      <div className="investor-menu-options">
+                        {PASS_REASONS.map((reason) => (
+                          <button className="investor-menu-option" key={reason} onClick={() => handlePass(reason)} type="button">
+                            <span>{reason}</span>
+                          </button>
+                        ))}
+                        <button className="investor-menu-option investor-menu-option-muted" onClick={() => handlePass("")} type="button">
+                          <span>Skip — no reason</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* ── Intro request confirmation ── */}
+                {introModalId ? (
+                  <div className="intro-toast-overlay" aria-live="polite">
+                    <div className="intro-toast">
+                      <Handshake size={20} />
+                      <span>Intro request sent (demo)</span>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>
