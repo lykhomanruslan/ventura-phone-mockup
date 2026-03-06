@@ -1201,9 +1201,9 @@ const Index = () => {
                               <button
                                 className="create-pitch-drafts-btn"
                                 type="button"
-                                onClick={() => toast("Drafts coming soon!")}
+                                onClick={() => setPostView("drafts")}
                               >
-                                View drafts
+                                View drafts{pitchDrafts.length > 0 ? ` (${pitchDrafts.length})` : ""}
                               </button>
                               <button
                                 className="create-pitch-start-btn"
