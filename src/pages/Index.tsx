@@ -1163,12 +1163,8 @@ const Index = () => {
                     <div className="deck-fs-header">
                       <button className="deck-fs-back" onClick={() => setActiveDeck(null)} type="button" aria-label="Back">
                         <ArrowLeft size={18} />
-                        <span>Back</span>
                       </button>
-                      <div className="deck-fs-title-group">
-                        <span className="deck-fs-label">Deck</span>
-                        <span className="deck-fs-title">{activeDeck.title}</span>
-                      </div>
+                      <span className="deck-fs-title">{activeDeck.title}</span>
                     </div>
 
                     <div className="deck-fs-body">
