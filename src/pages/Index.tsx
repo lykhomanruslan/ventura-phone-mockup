@@ -413,13 +413,13 @@ const Index = () => {
   }, [activeTab]);
 
   const selectedFounder = useMemo(
-    () => feed.find((f) => f.id === selectedPitchId) ?? feed[0],
-    [selectedPitchId],
+    () => allFeed.find((f) => f.id === selectedPitchId) ?? allFeed[0],
+    [selectedPitchId, allFeed],
   );
 
   const founderProfileData = useMemo(
-    () => (founderProfileId ? feed.find((f) => f.id === founderProfileId) ?? null : null),
-    [founderProfileId],
+    () => (founderProfileId ? allFeed.find((f) => f.id === founderProfileId) ?? null : null),
+    [founderProfileId, allFeed],
   );
 
   const handleOpenFounderProfile = useCallback((pitchId: string) => {
@@ -440,18 +440,18 @@ const Index = () => {
   );
 
   const filteredFeed = useMemo(() => {
-    return feed.filter((item) => {
+    return allFeed.filter((item) => {
       if (filters.stage !== "All" && item.stage !== filters.stage) return false;
       if (filters.sector !== "All" && item.sector !== filters.sector) return false;
       if (filters.region !== "All" && item.region !== filters.region) return false;
       if (filters.verifiedOnly && !item.isVerified) return false;
       return true;
     });
-  }, [filters]);
+  }, [filters, allFeed]);
 
   const activeCommentVideo = useMemo(
-    () => feed.find((item) => item.id === activeCommentVideoId) ?? null,
-    [activeCommentVideoId],
+    () => allFeed.find((item) => item.id === activeCommentVideoId) ?? null,
+    [activeCommentVideoId, allFeed],
   );
 
   // ── localStorage hydration ──
@@ -707,7 +707,7 @@ const Index = () => {
   };
 
   const handlePass = (reason: string) => {
-    const item = feed.find((f) => f.id === passModalId);
+    const item = allFeed.find((f) => f.id === passModalId);
     setPassModalId(null);
     setInvestorMenuId(null);
     toast(`Passed on ${item?.startupName ?? "pitch"}${reason ? `: ${reason}` : ""}`, { position: "bottom-center", duration: 2000 });
@@ -732,7 +732,7 @@ const Index = () => {
     }
   };
 
-  const pipelineFeed = useMemo(() => feed.filter((item) => pipelineIds.includes(item.id)), [pipelineIds]);
+  const pipelineFeed = useMemo(() => allFeed.filter((item) => pipelineIds.includes(item.id)), [pipelineIds, allFeed]);
 
   const handleOpenComments = (itemId: string) => {
     setActiveCommentVideoId(itemId);
