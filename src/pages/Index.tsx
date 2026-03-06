@@ -514,6 +514,7 @@ const Index = () => {
     }
     setActiveDeck(null);
     setActiveTab("Inbox");
+    setInboxView("thread");
     setFeedbackMessage(`Drafting message to ${founderName}`);
   }, [inboxThreads]);
 
