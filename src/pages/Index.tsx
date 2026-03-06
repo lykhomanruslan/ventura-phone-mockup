@@ -324,6 +324,79 @@ const Index = () => {
     setPitchDeckSource("demo");
   }, [pitchDeckSource, pitchDeckUrl]);
 
+  // ── Pitch details form state ──
+  const [pitchDetails, setPitchDetails] = useState<PitchDetails>({ ...DEFAULT_PITCH_DETAILS });
+  const [pitchFormErrors, setPitchFormErrors] = useState<Partial<Record<keyof PitchDetails, string>>>({});
+
+  // ── User-created pitches (published) & drafts ──
+  const [userPitches, setUserPitches] = useState<typeof feed>(() => {
+    try { const s = localStorage.getItem(USER_PITCHES_STORAGE_KEY); return s ? JSON.parse(s) : []; } catch { return []; }
+  });
+  const [pitchDrafts, setPitchDrafts] = useState<Array<{ id: string; details: PitchDetails; videoUrl: string | null; deckUrl: string | null; createdAt: string }>>(() => {
+    try { const s = localStorage.getItem(DRAFTS_STORAGE_KEY); return s ? JSON.parse(s) : []; } catch { return []; }
+  });
+
+  useEffect(() => { localStorage.setItem(USER_PITCHES_STORAGE_KEY, JSON.stringify(userPitches)); }, [userPitches]);
+  useEffect(() => { localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(pitchDrafts)); }, [pitchDrafts]);
+
+  const allFeed = useMemo(() => [...feed, ...userPitches], [userPitches]);
+
+  const validatePitchDetails = useCallback(() => {
+    const errors: Partial<Record<keyof PitchDetails, string>> = {};
+    if (!pitchDetails.startupName.trim()) errors.startupName = "Required";
+    if (!pitchDetails.founderName.trim()) errors.founderName = "Required";
+    if (!pitchDetails.handle.trim()) errors.handle = "Required";
+    else if (!pitchDetails.handle.trim().startsWith("@")) errors.handle = "Must start with @";
+    if (!pitchDetails.oneLiner.trim()) errors.oneLiner = "Required";
+    else if (pitchDetails.oneLiner.length > 120) errors.oneLiner = "Max 120 characters";
+    setPitchFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  }, [pitchDetails]);
+
+  const handlePublishPitch = useCallback(() => {
+    if (!validatePitchDetails()) return;
+    const tags = pitchDetails.tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).map((t) => t.startsWith("#") ? t : `#${t}`);
+    const newPitch = {
+      id: `pitch-user-${Date.now()}`,
+      founderName: pitchDetails.founderName.trim(),
+      startupName: pitchDetails.startupName.trim(),
+      handle: pitchDetails.handle.trim(),
+      role: "Founder & CEO",
+      bio: pitchDetails.oneLiner.trim(),
+      location: "",
+      website: "",
+      caption: pitchDetails.oneLiner.trim(),
+      tags,
+      likeCount: 0,
+      starterComments: [] as string[],
+      videoSrc: pitchVideoUrl ?? videoSlide1,
+      deckPdfSrc: pitchDeckUrl ?? refillrouteDeckPdf,
+      stage: pitchDetails.stage,
+      sector: pitchDetails.sector,
+      region: pitchDetails.region,
+      isVerified: pitchDetails.isVerified,
+      pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
+    };
+    setUserPitches((prev) => [...prev, newPitch]);
+    toast.success(`${newPitch.startupName} is now live!`);
+    setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
+    setActiveTab("Home");
+  }, [pitchDetails, pitchVideoUrl, pitchDeckUrl, validatePitchDetails]);
+
+  const handleSaveDraft = useCallback(() => {
+    const draft = {
+      id: `draft-${Date.now()}`,
+      details: { ...pitchDetails },
+      videoUrl: pitchVideoUrl,
+      deckUrl: pitchDeckUrl,
+      createdAt: new Date().toISOString(),
+    };
+    setPitchDrafts((prev) => [...prev, draft]);
+    toast.success("Draft saved");
+    setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
+    setActiveTab("Home");
+  }, [pitchDetails, pitchVideoUrl, pitchDeckUrl]);
+
   // Reset wizard when leaving Post tab
   useEffect(() => {
     if (activeTab !== "Post") {
@@ -334,6 +407,8 @@ const Index = () => {
       if (pitchDeckSource === "upload" && pitchDeckUrl) URL.revokeObjectURL(pitchDeckUrl);
       setPitchDeckUrl(null);
       setPitchDeckSource(null);
+      setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
+      setPitchFormErrors({});
     }
   }, [activeTab]);
 
