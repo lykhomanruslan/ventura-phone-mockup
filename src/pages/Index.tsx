@@ -219,6 +219,17 @@ const Index = () => {
   const [introModalId, setIntroModalId] = useState<string | null>(null);
   const [discoverSubTab, setDiscoverSubTab] = useState<"explore" | "pipeline">("explore");
   const longPressTimer = useRef<number | null>(null);
+  const [selectedPitchId, setSelectedPitchId] = useState<string>(feed[0].id);
+
+  const selectedFounder = useMemo(
+    () => feed.find((f) => f.id === selectedPitchId) ?? feed[0],
+    [selectedPitchId],
+  );
+
+  const handleOpenProfile = useCallback((pitchId: string) => {
+    setSelectedPitchId(pitchId);
+    setActiveTab("Profile");
+  }, []);
 
   const selectedThread = useMemo(
     () => inboxThreads.find((t) => t.id === selectedThreadId) ?? null,
@@ -694,7 +705,7 @@ const Index = () => {
 
                             <div className="feed-bottom-row">
                               <div className="feed-copy">
-                                <div>
+                                <div onClick={(e) => { e.stopPropagation(); handleOpenProfile(item.id); }} className="cursor-pointer">
                                   <p className="feed-handle">
                                     {item.handle}
                                     {item.isVerified && (
@@ -911,6 +922,9 @@ const Index = () => {
                 {activeTab === "Profile" ? (
                   <div className="profile-fullscreen" aria-labelledby="profile-panel-title">
                     <header className="profile-fs-header">
+                      <button className="inbox-fs-back" onClick={() => setActiveTab("Home")} type="button" aria-label="Back">
+                        <ArrowLeft size={20} />
+                      </button>
                       <h2 className="profile-fs-title" id="profile-panel-title">Profile</h2>
                       <button className="profile-fs-settings" type="button" aria-label="Settings">
                         <SlidersHorizontal size={18} />
@@ -918,24 +932,38 @@ const Index = () => {
                     </header>
                     <div className="profile-fs-scroll">
                       <div className="profile-fs-card">
-                        <div className="profile-fs-avatar">{profileData.founderName.charAt(0)}</div>
-                        <p className="profile-eyebrow">{profileData.company}</p>
-                        <h3 className="profile-name">{profileData.founderName}</h3>
-                        <p className="profile-role">{profileData.role}</p>
-                        <p className="profile-bio">{profileData.bio}</p>
-                        <p className="profile-location">{profileData.location}</p>
+                        <div className="profile-fs-avatar">{selectedFounder.founderName.charAt(0)}</div>
+                        <p className="profile-eyebrow">{selectedFounder.startupName}</p>
+                        <h3 className="profile-name">{selectedFounder.founderName}</h3>
+                        <p className="profile-role">{selectedFounder.role}</p>
+                        <p className="profile-bio">{selectedFounder.bio}</p>
+                        <p className="profile-location">{selectedFounder.location}</p>
+                        {selectedFounder.website && (
+                          <a className="profile-website" href={selectedFounder.website} target="_blank" rel="noreferrer">
+                            {selectedFounder.website.replace(/^https?:\/\//, "")}
+                          </a>
+                        )}
+                        {selectedFounder.isVerified && (
+                          <div className="profile-verified-badge">
+                            <ShieldCheck size={14} /> Verified founder
+                          </div>
+                        )}
                       </div>
                       <div className="profile-fs-section">
-                        <p className="profile-fs-section-title">My pitches</p>
-                        {profileData.myPitches.map((pitch) => (
-                          <div className="profile-fs-pitch" key={pitch.id}>
-                            <div>
-                              <p className="pitch-title">{pitch.title}</p>
-                              <p className="pitch-focus">{pitch.focus}</p>
-                            </div>
-                            <span className="pitch-stage">{pitch.stage}</span>
+                        <p className="profile-fs-section-title">About the pitch</p>
+                        <div className="profile-fs-pitch">
+                          <div>
+                            <p className="pitch-title">{selectedFounder.startupName}</p>
+                            <p className="pitch-focus">{selectedFounder.stage} · {selectedFounder.sector} · {selectedFounder.region}</p>
                           </div>
-                        ))}
+                          <button
+                            className="deck-pill"
+                            onClick={() => handleDeckOpen(selectedFounder)}
+                            type="button"
+                          >
+                            <span>DECK</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
