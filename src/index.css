@@ -768,70 +768,75 @@ All colors MUST be HSL.
   }
 
   .message-bubble {
-    @apply max-w-[90%] rounded-[1.3rem] rounded-bl-sm px-4 py-3 text-sm leading-6 text-foreground;
-    background-color: hsl(var(--secondary));
+    @apply max-w-[85%] rounded-[1.2rem] rounded-bl-sm px-3.5 py-2.5 text-sm leading-relaxed;
+    background: hsl(0 0% 100% / 0.1);
+    color: hsl(0 0% 100% / 0.88);
   }
 
   .message-bubble-self {
-    @apply ml-auto rounded-bl-[1.3rem] rounded-br-sm text-primary-foreground;
-    background-color: hsl(var(--primary));
+    @apply ml-auto rounded-bl-[1.2rem] rounded-br-sm;
+    background: hsl(var(--primary) / 0.85);
+    color: hsl(0 0% 100%);
   }
 
   .conversation-empty {
     @apply py-6 text-center text-xs italic;
-    color: hsl(var(--muted-foreground));
+    color: hsl(0 0% 100% / 0.35);
   }
 
   .inbox-reply-form {
-    @apply mt-2 flex items-center gap-2 rounded-[1.2rem] border px-3 py-2;
-    border-color: hsl(var(--border));
-    background-color: hsl(var(--card));
+    @apply mt-2 flex items-center gap-2 rounded-full border px-3.5 py-2;
+    border-color: hsl(0 0% 100% / 0.1);
+    background-color: hsl(0 0% 100% / 0.06);
   }
 
   .inbox-reply-input {
     @apply flex-1 bg-transparent text-sm outline-none;
-    color: hsl(var(--foreground));
+    color: hsl(0 0% 100% / 0.9);
   }
 
   .inbox-reply-input::placeholder {
-    color: hsl(var(--muted-foreground));
+    color: hsl(0 0% 100% / 0.35);
   }
 
   .inbox-reply-send {
     @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-opacity;
-    color: hsl(var(--primary));
+    color: hsl(0 0% 100% / 0.8);
   }
 
   .inbox-reply-send:disabled {
-    opacity: 0.3;
+    opacity: 0.2;
   }
 
   /* ── Inbox full-screen ── */
 
   .inbox-fullscreen {
     @apply absolute inset-0 z-40 flex flex-col;
-    background-color: hsl(220 15% 8%);
+    background: hsl(0 0% 0% / 0.85);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
     color: hsl(0 0% 92%);
   }
 
   .inbox-fs-header {
-    @apply flex items-center gap-3 px-4 py-3 border-b;
-    border-color: hsl(220 10% 18%);
+    @apply flex items-center gap-3 px-4 py-2.5;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.08);
     padding-top: max(env(safe-area-inset-top, 12px), 48px);
   }
 
   .inbox-fs-title {
-    @apply text-base font-semibold;
-    color: hsl(0 0% 95%);
+    @apply text-sm font-semibold tracking-wide uppercase;
+    color: hsl(0 0% 100% / 0.9);
+    letter-spacing: 0.06em;
   }
 
   .inbox-fs-back {
     @apply inline-flex items-center justify-center rounded-full h-8 w-8 -ml-1 transition-colors;
-    color: hsl(0 0% 90%);
+    color: hsl(0 0% 100% / 0.8);
   }
 
   .inbox-fs-back:hover {
-    background-color: hsl(220 10% 16%);
+    background-color: hsl(0 0% 100% / 0.1);
   }
 
   .inbox-fs-list {
@@ -839,18 +844,18 @@ All colors MUST be HSL.
   }
 
   .inbox-fs-thread-btn {
-    @apply flex items-center gap-3 w-full px-4 py-3 text-left transition-colors border-b;
-    border-color: hsl(220 10% 14%);
+    @apply flex items-center gap-3 w-full px-4 py-3 text-left transition-colors;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.06);
   }
 
   .inbox-fs-thread-btn:hover {
-    background-color: hsl(220 10% 12%);
+    background-color: hsl(0 0% 100% / 0.06);
   }
 
   .inbox-fs-avatar {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold;
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold;
+    background: hsl(0 0% 100% / 0.12);
+    color: hsl(0 0% 100% / 0.85);
   }
 
   .inbox-fs-thread-info {
@@ -859,12 +864,12 @@ All colors MUST be HSL.
 
   .inbox-fs-thread-name {
     @apply text-sm font-medium truncate;
-    color: hsl(0 0% 92%);
+    color: hsl(0 0% 100% / 0.92);
   }
 
   .inbox-fs-thread-snippet {
     @apply text-xs truncate;
-    color: hsl(220 10% 55%);
+    color: hsl(0 0% 100% / 0.45);
   }
 
   .inbox-fs-conversation {
@@ -877,14 +882,14 @@ All colors MUST be HSL.
 
   .inbox-fs-empty {
     @apply py-10 text-center text-xs italic;
-    color: hsl(220 10% 50%);
+    color: hsl(0 0% 100% / 0.35);
   }
 
   .inbox-fs-conversation .inbox-reply-form {
     @apply mx-3 mb-3 mt-0;
     margin-bottom: max(env(safe-area-inset-bottom, 12px), 70px);
-    border-color: hsl(220 10% 18%);
-    background-color: hsl(220 12% 12%);
+    border-color: hsl(0 0% 100% / 0.1);
+    background-color: hsl(0 0% 100% / 0.08);
   }
 
   .profile-card {
