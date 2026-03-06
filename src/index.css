@@ -883,6 +883,8 @@ All colors MUST be HSL.
   .inbox-fs-conversation .inbox-reply-form {
     @apply mx-3 mb-3 mt-0;
     margin-bottom: max(env(safe-area-inset-bottom, 12px), 70px);
+    border-color: hsl(220 10% 18%);
+    background-color: hsl(220 12% 12%);
   }
 
   .profile-card {
