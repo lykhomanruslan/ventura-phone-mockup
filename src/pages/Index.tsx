@@ -332,6 +332,7 @@ const Index = () => {
     setActiveTab(tab);
     setFeedbackMessage(`${tab} opened`);
     if (tab === "Inbox") {
+      setInboxView("list");
       setSelectedThreadId(inboxThreads[0]?.id ?? "");
     }
   };
