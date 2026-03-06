@@ -819,7 +819,7 @@ const Index = () => {
 
                             <div className="feed-bottom-row">
                               <div className="feed-copy">
-                                <div onClick={(e) => { e.stopPropagation(); handleOpenProfile(item.id); }} className="cursor-pointer">
+                                <div onClick={(e) => { e.stopPropagation(); handleOpenFounderProfile(item.id); }} className="cursor-pointer">
                                   <p className="feed-handle">
                                     {item.handle}
                                     {item.isVerified && (
