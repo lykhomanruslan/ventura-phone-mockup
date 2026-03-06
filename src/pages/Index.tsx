@@ -200,6 +200,34 @@ const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
 const INBOX_STORAGE_KEY = "pitch-feed-inbox";
 const PIPELINE_STORAGE_KEY = "pitch-feed-pipeline";
 const NOTES_STORAGE_KEY = "pitch-feed-notes";
+const DRAFTS_STORAGE_KEY = "pitch-feed-drafts";
+const USER_PITCHES_STORAGE_KEY = "pitch-feed-user-pitches";
+
+interface PitchDetails {
+  startupName: string;
+  founderName: string;
+  handle: string;
+  oneLiner: string;
+  tagsRaw: string;
+  stage: Stage;
+  sector: Sector;
+  region: Region;
+  visibility: "public" | "draft";
+  isVerified: boolean;
+}
+
+const DEFAULT_PITCH_DETAILS: PitchDetails = {
+  startupName: "",
+  founderName: "",
+  handle: "",
+  oneLiner: "",
+  tagsRaw: "",
+  stage: "Pre-seed",
+  sector: "SaaS",
+  region: "US",
+  visibility: "public",
+  isVerified: false,
+};
 
 const PASS_REASONS = ["Not the right sector", "Too early stage", "Valuation concerns", "Competitive landscape", "Other"];
 
@@ -296,6 +324,79 @@ const Index = () => {
     setPitchDeckSource("demo");
   }, [pitchDeckSource, pitchDeckUrl]);
 
+  // ── Pitch details form state ──
+  const [pitchDetails, setPitchDetails] = useState<PitchDetails>({ ...DEFAULT_PITCH_DETAILS });
+  const [pitchFormErrors, setPitchFormErrors] = useState<Partial<Record<keyof PitchDetails, string>>>({});
+
+  // ── User-created pitches (published) & drafts ──
+  const [userPitches, setUserPitches] = useState<typeof feed>(() => {
+    try { const s = localStorage.getItem(USER_PITCHES_STORAGE_KEY); return s ? JSON.parse(s) : []; } catch { return []; }
+  });
+  const [pitchDrafts, setPitchDrafts] = useState<Array<{ id: string; details: PitchDetails; videoUrl: string | null; deckUrl: string | null; createdAt: string }>>(() => {
+    try { const s = localStorage.getItem(DRAFTS_STORAGE_KEY); return s ? JSON.parse(s) : []; } catch { return []; }
+  });
+
+  useEffect(() => { localStorage.setItem(USER_PITCHES_STORAGE_KEY, JSON.stringify(userPitches)); }, [userPitches]);
+  useEffect(() => { localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(pitchDrafts)); }, [pitchDrafts]);
+
+  const allFeed = useMemo(() => [...feed, ...userPitches], [userPitches]);
+
+  const validatePitchDetails = useCallback(() => {
+    const errors: Partial<Record<keyof PitchDetails, string>> = {};
+    if (!pitchDetails.startupName.trim()) errors.startupName = "Required";
+    if (!pitchDetails.founderName.trim()) errors.founderName = "Required";
+    if (!pitchDetails.handle.trim()) errors.handle = "Required";
+    else if (!pitchDetails.handle.trim().startsWith("@")) errors.handle = "Must start with @";
+    if (!pitchDetails.oneLiner.trim()) errors.oneLiner = "Required";
+    else if (pitchDetails.oneLiner.length > 120) errors.oneLiner = "Max 120 characters";
+    setPitchFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  }, [pitchDetails]);
+
+  const handlePublishPitch = useCallback(() => {
+    if (!validatePitchDetails()) return;
+    const tags = pitchDetails.tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).map((t) => t.startsWith("#") ? t : `#${t}`);
+    const newPitch = {
+      id: `pitch-user-${Date.now()}`,
+      founderName: pitchDetails.founderName.trim(),
+      startupName: pitchDetails.startupName.trim(),
+      handle: pitchDetails.handle.trim(),
+      role: "Founder & CEO",
+      bio: pitchDetails.oneLiner.trim(),
+      location: "",
+      website: "",
+      caption: pitchDetails.oneLiner.trim(),
+      tags,
+      likeCount: 0,
+      starterComments: [] as string[],
+      videoSrc: pitchVideoUrl ?? videoSlide1,
+      deckPdfSrc: pitchDeckUrl ?? refillrouteDeckPdf,
+      stage: pitchDetails.stage,
+      sector: pitchDetails.sector,
+      region: pitchDetails.region,
+      isVerified: pitchDetails.isVerified,
+      pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
+    };
+    setUserPitches((prev) => [...prev, newPitch]);
+    toast.success(`${newPitch.startupName} is now live!`);
+    setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
+    setActiveTab("Home");
+  }, [pitchDetails, pitchVideoUrl, pitchDeckUrl, validatePitchDetails]);
+
+  const handleSaveDraft = useCallback(() => {
+    const draft = {
+      id: `draft-${Date.now()}`,
+      details: { ...pitchDetails },
+      videoUrl: pitchVideoUrl,
+      deckUrl: pitchDeckUrl,
+      createdAt: new Date().toISOString(),
+    };
+    setPitchDrafts((prev) => [...prev, draft]);
+    toast.success("Draft saved");
+    setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
+    setActiveTab("Home");
+  }, [pitchDetails, pitchVideoUrl, pitchDeckUrl]);
+
   // Reset wizard when leaving Post tab
   useEffect(() => {
     if (activeTab !== "Post") {
@@ -306,17 +407,19 @@ const Index = () => {
       if (pitchDeckSource === "upload" && pitchDeckUrl) URL.revokeObjectURL(pitchDeckUrl);
       setPitchDeckUrl(null);
       setPitchDeckSource(null);
+      setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
+      setPitchFormErrors({});
     }
   }, [activeTab]);
 
   const selectedFounder = useMemo(
-    () => feed.find((f) => f.id === selectedPitchId) ?? feed[0],
-    [selectedPitchId],
+    () => allFeed.find((f) => f.id === selectedPitchId) ?? allFeed[0],
+    [selectedPitchId, allFeed],
   );
 
   const founderProfileData = useMemo(
-    () => (founderProfileId ? feed.find((f) => f.id === founderProfileId) ?? null : null),
-    [founderProfileId],
+    () => (founderProfileId ? allFeed.find((f) => f.id === founderProfileId) ?? null : null),
+    [founderProfileId, allFeed],
   );
 
   const handleOpenFounderProfile = useCallback((pitchId: string) => {
@@ -337,18 +440,18 @@ const Index = () => {
   );
 
   const filteredFeed = useMemo(() => {
-    return feed.filter((item) => {
+    return allFeed.filter((item) => {
       if (filters.stage !== "All" && item.stage !== filters.stage) return false;
       if (filters.sector !== "All" && item.sector !== filters.sector) return false;
       if (filters.region !== "All" && item.region !== filters.region) return false;
       if (filters.verifiedOnly && !item.isVerified) return false;
       return true;
     });
-  }, [filters]);
+  }, [filters, allFeed]);
 
   const activeCommentVideo = useMemo(
-    () => feed.find((item) => item.id === activeCommentVideoId) ?? null,
-    [activeCommentVideoId],
+    () => allFeed.find((item) => item.id === activeCommentVideoId) ?? null,
+    [activeCommentVideoId, allFeed],
   );
 
   // ── localStorage hydration ──
@@ -604,7 +707,7 @@ const Index = () => {
   };
 
   const handlePass = (reason: string) => {
-    const item = feed.find((f) => f.id === passModalId);
+    const item = allFeed.find((f) => f.id === passModalId);
     setPassModalId(null);
     setInvestorMenuId(null);
     toast(`Passed on ${item?.startupName ?? "pitch"}${reason ? `: ${reason}` : ""}`, { position: "bottom-center", duration: 2000 });
@@ -629,7 +732,7 @@ const Index = () => {
     }
   };
 
-  const pipelineFeed = useMemo(() => feed.filter((item) => pipelineIds.includes(item.id)), [pipelineIds]);
+  const pipelineFeed = useMemo(() => allFeed.filter((item) => pipelineIds.includes(item.id)), [pipelineIds, allFeed]);
 
   const handleOpenComments = (itemId: string) => {
     setActiveCommentVideoId(itemId);
@@ -1103,14 +1206,94 @@ const Index = () => {
                         )}
 
                         {pitchStep === 3 && (
-                          <div className="pitch-placeholder-step">
+                          <>
                             <p className="create-pitch-step-title">Details</p>
-                            <p className="create-pitch-subheader">Add caption and tags (coming soon)</p>
-                            <div className="pitch-wizard-nav">
-                              <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(2)}>Back</button>
-                              <button className="create-pitch-start-btn" type="button" onClick={() => { toast("Pitch published (demo)"); setActiveTab("Home"); }}>Publish</button>
+                            <p className="create-pitch-subheader">Fill in your pitch details</p>
+
+                            <div className="pitch-form">
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">Startup name *</span>
+                                <input className={`pitch-field-input ${pitchFormErrors.startupName ? "pitch-field-error" : ""}`} type="text" placeholder="e.g. RefillRoute" value={pitchDetails.startupName} onChange={(e) => setPitchDetails((p) => ({ ...p, startupName: e.target.value }))} />
+                                {pitchFormErrors.startupName && <span className="pitch-error-text">{pitchFormErrors.startupName}</span>}
+                              </label>
+
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">Founder name *</span>
+                                <input className={`pitch-field-input ${pitchFormErrors.founderName ? "pitch-field-error" : ""}`} type="text" placeholder="e.g. Maya Chen" value={pitchDetails.founderName} onChange={(e) => setPitchDetails((p) => ({ ...p, founderName: e.target.value }))} />
+                                {pitchFormErrors.founderName && <span className="pitch-error-text">{pitchFormErrors.founderName}</span>}
+                              </label>
+
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">Handle *</span>
+                                <input className={`pitch-field-input ${pitchFormErrors.handle ? "pitch-field-error" : ""}`} type="text" placeholder="@yourhandle" value={pitchDetails.handle} onChange={(e) => setPitchDetails((p) => ({ ...p, handle: e.target.value }))} />
+                                {pitchFormErrors.handle && <span className="pitch-error-text">{pitchFormErrors.handle}</span>}
+                              </label>
+
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">One-liner * <span className="pitch-char-count">{pitchDetails.oneLiner.length}/120</span></span>
+                                <input className={`pitch-field-input ${pitchFormErrors.oneLiner ? "pitch-field-error" : ""}`} type="text" maxLength={120} placeholder="What does your startup do?" value={pitchDetails.oneLiner} onChange={(e) => setPitchDetails((p) => ({ ...p, oneLiner: e.target.value }))} />
+                                {pitchFormErrors.oneLiner && <span className="pitch-error-text">{pitchFormErrors.oneLiner}</span>}
+                              </label>
+
+                              <label className="pitch-field">
+                                <span className="pitch-field-label">Tags (comma-separated)</span>
+                                <input className="pitch-field-input" type="text" placeholder="#fintech, #b2b, #saas" value={pitchDetails.tagsRaw} onChange={(e) => setPitchDetails((p) => ({ ...p, tagsRaw: e.target.value }))} />
+                                {pitchDetails.tagsRaw && (
+                                  <div className="pitch-tag-pills">
+                                    {pitchDetails.tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).map((t, i) => (
+                                      <span className="pitch-tag-pill" key={i}>{t.startsWith("#") ? t : `#${t}`}</span>
+                                    ))}
+                                  </div>
+                                )}
+                              </label>
+
+                              <div className="pitch-field-row">
+                                <label className="pitch-field pitch-field-third">
+                                  <span className="pitch-field-label">Stage</span>
+                                  <select className="pitch-field-input" value={pitchDetails.stage} onChange={(e) => setPitchDetails((p) => ({ ...p, stage: e.target.value as Stage }))}>
+                                    {STAGES.map((s) => <option key={s} value={s}>{s}</option>)}
+                                  </select>
+                                </label>
+                                <label className="pitch-field pitch-field-third">
+                                  <span className="pitch-field-label">Sector</span>
+                                  <select className="pitch-field-input" value={pitchDetails.sector} onChange={(e) => setPitchDetails((p) => ({ ...p, sector: e.target.value as Sector }))}>
+                                    {SECTORS.map((s) => <option key={s} value={s}>{s}</option>)}
+                                  </select>
+                                </label>
+                                <label className="pitch-field pitch-field-third">
+                                  <span className="pitch-field-label">Region</span>
+                                  <select className="pitch-field-input" value={pitchDetails.region} onChange={(e) => setPitchDetails((p) => ({ ...p, region: e.target.value as Region }))}>
+                                    {REGIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+                                  </select>
+                                </label>
+                              </div>
+
+                              <div className="pitch-field-row">
+                                <label className="pitch-field pitch-field-half">
+                                  <span className="pitch-field-label">Visibility</span>
+                                  <select className="pitch-field-input" value={pitchDetails.visibility} onChange={(e) => setPitchDetails((p) => ({ ...p, visibility: e.target.value as "public" | "draft" }))}>
+                                    <option value="public">Public (in feed)</option>
+                                    <option value="draft">Draft (only in My drafts)</option>
+                                  </select>
+                                </label>
+                                <label className="pitch-toggle-field pitch-field-half">
+                                  <span className="pitch-field-label">Verified founder</span>
+                                  <button type="button" className={`pitch-toggle ${pitchDetails.isVerified ? "pitch-toggle-on" : ""}`} onClick={() => setPitchDetails((p) => ({ ...p, isVerified: !p.isVerified }))}>
+                                    <span className="pitch-toggle-thumb" />
+                                  </button>
+                                </label>
+                              </div>
                             </div>
-                          </div>
+
+                            {/* Actions */}
+                            <div className="pitch-wizard-nav pitch-wizard-nav-final">
+                              <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(2)}>Back</button>
+                              <div className="pitch-final-actions">
+                                <button className="pitch-draft-btn" type="button" onClick={handleSaveDraft}>Save draft</button>
+                                <button className="create-pitch-start-btn" type="button" onClick={handlePublishPitch}>Publish</button>
+                              </div>
+                            </div>
+                          </>
                         )}
                       </div>
                     </div>
