@@ -999,8 +999,6 @@ const Index = () => {
                       </button>
                       <h2 className="profile-fs-title" id="profile-panel-title">{selectedFounder.handle}</h2>
                     </header>
-                      </button>
-                    </header>
                     <div className="profile-fs-scroll">
                       {/* Avatar + name row */}
                       <div className="profile-top-row">
