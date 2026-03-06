@@ -1483,6 +1483,61 @@ const Index = () => {
                       </div>
                       )}
                     </div>
+
+                    {/* ── Preview modal ── */}
+                    {showPreview && (
+                      <div className="pitch-preview-overlay" onClick={() => setShowPreview(false)}>
+                        <div className="pitch-preview-modal" onClick={(e) => e.stopPropagation()}>
+                          <button className="pitch-preview-close" type="button" onClick={() => setShowPreview(false)}><X size={18} /></button>
+                          <p className="pitch-preview-heading">Preview</p>
+                          <div className="pitch-preview-card">
+                            {pitchVideoUrl && (
+                              <div className="pitch-preview-video-wrap">
+                                <video src={pitchVideoUrl} muted loop playsInline autoPlay className="pitch-preview-video" />
+                                <div className="pitch-preview-video-overlay">
+                                  <div className="pitch-preview-overlay-bottom">
+                                    <p className="pitch-preview-handle">{pitchDetails.handle || "@handle"}</p>
+                                    <p className="pitch-preview-oneliner">{pitchDetails.oneLiner || "One-liner"}</p>
+                                    {pitchDetails.tagsRaw && (
+                                      <div className="pitch-preview-tags">
+                                        {pitchDetails.tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).slice(0, 3).map((t, i) => (
+                                          <span className="pitch-preview-tag" key={i}>{t.startsWith("#") ? t : `#${t}`}</span>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                            {pitchDeckUrl && (
+                              <button className="pitch-preview-deck-btn" type="button" onClick={() => window.open(pitchDeckUrl, "_blank")}>
+                                <FileText size={14} /> View Deck
+                              </button>
+                            )}
+                          </div>
+                          <div className="pitch-preview-actions">
+                            <button className="pitch-draft-btn" type="button" onClick={() => setShowPreview(false)}>Edit</button>
+                            <button className="create-pitch-start-btn" type="button" onClick={handlePublishPitch}>Publish now</button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* ── Discard confirm ── */}
+                    {showDiscardConfirm && (
+                      <div className="pitch-preview-overlay" onClick={() => setShowDiscardConfirm(false)}>
+                        <div className="pitch-discard-modal" onClick={(e) => e.stopPropagation()}>
+                          <p className="pitch-discard-title">Discard pitch?</p>
+                          <p className="pitch-discard-sub">You'll lose all unsaved progress.</p>
+                          <div className="pitch-discard-actions">
+                            <button className="pitch-draft-btn" type="button" onClick={() => setShowDiscardConfirm(false)}>Cancel</button>
+                            <button className="pitch-discard-confirm-btn" type="button" onClick={handleDiscardPitch}>Discard</button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    </>
+                    )}
                   </div>
                 ) : null}
 
