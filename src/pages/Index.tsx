@@ -1053,100 +1053,177 @@ const Index = () => {
                       <button className="inbox-fs-back" onClick={() => setActiveTab("Home")} type="button" aria-label="Back">
                         <ArrowLeft size={20} />
                       </button>
-                      <h2 className="profile-fs-title" id="profile-panel-title">{selectedFounder.handle}</h2>
+                      <h2 className="profile-fs-title" id="profile-panel-title">My Profile</h2>
                     </header>
                     <div className="profile-fs-scroll">
                       {/* Avatar + name row */}
                       <div className="profile-top-row">
-                        <div className="profile-fs-avatar">{selectedFounder.founderName.charAt(0)}</div>
+                        <div className="profile-fs-avatar">A</div>
                         <div className="profile-top-info">
-                          <h3 className="profile-name">
-                            {selectedFounder.founderName}
-                            {selectedFounder.isVerified && (
-                              <span className="profile-verified-inline" title="Verified founder">
-                                <ShieldCheck size={14} />
-                              </span>
-                            )}
-                          </h3>
-                          <p className="profile-role">{selectedFounder.role}</p>
-                          <p className="profile-startup-label">{selectedFounder.startupName}</p>
+                          <h3 className="profile-name">Alex Rivera</h3>
+                          <p className="profile-role">Angel Investor</p>
+                          <p className="profile-startup-label">Independent</p>
                         </div>
                       </div>
 
                       {/* Stats row */}
                       <div className="profile-stats-row">
                         <div className="profile-stat">
-                          <span className="profile-stat-num">{selectedFounder.pitches.length}</span>
-                          <span className="profile-stat-label">Pitches</span>
+                          <span className="profile-stat-num">{pipelineIds.length}</span>
+                          <span className="profile-stat-label">Pipeline</span>
                         </div>
                         <div className="profile-stat">
-                          <span className="profile-stat-num">{selectedFounder.pitches.reduce((s, p) => s + p.saves, 0)}</span>
-                          <span className="profile-stat-label">Pipeline saves</span>
+                          <span className="profile-stat-num">{inboxThreads.length}</span>
+                          <span className="profile-stat-label">Conversations</span>
                         </div>
                         <div className="profile-stat">
-                          <span className="profile-stat-num">{selectedFounder.pitches.reduce((s, p) => s + p.deckOpens, 0)}</span>
-                          <span className="profile-stat-label">Messages</span>
+                          <span className="profile-stat-num">{Object.values(likedVideos).filter(Boolean).length}</span>
+                          <span className="profile-stat-label">Liked</span>
                         </div>
                       </div>
 
                       {/* Bio */}
                       <div className="profile-bio-section">
-                        <p className="profile-bio">{selectedFounder.bio}</p>
+                        <p className="profile-bio">Early-stage investor focused on B2B SaaS, climate tech, and fintech. Looking for bold founders solving real problems.</p>
                         <div className="profile-meta-row">
-                          <span className="profile-location">{selectedFounder.location}</span>
-                          {selectedFounder.website && (
-                            <a className="profile-website" href={selectedFounder.website} target="_blank" rel="noreferrer">
-                              {selectedFounder.website.replace(/^https?:\/\//, "")}
+                          <span className="profile-location">New York, NY</span>
+                        </div>
+                      </div>
+
+                      {/* Investment preferences */}
+                      <div className="profile-divider" />
+                      <div className="profile-pitches-section">
+                        <p className="profile-section-label">Investment focus</p>
+                        <div className="tag-row" style={{ flexWrap: "wrap", gap: "6px", marginTop: "8px" }}>
+                          <span className="tag-pill">Pre-seed</span>
+                          <span className="tag-pill">Seed</span>
+                          <span className="tag-pill">B2B SaaS</span>
+                          <span className="tag-pill">Climate</span>
+                          <span className="tag-pill">Fintech</span>
+                        </div>
+                      </div>
+
+                      {/* Pipeline summary */}
+                      <div className="profile-divider" />
+                      <div className="profile-pitches-section">
+                        <p className="profile-section-label">Saved pipeline</p>
+                        {pipelineFeed.length === 0 ? (
+                          <p className="profile-bio" style={{ marginTop: "8px" }}>No pitches saved yet.</p>
+                        ) : (
+                          <div className="profile-pitches-list">
+                            {pipelineFeed.map((item) => (
+                              <button
+                                key={item.id}
+                                className="profile-pitch-card"
+                                type="button"
+                                onClick={() => handleDiscoverCardClick(item.id)}
+                              >
+                                <div className="profile-pitch-card-top">
+                                  <span className="profile-pitch-card-title">{item.startupName}</span>
+                                  <span className="profile-pitch-status profile-pitch-status-live">{item.stage}</span>
+                                </div>
+                                <div className="profile-pitch-card-metrics">
+                                  <span className="profile-pitch-metric">{item.founderName} · {item.sector}</span>
+                                </div>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* ── Founder Profile overlay ── */}
+                {founderProfileData ? (
+                  <div className="profile-fullscreen" aria-labelledby="founder-profile-title">
+                    <header className="profile-fs-header">
+                      <button className="inbox-fs-back" onClick={() => setFounderProfileId(null)} type="button" aria-label="Back">
+                        <ArrowLeft size={20} />
+                      </button>
+                      <h2 className="profile-fs-title" id="founder-profile-title">{founderProfileData.handle}</h2>
+                    </header>
+                    <div className="profile-fs-scroll">
+                      <div className="profile-top-row">
+                        <div className="profile-fs-avatar">{founderProfileData.founderName.charAt(0)}</div>
+                        <div className="profile-top-info">
+                          <h3 className="profile-name">
+                            {founderProfileData.founderName}
+                            {founderProfileData.isVerified && (
+                              <span className="profile-verified-inline" title="Verified founder">
+                                <ShieldCheck size={14} />
+                              </span>
+                            )}
+                          </h3>
+                          <p className="profile-role">{founderProfileData.role}</p>
+                          <p className="profile-startup-label">{founderProfileData.startupName}</p>
+                        </div>
+                      </div>
+
+                      <div className="profile-stats-row">
+                        <div className="profile-stat">
+                          <span className="profile-stat-num">{founderProfileData.pitches.length}</span>
+                          <span className="profile-stat-label">Pitches</span>
+                        </div>
+                        <div className="profile-stat">
+                          <span className="profile-stat-num">{founderProfileData.pitches.reduce((s, p) => s + p.saves, 0)}</span>
+                          <span className="profile-stat-label">Pipeline saves</span>
+                        </div>
+                        <div className="profile-stat">
+                          <span className="profile-stat-num">{founderProfileData.pitches.reduce((s, p) => s + p.deckOpens, 0)}</span>
+                          <span className="profile-stat-label">Messages</span>
+                        </div>
+                      </div>
+
+                      <div className="profile-bio-section">
+                        <p className="profile-bio">{founderProfileData.bio}</p>
+                        <div className="profile-meta-row">
+                          <span className="profile-location">{founderProfileData.location}</span>
+                          {founderProfileData.website && (
+                            <a className="profile-website" href={founderProfileData.website} target="_blank" rel="noreferrer">
+                              {founderProfileData.website.replace(/^https?:\/\//, "")}
                             </a>
                           )}
                         </div>
                       </div>
 
-                      {/* Quick actions */}
                       <div className="profile-quick-actions">
                         <button
                           className="profile-action-primary"
                           type="button"
-                          onClick={() => handleMessageFounder(selectedFounder.founderName, selectedFounder.startupName)}
+                          onClick={() => { setFounderProfileId(null); handleMessageFounder(founderProfileData.founderName, founderProfileData.startupName); }}
                         >
                           <Mail size={14} />
                           Message
                         </button>
-                        <a
-                          className="profile-action-secondary"
-                          href={selectedFounder.deckPdfSrc}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
+                        <a className="profile-action-secondary" href={founderProfileData.deckPdfSrc} target="_blank" rel="noreferrer">
                           <FolderKanban size={14} />
                           Deck
                         </a>
                         <button
-                          className={`profile-action-secondary ${pipelineIds.includes(selectedFounder.id) ? "profile-action-saved" : ""}`}
+                          className={`profile-action-secondary ${pipelineIds.includes(founderProfileData.id) ? "profile-action-saved" : ""}`}
                           type="button"
                           onClick={() => {
-                            if (pipelineIds.includes(selectedFounder.id)) {
-                              setPipelineIds((prev) => prev.filter((id) => id !== selectedFounder.id));
+                            if (pipelineIds.includes(founderProfileData.id)) {
+                              setPipelineIds((prev) => prev.filter((id) => id !== founderProfileData.id));
                               toast("Removed from pipeline", { position: "bottom-center", duration: 1500 });
                             } else {
-                              setPipelineIds((prev) => [...prev, selectedFounder.id]);
+                              setPipelineIds((prev) => [...prev, founderProfileData.id]);
                               toast.success("Saved to pipeline", { position: "bottom-center", duration: 1500 });
                             }
                           }}
                         >
-                          <Bookmark size={14} fill={pipelineIds.includes(selectedFounder.id) ? "currentColor" : "none"} />
-                          {pipelineIds.includes(selectedFounder.id) ? "Saved" : "Save"}
+                          <Bookmark size={14} fill={pipelineIds.includes(founderProfileData.id) ? "currentColor" : "none"} />
+                          {pipelineIds.includes(founderProfileData.id) ? "Saved" : "Save"}
                         </button>
                       </div>
 
-                      {/* Divider */}
                       <div className="profile-divider" />
 
-                      {/* Pitches section */}
                       <div className="profile-pitches-section">
                         <p className="profile-section-label">Pitches</p>
                         <div className="profile-pitches-list">
-                          {selectedFounder.pitches.map((pitch, idx) => (
+                          {founderProfileData.pitches.map((pitch, idx) => (
                             <button
                               key={idx}
                               className="profile-pitch-card"
@@ -1156,7 +1233,8 @@ const Index = () => {
                                   toast("Not filmed yet", { position: "bottom-center", duration: 2000 });
                                   return;
                                 }
-                                handleDiscoverCardClick(selectedFounder.id);
+                                setFounderProfileId(null);
+                                handleDiscoverCardClick(founderProfileData.id);
                               }}
                             >
                               <div className="profile-pitch-card-top">
@@ -1175,10 +1253,8 @@ const Index = () => {
                         </div>
                       </div>
 
-                      {/* Divider */}
                       <div className="profile-divider" />
 
-                      {/* Notes section */}
                       <div className="profile-notes-section">
                         <button
                           className="profile-notes-toggle"
@@ -1202,7 +1278,7 @@ const Index = () => {
                               className="profile-notes-save"
                               type="button"
                               onClick={() => {
-                                const updated = { ...founderNotes, [selectedFounder.id]: noteInput };
+                                const updated = { ...founderNotes, [founderProfileData.id]: noteInput };
                                 setFounderNotes(updated);
                                 window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(updated));
                                 toast.success("Saved", { position: "bottom-center", duration: 1500 });
