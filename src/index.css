@@ -1226,13 +1226,56 @@ All colors MUST be HSL.
   }
 
   .deck-fs-body {
-    @apply flex-1 overflow-auto;
+    @apply flex-1 overflow-hidden relative;
   }
 
-  .deck-fs-frame {
-    @apply h-full w-full;
-    min-height: 100%;
-    background: hsl(0 0% 8%);
+  /* ── PDF Viewer ── */
+
+  .deck-pdf-root {
+    @apply relative flex flex-col h-full;
+  }
+
+  .deck-pdf-indicator {
+    @apply absolute top-2 right-3 z-10 rounded-full px-2 py-0.5 text-[0.6rem] font-semibold tabular-nums;
+    background: hsl(0 0% 0% / 0.55);
+    color: hsl(0 0% 80%);
+    backdrop-filter: blur(8px);
+  }
+
+  .deck-pdf-zoom {
+    @apply absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full px-1.5 py-1;
+    background: hsl(0 0% 0% / 0.6);
+    backdrop-filter: blur(12px);
+  }
+
+  .deck-pdf-zoom-btn {
+    @apply flex h-6 w-6 items-center justify-center rounded-full transition-colors;
+    color: hsl(0 0% 75%);
+  }
+  .deck-pdf-zoom-btn:hover {
+    background: hsl(0 0% 100% / 0.1);
+  }
+  .deck-pdf-zoom-btn:disabled {
+    opacity: 0.3;
+  }
+
+  .deck-pdf-zoom-label {
+    @apply min-w-[2.5rem] text-center text-[0.6rem] font-medium tabular-nums;
+    color: hsl(0 0% 70%);
+  }
+
+  .deck-pdf-scroll {
+    @apply flex-1 overflow-y-auto overflow-x-auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .deck-pdf-page-wrap {
+    @apply flex justify-center py-1;
+  }
+
+  .deck-pdf-loading {
+    @apply flex h-40 items-center justify-center text-xs;
+    color: hsl(0 0% 50%);
   }
 
   .deck-fs-actions {
