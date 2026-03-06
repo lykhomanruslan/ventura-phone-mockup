@@ -1113,7 +1113,62 @@ All colors MUST be HSL.
     color: hsl(0 0% 100% / 0.4);
   }
 
-  .pitch-stack {
+  /* Notes section */
+  .profile-notes-section {
+    @apply px-4 pt-2 pb-3;
+  }
+
+  .profile-notes-toggle {
+    @apply flex items-center gap-1.5 w-full text-left text-[0.68rem] font-semibold py-1.5;
+    color: hsl(0 0% 100% / 0.55);
+  }
+  .profile-notes-toggle:hover {
+    color: hsl(0 0% 100% / 0.75);
+  }
+
+  .profile-notes-chevron {
+    @apply ml-auto transition-transform duration-200;
+    color: hsl(0 0% 100% / 0.35);
+  }
+  .profile-notes-chevron-open {
+    transform: rotate(180deg);
+  }
+
+  .profile-notes-body {
+    @apply mt-2 flex flex-col gap-2;
+    animation: fade-in-notes 0.2s ease-out;
+  }
+
+  @keyframes fade-in-notes {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .profile-notes-textarea {
+    @apply w-full rounded-lg px-3 py-2.5 text-[0.74rem] leading-5 outline-none resize-none;
+    background: hsl(0 0% 100% / 0.06);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 100% / 0.85);
+  }
+  .profile-notes-textarea::placeholder {
+    color: hsl(0 0% 100% / 0.3);
+  }
+  .profile-notes-textarea:focus {
+    border-color: hsl(0 0% 100% / 0.18);
+  }
+
+  .profile-notes-save {
+    @apply self-end px-4 py-1.5 rounded-lg text-[0.65rem] font-semibold transition-all;
+    background: hsl(0 0% 100% / 0.1);
+    color: hsl(0 0% 100% / 0.8);
+  }
+  .profile-notes-save:hover {
+    background: hsl(0 0% 100% / 0.15);
+  }
+  .profile-notes-save:active {
+    transform: scale(0.96);
+  }
+
     @apply mt-4 flex flex-col gap-3;
   }
 
