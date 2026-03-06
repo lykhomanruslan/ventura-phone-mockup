@@ -212,7 +212,7 @@ const Index = () => {
   const [likeCounts, setLikeCounts] = useState<Record<string, number>>(starterLikeCounts);
   const [commentsByVideo, setCommentsByVideo] = useState<Record<string, string[]>>(starterComments);
   const [activeCommentVideoId, setActiveCommentVideoId] = useState<string | null>(null);
-  const [activeDeck, setActiveDeck] = useState<{ title: string; src: string; founderName: string; startupName: string } | null>(null);
+  const [activeDeck, setActiveDeck] = useState<{ id: string; title: string; src: string; founderName: string; startupName: string } | null>(null);
   const [commentInput, setCommentInput] = useState("");
   const [likeAnimatingId, setLikeAnimatingId] = useState<string | null>(null);
   const [saveAnimatingId, setSaveAnimatingId] = useState<string | null>(null);
@@ -400,6 +400,7 @@ const Index = () => {
 
   const handleDeckOpen = (item: FeedItem) => {
     setActiveDeck({
+      id: item.id,
       title: `${item.startupName} deck`,
       src: item.deckPdfSrc,
       founderName: item.founderName,
