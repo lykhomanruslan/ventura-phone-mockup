@@ -35,6 +35,7 @@ import videoSlide3 from "@/assets/video_slide_3.mp4";
 import refillrouteDeckPdf from "@/assets/refillroute_pitch_deck.pdf";
 import invoiceguardDeckPdf from "@/assets/invoiceguard_pitch_deck.pdf";
 import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
+import PdfViewer from "@/components/PdfViewer";
 
 const topIcons = [Search, SlidersHorizontal, MoreHorizontal];
 
@@ -1132,7 +1133,7 @@ const Index = () => {
                     </div>
 
                     <div className="deck-fs-body">
-                      <iframe className="deck-fs-frame" src={activeDeck.src} title={activeDeck.title} />
+                      <PdfViewer src={activeDeck.src} />
                     </div>
 
                     <div className="deck-fs-actions">
