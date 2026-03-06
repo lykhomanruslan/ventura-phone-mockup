@@ -1441,7 +1441,7 @@ const Index = () => {
                               <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(2)}>Back</button>
                               <div className="pitch-final-actions">
                                 <button className="pitch-draft-btn" type="button" onClick={handleSaveDraft}>Save draft</button>
-                                <button className="create-pitch-start-btn" type="button" onClick={handlePublishPitch}>Publish</button>
+                                <button className="create-pitch-start-btn" type="button" onClick={() => { if (validatePitchDetails()) setShowPreview(true); }}>Preview & Publish</button>
                               </div>
                             </div>
                           </>
