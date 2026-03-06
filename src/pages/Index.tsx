@@ -210,6 +210,7 @@ const Index = () => {
   const [inboxThreads, setInboxThreads] = useState<InboxThread[]>(defaultInboxThreads);
   const [selectedThreadId, setSelectedThreadId] = useState<string>(defaultInboxThreads[0].id);
   const [inboxReplyInput, setInboxReplyInput] = useState("");
+  const [inboxView, setInboxView] = useState<"list" | "thread">("list");
 
   // ── Investor actions state ──
   const [investorMenuId, setInvestorMenuId] = useState<string | null>(null);
