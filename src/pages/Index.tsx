@@ -641,14 +641,11 @@ const Index = () => {
                 {activeCommentVideo ? (
                   <div className="comment-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="comment-modal-title" onClick={handleCloseComments}>
                     <div className="comment-modal" onClick={(event) => event.stopPropagation()}>
+                      <div className="comment-modal-handle" aria-hidden="true" />
                       <div className="comment-modal-header">
-                        <div>
-                          <p className="comment-modal-kicker">Comments</p>
-                          <h2 className="comment-modal-title" id="comment-modal-title">
-                            {activeCommentVideo.startupName}
-                          </h2>
-                        </div>
-
+                        <h2 className="comment-modal-title" id="comment-modal-title">
+                          {commentsByVideo[activeCommentVideo.id]?.length ?? 0} comments
+                        </h2>
                         <button className="comment-close-button" onClick={handleCloseComments} type="button" aria-label="Close comments">
                           <X className="comment-close-icon" aria-hidden="true" />
                         </button>
@@ -657,32 +654,26 @@ const Index = () => {
                       <div className="comment-list" aria-label="Comments list">
                         {(commentsByVideo[activeCommentVideo.id] ?? []).map((comment, index) => (
                           <div className="comment-card" key={`${activeCommentVideo.id}-${index}`}>
-                            <span className="comment-author">Viewer {index + 1}</span>
-                            <p className="comment-body">{comment}</p>
+                            <div className="comment-avatar">{String.fromCharCode(65 + (index % 26))}</div>
+                            <div className="comment-content">
+                              <span className="comment-author">Viewer {index + 1}</span>
+                              <p className="comment-body">{comment}</p>
+                            </div>
                           </div>
                         ))}
                       </div>
 
                       <form className="comment-form" onSubmit={handleAddComment}>
-                        <label className="comment-label" htmlFor="comment-input">
-                          Add comment
-                        </label>
-                        <textarea
+                        <input
                           className="comment-input"
                           id="comment-input"
                           onChange={(event) => setCommentInput(event.target.value)}
-                          placeholder="Write a quick reaction..."
-                          rows={3}
+                          placeholder="Add comment..."
                           value={commentInput}
                         />
-                        <div className="comment-form-actions">
-                          <button className="comment-secondary-button" onClick={handleCloseComments} type="button">
-                            Close
-                          </button>
-                          <button className="comment-primary-button" type="submit">
-                            Add comment
-                          </button>
-                        </div>
+                        <button className="comment-send-button" type="submit" disabled={!commentInput.trim()}>
+                          <Send className="h-4 w-4" />
+                        </button>
                       </form>
                     </div>
                   </div>
