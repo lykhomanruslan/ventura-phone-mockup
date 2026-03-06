@@ -234,6 +234,21 @@ const DEFAULT_PITCH_DETAILS: PitchDetails = {
 
 const PASS_REASONS = ["Not the right sector", "Too early stage", "Valuation concerns", "Competitive landscape", "Other"];
 
+const COMMENTER_NAMES = [
+  "Ava", "Liam", "Sophia", "Noah", "Mia", "Ethan", "Olivia", "Lucas",
+  "Amara", "Kai", "Zara", "Felix", "Luna", "Ravi", "Isla", "Mateo",
+  "Priya", "Oscar", "Nadia", "Theo", "Elena", "Jasper", "Yuna", "Dario",
+  "Freya", "Idris",
+];
+
+const getCommenterName = (videoId: string, index: number) => {
+  // Deterministic hash from videoId + index
+  let hash = 0;
+  const key = `${videoId}-${index}`;
+  for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+  return COMMENTER_NAMES[Math.abs(hash) % COMMENTER_NAMES.length];
+};
+
 const starterLikeCounts = Object.fromEntries(feed.map((item) => [item.id, item.likeCount]));
 const starterComments = Object.fromEntries(feed.map((item) => [item.id, [...item.starterComments]]));
 
@@ -1398,51 +1413,39 @@ const Index = () => {
                                 )}
                               </label>
 
-                              <div className="pitch-field-row">
-                                <label className="pitch-field pitch-field-third">
-                                  <span className="pitch-field-label">Stage</span>
-                                  <select className="pitch-field-input" value={pitchDetails.stage} onChange={(e) => setPitchDetails((p) => ({ ...p, stage: e.target.value as Stage }))}>
-                                    {STAGES.map((s) => <option key={s} value={s}>{s}</option>)}
-                                  </select>
-                                </label>
-                                <label className="pitch-field pitch-field-third">
-                                  <span className="pitch-field-label">Sector</span>
-                                  <select className="pitch-field-input" value={pitchDetails.sector} onChange={(e) => setPitchDetails((p) => ({ ...p, sector: e.target.value as Sector }))}>
-                                    {SECTORS.map((s) => <option key={s} value={s}>{s}</option>)}
-                                  </select>
-                                </label>
-                                <label className="pitch-field pitch-field-third">
-                                  <span className="pitch-field-label">Region</span>
-                                  <select className="pitch-field-input" value={pitchDetails.region} onChange={(e) => setPitchDetails((p) => ({ ...p, region: e.target.value as Region }))}>
-                                    {REGIONS.map((s) => <option key={s} value={s}>{s}</option>)}
-                                  </select>
-                                </label>
+                              <div className="pitch-field">
+                                <span className="pitch-field-label">Stage</span>
+                                <div className="filter-chips">
+                                  {STAGES.map((s) => (
+                                    <button key={s} className={`filter-chip ${pitchDetails.stage === s ? "filter-chip-active" : ""}`} type="button" onClick={() => setPitchDetails((p) => ({ ...p, stage: s }))}>{s}</button>
+                                  ))}
+                                </div>
                               </div>
 
-                              <div className="pitch-field-row">
-                                <label className="pitch-field pitch-field-half">
-                                  <span className="pitch-field-label">Visibility</span>
-                                  <select className="pitch-field-input" value={pitchDetails.visibility} onChange={(e) => setPitchDetails((p) => ({ ...p, visibility: e.target.value as "public" | "draft" }))}>
-                                    <option value="public">Public (in feed)</option>
-                                    <option value="draft">Draft (only in My drafts)</option>
-                                  </select>
-                                </label>
-                                <label className="pitch-toggle-field pitch-field-half">
-                                  <span className="pitch-field-label">Verified founder</span>
-                                  <button type="button" className={`pitch-toggle ${pitchDetails.isVerified ? "pitch-toggle-on" : ""}`} onClick={() => setPitchDetails((p) => ({ ...p, isVerified: !p.isVerified }))}>
-                                    <span className="pitch-toggle-thumb" />
-                                  </button>
-                                </label>
+                              <div className="pitch-field">
+                                <span className="pitch-field-label">Sector</span>
+                                <div className="filter-chips">
+                                  {SECTORS.map((s) => (
+                                    <button key={s} className={`filter-chip ${pitchDetails.sector === s ? "filter-chip-active" : ""}`} type="button" onClick={() => setPitchDetails((p) => ({ ...p, sector: s }))}>{s}</button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="pitch-field">
+                                <span className="pitch-field-label">Region</span>
+                                <div className="filter-chips">
+                                  {REGIONS.map((s) => (
+                                    <button key={s} className={`filter-chip ${pitchDetails.region === s ? "filter-chip-active" : ""}`} type="button" onClick={() => setPitchDetails((p) => ({ ...p, region: s }))}>{s}</button>
+                                  ))}
+                                </div>
                               </div>
                             </div>
 
                             {/* Actions */}
-                            <div className="pitch-wizard-nav pitch-wizard-nav-final">
+                            <div className="pitch-wizard-nav-final-wrap">
                               <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(2)}>Back</button>
-                              <div className="pitch-final-actions">
-                                <button className="pitch-draft-btn" type="button" onClick={handleSaveDraft}>Save draft</button>
-                                <button className="create-pitch-start-btn" type="button" onClick={() => { if (validatePitchDetails()) setShowPreview(true); }}>Preview & Publish</button>
-                              </div>
+                              <button className="pitch-draft-btn" type="button" onClick={handleSaveDraft}>Save draft</button>
+                              <button className="create-pitch-start-btn" type="button" onClick={() => { if (validatePitchDetails()) setShowPreview(true); }}>Preview & Publish</button>
                             </div>
                           </>
                         )}
@@ -2033,7 +2036,7 @@ const Index = () => {
                           <div className="comment-card" key={`${activeCommentVideo.id}-${index}`}>
                             <div className="comment-avatar">{String.fromCharCode(65 + (index % 26))}</div>
                             <div className="comment-content">
-                              <span className="comment-author">Viewer {index + 1}</span>
+                              <span className="comment-author">{getCommenterName(activeCommentVideo.id, index)}</span>
                               <p className="comment-body">{comment}</p>
                             </div>
                           </div>
@@ -2115,7 +2118,7 @@ const Index = () => {
 
                 {/* ── Investor actions menu ── */}
                 {investorMenuId ? (() => {
-                  const menuItem = feed.find((f) => f.id === investorMenuId);
+                  const menuItem = allFeed.find((f) => f.id === investorMenuId);
                   if (!menuItem) return null;
                   return (
                     <div className="comment-modal-overlay" role="dialog" aria-modal="true" onClick={() => setInvestorMenuId(null)}>

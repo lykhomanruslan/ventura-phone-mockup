@@ -1913,12 +1913,12 @@ All colors MUST be HSL.
     background: hsl(var(--primary-foreground));
   }
 
-  .pitch-wizard-nav-final {
-    @apply pt-3;
+  .pitch-wizard-nav-final-wrap {
+    @apply flex items-center gap-2 pt-4 pb-6 w-full;
   }
 
-  .pitch-final-actions {
-    @apply flex items-center gap-2;
+  .pitch-wizard-nav-final-wrap .pitch-back-btn {
+    @apply mr-auto;
   }
 
   .pitch-draft-btn {
