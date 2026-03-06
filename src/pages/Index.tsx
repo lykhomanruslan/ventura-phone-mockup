@@ -409,6 +409,57 @@ const Index = () => {
     }
   };
 
+  // ── Investor actions ──
+
+  const handleSaveToPipeline = (item: FeedItem) => {
+    setInvestorMenuId(null);
+    if (pipelineIds.includes(item.id)) {
+      toast("Already in pipeline", { position: "bottom-center" });
+      return;
+    }
+    setPipelineIds((prev) => [...prev, item.id]);
+    toast.success(`${item.startupName} saved to pipeline`, { position: "bottom-center", duration: 2000 });
+  };
+
+  const handleShareWithPartner = async (item: FeedItem) => {
+    setInvestorMenuId(null);
+    const shareUrl = `${window.location.origin}/?v=${item.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast.success("Link copied — share with your partner", { position: "bottom-center", duration: 2500 });
+    } catch {
+      toast.error("Copy failed", { position: "bottom-center" });
+    }
+  };
+
+  const handlePass = (reason: string) => {
+    const item = feed.find((f) => f.id === passModalId);
+    setPassModalId(null);
+    setInvestorMenuId(null);
+    toast(`Passed on ${item?.startupName ?? "pitch"}${reason ? `: ${reason}` : ""}`, { position: "bottom-center", duration: 2000 });
+  };
+
+  const handleRequestIntro = (item: FeedItem) => {
+    setInvestorMenuId(null);
+    setIntroModalId(item.id);
+    setTimeout(() => setIntroModalId(null), 2200);
+  };
+
+  const handleLongPressStart = (itemId: string) => {
+    longPressTimer.current = window.setTimeout(() => {
+      setInvestorMenuId(itemId);
+    }, 500);
+  };
+
+  const handleLongPressEnd = () => {
+    if (longPressTimer.current) {
+      window.clearTimeout(longPressTimer.current);
+      longPressTimer.current = null;
+    }
+  };
+
+  const pipelineFeed = useMemo(() => feed.filter((item) => pipelineIds.includes(item.id)), [pipelineIds]);
+
   const handleOpenComments = (itemId: string) => {
     setActiveCommentVideoId(itemId);
     setCommentInput("");
