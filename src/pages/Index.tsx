@@ -943,11 +943,46 @@ const Index = () => {
                             {selectedFounder.website.replace(/^https?:\/\//, "")}
                           </a>
                         )}
-                        {selectedFounder.isVerified && (
+                         {selectedFounder.isVerified && (
                           <div className="profile-verified-badge">
                             <ShieldCheck size={14} /> Verified founder
                           </div>
                         )}
+                        <div className="profile-quick-actions">
+                          <a
+                            className="profile-quick-btn"
+                            href={selectedFounder.deckPdfSrc}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <FolderKanban size={15} />
+                            <span>Open Deck</span>
+                          </a>
+                          <button
+                            className="profile-quick-btn"
+                            type="button"
+                            onClick={() => handleMessageFounder(selectedFounder.founderName, selectedFounder.startupName)}
+                          >
+                            <Mail size={15} />
+                            <span>Message</span>
+                          </button>
+                          <button
+                            className={`profile-quick-btn ${pipelineIds.includes(selectedFounder.id) ? "profile-quick-btn-active" : ""}`}
+                            type="button"
+                            onClick={() => {
+                              if (pipelineIds.includes(selectedFounder.id)) {
+                                setPipelineIds((prev) => prev.filter((id) => id !== selectedFounder.id));
+                                toast("Removed from pipeline", { position: "bottom-center", duration: 1500 });
+                              } else {
+                                setPipelineIds((prev) => [...prev, selectedFounder.id]);
+                                toast.success("Saved to pipeline", { position: "bottom-center", duration: 1500 });
+                              }
+                            }}
+                          >
+                            <Bookmark size={15} fill={pipelineIds.includes(selectedFounder.id) ? "currentColor" : "none"} />
+                            <span>{pipelineIds.includes(selectedFounder.id) ? "In Pipeline" : "Save"}</span>
+                          </button>
+                        </div>
                       </div>
                       <div className="profile-fs-section">
                         <p className="profile-fs-section-title">About the pitch</p>
