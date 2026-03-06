@@ -6,7 +6,10 @@ import {
   CirclePlus,
   Clapperboard,
   Compass,
+  Eye,
   Filter,
+  FolderKanban,
+  Handshake,
   Heart,
   Inbox,
   Mail,
@@ -14,17 +17,15 @@ import {
   MoreHorizontal,
   Pause,
   Play,
+  PlusCircle,
   Search,
-  SlidersHorizontal,
   Send,
+  Share2,
   ShieldCheck,
+  SlidersHorizontal,
+  ThumbsDown,
   UserRound,
   X,
-  FolderKanban,
-  Share2,
-  ThumbsDown,
-  Handshake,
-  PlusCircle,
 } from "lucide-react";
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
@@ -72,6 +73,10 @@ const feed = [
     sector: "Climate" as Sector,
     region: "US" as Region,
     isVerified: true,
+    pitches: [
+      { title: "Product story", status: "LIVE" as const, views: 124, saves: 18, deckOpens: 42 },
+      { title: "GTM motion", status: "DRAFT" as const, views: 0, saves: 0, deckOpens: 0 },
+    ],
   },
   {
     id: "pitch-2",
@@ -92,6 +97,9 @@ const feed = [
     sector: "Fintech" as Sector,
     region: "EU" as Region,
     isVerified: false,
+    pitches: [
+      { title: "Problem & solution", status: "LIVE" as const, views: 86, saves: 11, deckOpens: 27 },
+    ],
   },
   {
     id: "pitch-3",
@@ -111,6 +119,11 @@ const feed = [
     sector: "SaaS" as Sector,
     region: "Global" as Region,
     isVerified: true,
+    pitches: [
+      { title: "Traction update", status: "LIVE" as const, views: 203, saves: 34, deckOpens: 61 },
+      { title: "Team & vision", status: "LIVE" as const, views: 97, saves: 12, deckOpens: 19 },
+      { title: "Fundraise ask", status: "DRAFT" as const, views: 0, saves: 0, deckOpens: 0 },
+    ],
   },
 ];
 
