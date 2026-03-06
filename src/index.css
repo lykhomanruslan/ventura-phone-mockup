@@ -1698,19 +1698,29 @@ All colors MUST be HSL.
 
   /* ── Create Pitch screen ── */
   .create-pitch-container {
-    @apply flex flex-col items-center justify-center gap-6 px-6 py-16 text-center;
+    @apply flex flex-col items-center gap-5 px-5 py-8 text-center;
+  }
+
+  .create-pitch-step-title {
+    @apply text-[1.1rem] font-bold tracking-tight;
+    color: hsl(var(--foreground));
   }
 
   .create-pitch-subheader {
-    @apply text-[0.85rem] leading-relaxed;
+    @apply text-[0.8rem] leading-relaxed;
     color: hsl(var(--muted-foreground));
     max-width: 260px;
   }
 
   .create-pitch-start-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-10 py-3 text-[0.85rem] font-semibold uppercase tracking-[0.15em] transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-8 py-2.5 text-[0.8rem] font-semibold uppercase tracking-[0.12em] transition-all duration-200;
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
+  }
+
+  .create-pitch-start-btn:disabled {
+    opacity: 0.35;
+    pointer-events: none;
   }
 
   .create-pitch-start-btn:active {
@@ -1718,11 +1728,71 @@ All colors MUST be HSL.
   }
 
   .create-pitch-drafts-btn {
-    @apply text-[0.8rem] font-medium transition-colors duration-200;
+    @apply text-[0.78rem] font-medium transition-colors duration-200;
     color: hsl(var(--muted-foreground));
   }
 
   .create-pitch-drafts-btn:hover {
     color: hsl(var(--foreground));
+  }
+
+  .pitch-step-indicator {
+    @apply ml-auto text-[0.7rem] font-semibold uppercase tracking-[0.15em];
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-demo-selector {
+    @apply flex flex-col items-center gap-2 w-full;
+  }
+
+  .pitch-demo-label {
+    @apply text-[0.72rem] uppercase tracking-[0.12em] font-medium;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-demo-options {
+    @apply flex flex-col gap-1.5 w-full;
+  }
+
+  .pitch-demo-chip {
+    @apply w-full rounded-lg px-4 py-2.5 text-left text-[0.78rem] font-medium transition-all duration-150;
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-demo-chip:hover {
+    background: hsl(var(--accent));
+  }
+
+  .pitch-demo-chip-active {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .pitch-video-preview {
+    @apply w-full rounded-xl overflow-hidden;
+    border: 1px solid hsl(var(--border));
+  }
+
+  .pitch-video-player {
+    @apply w-full aspect-[9/16] object-cover;
+    max-height: 260px;
+  }
+
+  .pitch-wizard-nav {
+    @apply flex items-center justify-between w-full pt-2;
+  }
+
+  .pitch-back-btn {
+    @apply text-[0.8rem] font-medium transition-colors duration-200;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-back-btn:hover {
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-placeholder-step {
+    @apply flex flex-col items-center gap-5 w-full py-8;
   }
 }
