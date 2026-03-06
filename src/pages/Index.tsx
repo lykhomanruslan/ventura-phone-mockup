@@ -339,7 +339,10 @@ const Index = () => {
   useEffect(() => { localStorage.setItem(USER_PITCHES_STORAGE_KEY, JSON.stringify(userPitches)); }, [userPitches]);
   useEffect(() => { localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(pitchDrafts)); }, [pitchDrafts]);
 
-  const allFeed = useMemo(() => [...feed, ...userPitches], [userPitches]);
+  const allFeed = useMemo(() => [...userPitches, ...feed], [userPitches]);
+
+  // ── Post tab sub-view: "wizard" or "drafts" ──
+  const [postView, setPostView] = useState<"wizard" | "drafts">("wizard");
 
   const validatePitchDetails = useCallback(() => {
     const errors: Partial<Record<keyof PitchDetails, string>> = {};
@@ -377,10 +380,19 @@ const Index = () => {
       isVerified: pitchDetails.isVerified,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
-    setUserPitches((prev) => [...prev, newPitch]);
+    // Prepend so it appears first in feed
+    setUserPitches((prev) => [newPitch, ...prev]);
     toast.success(`${newPitch.startupName} is now live!`);
     setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
     setActiveTab("Home");
+    // Jump reel to the new pitch after DOM updates
+    requestAnimationFrame(() => {
+      const container = feedScrollRef.current;
+      if (!container) return;
+      const target = container.querySelector(`[data-pitch-id="${newPitch.id}"]`) as HTMLElement | null;
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setCurrentVisibleId(newPitch.id);
+    });
   }, [pitchDetails, pitchVideoUrl, pitchDeckUrl, validatePitchDetails]);
 
   const handleSaveDraft = useCallback(() => {
@@ -393,9 +405,77 @@ const Index = () => {
     };
     setPitchDrafts((prev) => [...prev, draft]);
     toast.success("Draft saved");
+    // Stay on Post screen, reset wizard to step 1
+    setPitchStep(1);
+    setPitchVideoUrl(null);
+    setPitchVideoSource(null);
+    setPitchDeckUrl(null);
+    setPitchDeckSource(null);
     setPitchDetails({ ...DEFAULT_PITCH_DETAILS });
-    setActiveTab("Home");
+    setPitchFormErrors({});
   }, [pitchDetails, pitchVideoUrl, pitchDeckUrl]);
+
+  const handleEditDraft = useCallback((draftId: string) => {
+    const draft = pitchDrafts.find((d) => d.id === draftId);
+    if (!draft) return;
+    setPitchDetails({ ...draft.details });
+    setPitchVideoUrl(draft.videoUrl);
+    setPitchVideoSource(draft.videoUrl ? "demo" : null);
+    setPitchDeckUrl(draft.deckUrl);
+    setPitchDeckSource(draft.deckUrl ? "demo" : null);
+    setPitchStep(draft.videoUrl ? (draft.deckUrl ? 3 : 2) : 1);
+    // Remove draft from list (it's now being edited)
+    setPitchDrafts((prev) => prev.filter((d) => d.id !== draftId));
+    setPostView("wizard");
+  }, [pitchDrafts]);
+
+  const handlePublishDraft = useCallback((draftId: string) => {
+    const draft = pitchDrafts.find((d) => d.id === draftId);
+    if (!draft) return;
+    const d = draft.details;
+    if (!d.startupName.trim() || !d.founderName.trim() || !d.handle.trim() || !d.oneLiner.trim()) {
+      toast.error("Draft is missing required fields — edit it first");
+      return;
+    }
+    const tags = d.tagsRaw.split(",").map((t) => t.trim()).filter(Boolean).map((t) => t.startsWith("#") ? t : `#${t}`);
+    const newPitch = {
+      id: `pitch-user-${Date.now()}`,
+      founderName: d.founderName.trim(),
+      startupName: d.startupName.trim(),
+      handle: d.handle.trim(),
+      role: "Founder & CEO",
+      bio: d.oneLiner.trim(),
+      location: "",
+      website: "",
+      caption: d.oneLiner.trim(),
+      tags,
+      likeCount: 0,
+      starterComments: [] as string[],
+      videoSrc: draft.videoUrl ?? videoSlide1,
+      deckPdfSrc: draft.deckUrl ?? refillrouteDeckPdf,
+      stage: d.stage,
+      sector: d.sector,
+      region: d.region,
+      isVerified: d.isVerified,
+      pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
+    };
+    setPitchDrafts((prev) => prev.filter((dr) => dr.id !== draftId));
+    setUserPitches((prev) => [newPitch, ...prev]);
+    toast.success(`${newPitch.startupName} is now live!`);
+    setActiveTab("Home");
+    requestAnimationFrame(() => {
+      const container = feedScrollRef.current;
+      if (!container) return;
+      const target = container.querySelector(`[data-pitch-id="${newPitch.id}"]`) as HTMLElement | null;
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setCurrentVisibleId(newPitch.id);
+    });
+  }, [pitchDrafts]);
+
+  const handleDeleteDraft = useCallback((draftId: string) => {
+    setPitchDrafts((prev) => prev.filter((d) => d.id !== draftId));
+    toast.success("Draft deleted");
+  }, []);
 
   // Reset wizard when leaving Post tab
   useEffect(() => {
