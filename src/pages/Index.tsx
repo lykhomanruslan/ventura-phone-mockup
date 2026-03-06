@@ -180,6 +180,18 @@ const Index = () => {
   const [playPauseState, setPlayPauseState] = useState<"play" | "pause">("play");
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const feedScrollRef = useRef<HTMLDivElement | null>(null);
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [showFilterSheet, setShowFilterSheet] = useState(false);
+
+  const filteredFeed = useMemo(() => {
+    return feed.filter((item) => {
+      if (filters.stage !== "All" && item.stage !== filters.stage) return false;
+      if (filters.sector !== "All" && item.sector !== filters.sector) return false;
+      if (filters.region !== "All" && item.region !== filters.region) return false;
+      if (filters.verifiedOnly && !item.isVerified) return false;
+      return true;
+    });
+  }, [filters]);
 
   const activeCommentVideo = useMemo(
     () => feed.find((item) => item.id === activeCommentVideoId) ?? null,
