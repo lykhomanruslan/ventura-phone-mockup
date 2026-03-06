@@ -836,7 +836,9 @@ const Index = () => {
                                     </button>
                                   ))}
                                 </div>
-                              </div>
+                                {item.id === "pitch-3" && (
+                                  <span className="sponsored-label">Sponsored</span>
+                                )}
 
                               <button
                                 className="deck-pill"
