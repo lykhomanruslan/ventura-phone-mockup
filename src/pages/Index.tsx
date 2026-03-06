@@ -6,7 +6,10 @@ import {
   CirclePlus,
   Clapperboard,
   Compass,
+  Eye,
   Filter,
+  FolderKanban,
+  Handshake,
   Heart,
   Inbox,
   Mail,
@@ -14,17 +17,15 @@ import {
   MoreHorizontal,
   Pause,
   Play,
+  PlusCircle,
   Search,
-  SlidersHorizontal,
   Send,
+  Share2,
   ShieldCheck,
+  SlidersHorizontal,
+  ThumbsDown,
   UserRound,
   X,
-  FolderKanban,
-  Share2,
-  ThumbsDown,
-  Handshake,
-  PlusCircle,
 } from "lucide-react";
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
@@ -72,6 +73,10 @@ const feed = [
     sector: "Climate" as Sector,
     region: "US" as Region,
     isVerified: true,
+    pitches: [
+      { title: "Product story", status: "LIVE" as const, views: 124, saves: 18, deckOpens: 42 },
+      { title: "GTM motion", status: "DRAFT" as const, views: 0, saves: 0, deckOpens: 0 },
+    ],
   },
   {
     id: "pitch-2",
@@ -92,6 +97,9 @@ const feed = [
     sector: "Fintech" as Sector,
     region: "EU" as Region,
     isVerified: false,
+    pitches: [
+      { title: "Problem & solution", status: "LIVE" as const, views: 86, saves: 11, deckOpens: 27 },
+    ],
   },
   {
     id: "pitch-3",
@@ -111,6 +119,11 @@ const feed = [
     sector: "SaaS" as Sector,
     region: "Global" as Region,
     isVerified: true,
+    pitches: [
+      { title: "Traction update", status: "LIVE" as const, views: 203, saves: 34, deckOpens: 61 },
+      { title: "Team & vision", status: "LIVE" as const, views: 97, saves: 12, deckOpens: 19 },
+      { title: "Fundraise ask", status: "DRAFT" as const, views: 0, saves: 0, deckOpens: 0 },
+    ],
   },
 ];
 
@@ -985,19 +998,30 @@ const Index = () => {
                         </div>
                       </div>
                       <div className="profile-fs-section">
-                        <p className="profile-fs-section-title">About the pitch</p>
-                        <div className="profile-fs-pitch">
-                          <div>
-                            <p className="pitch-title">{selectedFounder.startupName}</p>
-                            <p className="pitch-focus">{selectedFounder.stage} · {selectedFounder.sector} · {selectedFounder.region}</p>
-                          </div>
-                          <button
-                            className="deck-pill"
-                            onClick={() => handleDeckOpen(selectedFounder)}
-                            type="button"
-                          >
-                            <span>DECK</span>
-                          </button>
+                        <p className="profile-fs-section-title">My pitches</p>
+                        <div className="profile-pitches-list">
+                          {selectedFounder.pitches.map((pitch, idx) => (
+                            <button
+                              key={idx}
+                              className="profile-pitch-card"
+                              type="button"
+                              onClick={() => {
+                                handleDiscoverCardClick(selectedFounder.id);
+                              }}
+                            >
+                              <div className="profile-pitch-card-top">
+                                <span className="profile-pitch-card-title">{pitch.title}</span>
+                                <span className={`profile-pitch-status ${pitch.status === "LIVE" ? "profile-pitch-status-live" : "profile-pitch-status-draft"}`}>
+                                  {pitch.status}
+                                </span>
+                              </div>
+                              <div className="profile-pitch-card-metrics">
+                                <span className="profile-pitch-metric"><Eye size={12} /> {pitch.views}</span>
+                                <span className="profile-pitch-metric"><Bookmark size={12} /> {pitch.saves}</span>
+                                <span className="profile-pitch-metric"><FolderKanban size={12} /> {pitch.deckOpens}</span>
+                              </div>
+                            </button>
+                          ))}
                         </div>
                       </div>
                     </div>
