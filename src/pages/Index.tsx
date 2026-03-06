@@ -591,7 +591,14 @@ const Index = () => {
                             <div className="feed-bottom-row">
                               <div className="feed-copy">
                                 <div>
-                                  <p className="feed-handle">{item.handle}</p>
+                                  <p className="feed-handle">
+                                    {item.handle}
+                                    {item.isVerified && (
+                                      <span className="verified-badge" title="Verified founder: identity + company email confirmed (demo).">
+                                        <ShieldCheck size={14} />
+                                      </span>
+                                    )}
+                                  </p>
                                   <p className="feed-founder">{item.founderName}</p>
                                   <p className="feed-startup">{item.startupName}</p>
                                 </div>
@@ -661,7 +668,14 @@ const Index = () => {
                             </div>
                             <div className="discover-card-body">
                               <p className="discover-startup">{item.startupName}</p>
-                              <p className="discover-founder">{item.founderName}</p>
+                              <p className="discover-founder">
+                                {item.founderName}
+                                {item.isVerified && (
+                                  <span className="verified-label">
+                                    <ShieldCheck size={12} /> Verified
+                                  </span>
+                                )}
+                              </p>
                               <div className="discover-tags">
                                 {item.tags.slice(0, 2).map((tag) => (
                                   <span className="discover-tag" key={tag}>{tag}</span>
