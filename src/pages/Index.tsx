@@ -1135,13 +1135,14 @@ const Index = () => {
                 {activeTab === "Post" ? (
                   <div className="profile-fullscreen" aria-labelledby="create-pitch-title">
                     <header className="profile-fs-header">
-                      <button className="inbox-fs-back" onClick={() => setActiveTab("Home")} type="button" aria-label="Back">
+                      <button className="inbox-fs-back" onClick={() => postView === "drafts" ? setPostView("wizard") : setActiveTab("Home")} type="button" aria-label="Back">
                         <ArrowLeft size={20} />
                       </button>
-                      <h2 className="profile-fs-title" id="create-pitch-title">Create pitch</h2>
-                      <span className="pitch-step-indicator">{pitchStep} / 3</span>
+                      <h2 className="profile-fs-title" id="create-pitch-title">{postView === "drafts" ? "Drafts" : "Create pitch"}</h2>
+                      {postView === "wizard" && <span className="pitch-step-indicator">{pitchStep} / 3</span>}
                     </header>
                     <div className="profile-fs-scroll">
+                      {postView === "wizard" ? (
                       <div className="create-pitch-container">
                         {pitchStep === 1 && (
                           <>
