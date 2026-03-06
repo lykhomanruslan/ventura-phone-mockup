@@ -518,7 +518,7 @@ All colors MUST be HSL.
     color: hsl(0 0% 60%);
     margin-top: 4px;
   }
-
+  .action-pill-saved {
     color: hsl(210 100% 62%);
   }
 
