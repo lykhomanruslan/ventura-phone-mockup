@@ -1060,7 +1060,12 @@ const Index = () => {
                       <div className="profile-top-row">
                         <div className="profile-fs-avatar">A</div>
                         <div className="profile-top-info">
-                          <h3 className="profile-name">Alex Rivera</h3>
+                          <h3 className="profile-name">
+                            Alex Rivera
+                            <span className="investor-verified-badge" title="Verified Investor">
+                              <ShieldCheck size={14} />
+                            </span>
+                          </h3>
                           <p className="profile-role">Angel Investor</p>
                           <p className="profile-startup-label">Independent</p>
                         </div>
