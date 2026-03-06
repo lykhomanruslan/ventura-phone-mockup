@@ -481,6 +481,7 @@ const Index = () => {
   useEffect(() => {
     if (activeTab !== "Post") {
       setPitchStep(1);
+      setPostView("wizard");
       if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
       setPitchVideoUrl(null);
       setPitchVideoSource(null);
