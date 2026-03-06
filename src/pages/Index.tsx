@@ -19,6 +19,11 @@ import {
   ShieldCheck,
   UserRound,
   X,
+  FolderKanban,
+  Share2,
+  ThumbsDown,
+  Handshake,
+  PlusCircle,
 } from "lucide-react";
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
@@ -173,6 +178,9 @@ const SAVED_STORAGE_KEY = "pitch-feed-saved";
 const LIKE_COUNTS_STORAGE_KEY = "pitch-feed-like-counts";
 const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
 const INBOX_STORAGE_KEY = "pitch-feed-inbox";
+const PIPELINE_STORAGE_KEY = "pitch-feed-pipeline";
+
+const PASS_REASONS = ["Not the right sector", "Too early stage", "Valuation concerns", "Competitive landscape", "Other"];
 
 const starterLikeCounts = Object.fromEntries(feed.map((item) => [item.id, item.likeCount]));
 const starterComments = Object.fromEntries(feed.map((item) => [item.id, [...item.starterComments]]));
@@ -201,6 +209,14 @@ const Index = () => {
   const [inboxThreads, setInboxThreads] = useState<InboxThread[]>(defaultInboxThreads);
   const [selectedThreadId, setSelectedThreadId] = useState<string>(defaultInboxThreads[0].id);
   const [inboxReplyInput, setInboxReplyInput] = useState("");
+
+  // ── Investor actions state ──
+  const [investorMenuId, setInvestorMenuId] = useState<string | null>(null);
+  const [pipelineIds, setPipelineIds] = useState<string[]>([]);
+  const [passModalId, setPassModalId] = useState<string | null>(null);
+  const [introModalId, setIntroModalId] = useState<string | null>(null);
+  const [discoverSubTab, setDiscoverSubTab] = useState<"explore" | "pipeline">("explore");
+  const longPressTimer = useRef<number | null>(null);
 
   const selectedThread = useMemo(
     () => inboxThreads.find((t) => t.id === selectedThreadId) ?? null,
@@ -231,11 +247,16 @@ const Index = () => {
       const storedLikeCounts = window.localStorage.getItem(LIKE_COUNTS_STORAGE_KEY);
       const storedComments = window.localStorage.getItem(COMMENTS_STORAGE_KEY);
       const storedInbox = window.localStorage.getItem(INBOX_STORAGE_KEY);
+      const storedPipeline = window.localStorage.getItem(PIPELINE_STORAGE_KEY);
 
       if (storedLiked) setLikedVideos(JSON.parse(storedLiked));
       if (storedSaved) setSavedVideos(JSON.parse(storedSaved));
       if (storedLikeCounts) setLikeCounts({ ...starterLikeCounts, ...JSON.parse(storedLikeCounts) });
       if (storedComments) setCommentsByVideo({ ...starterComments, ...JSON.parse(storedComments) });
+      if (storedPipeline) {
+        const parsed = JSON.parse(storedPipeline);
+        if (Array.isArray(parsed)) setPipelineIds(parsed);
+      }
       if (storedInbox) {
         const parsed = JSON.parse(storedInbox) as InboxThread[];
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -279,11 +300,19 @@ const Index = () => {
   }, [inboxThreads]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(PIPELINE_STORAGE_KEY, JSON.stringify(pipelineIds));
+  }, [pipelineIds]);
+
+  useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveCommentVideoId(null);
         setActiveDeck(null);
         setShowFilterSheet(false);
+        setInvestorMenuId(null);
+        setPassModalId(null);
+        setIntroModalId(null);
         if (activeTab === "Inbox" || activeTab === "Profile") {
           setActiveTab("Home");
         }
@@ -308,6 +337,12 @@ const Index = () => {
   const handleTopIconClick = (index: number) => {
     if (index === 1) {
       setShowFilterSheet(true);
+      return;
+    }
+    if (index === 2) {
+      // Open investor menu for current visible pitch
+      const currentId = filteredFeed[0]?.id;
+      if (currentId) setInvestorMenuId(currentId);
       return;
     }
     setFeedbackMessage(`Top action ${index + 1} tapped`);
@@ -379,6 +414,57 @@ const Index = () => {
       toast.error("Copy failed", { position: "bottom-center" });
     }
   };
+
+  // ── Investor actions ──
+
+  const handleSaveToPipeline = (item: FeedItem) => {
+    setInvestorMenuId(null);
+    if (pipelineIds.includes(item.id)) {
+      toast("Already in pipeline", { position: "bottom-center" });
+      return;
+    }
+    setPipelineIds((prev) => [...prev, item.id]);
+    toast.success(`${item.startupName} saved to pipeline`, { position: "bottom-center", duration: 2000 });
+  };
+
+  const handleShareWithPartner = async (item: FeedItem) => {
+    setInvestorMenuId(null);
+    const shareUrl = `${window.location.origin}/?v=${item.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast.success("Link copied — share with your partner", { position: "bottom-center", duration: 2500 });
+    } catch {
+      toast.error("Copy failed", { position: "bottom-center" });
+    }
+  };
+
+  const handlePass = (reason: string) => {
+    const item = feed.find((f) => f.id === passModalId);
+    setPassModalId(null);
+    setInvestorMenuId(null);
+    toast(`Passed on ${item?.startupName ?? "pitch"}${reason ? `: ${reason}` : ""}`, { position: "bottom-center", duration: 2000 });
+  };
+
+  const handleRequestIntro = (item: FeedItem) => {
+    setInvestorMenuId(null);
+    setIntroModalId(item.id);
+    setTimeout(() => setIntroModalId(null), 2200);
+  };
+
+  const handleLongPressStart = (itemId: string) => {
+    longPressTimer.current = window.setTimeout(() => {
+      setInvestorMenuId(itemId);
+    }, 500);
+  };
+
+  const handleLongPressEnd = () => {
+    if (longPressTimer.current) {
+      window.clearTimeout(longPressTimer.current);
+      longPressTimer.current = null;
+    }
+  };
+
+  const pipelineFeed = useMemo(() => feed.filter((item) => pipelineIds.includes(item.id)), [pipelineIds]);
 
   const handleOpenComments = (itemId: string) => {
     setActiveCommentVideoId(itemId);
@@ -493,7 +579,15 @@ const Index = () => {
 
                     return (
                       <article className="feed-item" key={item.id} data-pitch-id={item.id}>
-                        <div className="feed-media" onClick={() => handleVideoTap(item.id)}>
+                        <div
+                          className="feed-media"
+                          onClick={() => handleVideoTap(item.id)}
+                          onTouchStart={() => handleLongPressStart(item.id)}
+                          onTouchEnd={handleLongPressEnd}
+                          onMouseDown={() => handleLongPressStart(item.id)}
+                          onMouseUp={handleLongPressEnd}
+                          onMouseLeave={handleLongPressEnd}
+                        >
                           <div className="feed-gradient" aria-hidden="true" />
                           <video
                             autoPlay
@@ -659,32 +753,79 @@ const Index = () => {
                           <X className="comment-close-icon" aria-hidden="true" />
                         </button>
                       </header>
-                      <div className="discover-grid">
-                        {filteredFeed.map((item) => (
-                          <button className="discover-card" key={item.id} onClick={() => handleDiscoverCardClick(item.id)} type="button">
-                            <div className="discover-thumb">
-                              <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
-                              <div className="discover-thumb-overlay" />
-                            </div>
-                            <div className="discover-card-body">
-                              <p className="discover-startup">{item.startupName}</p>
-                              <p className="discover-founder">
-                                {item.founderName}
-                                {item.isVerified && (
-                                  <span className="verified-label">
-                                    <ShieldCheck size={12} /> Verified
-                                  </span>
-                                )}
-                              </p>
-                              <div className="discover-tags">
-                                {item.tags.slice(0, 2).map((tag) => (
-                                  <span className="discover-tag" key={tag}>{tag}</span>
-                                ))}
-                              </div>
-                            </div>
-                          </button>
-                        ))}
+
+                      <div className="discover-sub-tabs">
+                        <button
+                          className={`discover-sub-tab ${discoverSubTab === "explore" ? "discover-sub-tab-active" : ""}`}
+                          onClick={() => setDiscoverSubTab("explore")}
+                          type="button"
+                        >
+                          <Compass size={14} /> Explore
+                        </button>
+                        <button
+                          className={`discover-sub-tab ${discoverSubTab === "pipeline" ? "discover-sub-tab-active" : ""}`}
+                          onClick={() => setDiscoverSubTab("pipeline")}
+                          type="button"
+                        >
+                          <FolderKanban size={14} /> Pipeline{pipelineIds.length > 0 ? ` (${pipelineIds.length})` : ""}
+                        </button>
                       </div>
+
+                      {discoverSubTab === "explore" ? (
+                        <div className="discover-grid">
+                          {filteredFeed.map((item) => (
+                            <button className="discover-card" key={item.id} onClick={() => handleDiscoverCardClick(item.id)} type="button">
+                              <div className="discover-thumb">
+                                <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
+                                <div className="discover-thumb-overlay" />
+                              </div>
+                              <div className="discover-card-body">
+                                <p className="discover-startup">{item.startupName}</p>
+                                <p className="discover-founder">
+                                  {item.founderName}
+                                  {item.isVerified && (
+                                    <span className="verified-label">
+                                      <ShieldCheck size={12} /> Verified
+                                    </span>
+                                  )}
+                                </p>
+                                <div className="discover-tags">
+                                  {item.tags.slice(0, 2).map((tag) => (
+                                    <span className="discover-tag" key={tag}>{tag}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="pipeline-list">
+                          {pipelineFeed.length === 0 ? (
+                            <div className="pipeline-empty">
+                              <FolderKanban size={32} className="pipeline-empty-icon" />
+                              <p>No pitches in your pipeline yet.</p>
+                              <p className="pipeline-empty-hint">Use the ⋯ menu or long-press on a pitch to save it here.</p>
+                            </div>
+                          ) : (
+                            pipelineFeed.map((item) => (
+                              <div className="pipeline-card" key={item.id}>
+                                <div className="pipeline-card-info">
+                                  <p className="pipeline-card-startup">{item.startupName}</p>
+                                  <p className="pipeline-card-founder">{item.founderName} · {item.stage} · {item.sector}</p>
+                                </div>
+                                <button
+                                  className="pipeline-card-remove"
+                                  onClick={() => setPipelineIds((prev) => prev.filter((id) => id !== item.id))}
+                                  type="button"
+                                  aria-label={`Remove ${item.startupName} from pipeline`}
+                                >
+                                  <X size={14} />
+                                </button>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 ) : null}
@@ -925,6 +1066,78 @@ const Index = () => {
                         <button className="filter-reset-btn" onClick={() => setFilters(DEFAULT_FILTERS)} type="button">Reset</button>
                         <button className="filter-apply-btn" onClick={() => setShowFilterSheet(false)} type="button">Apply</button>
                       </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* ── Investor actions menu ── */}
+                {investorMenuId ? (() => {
+                  const menuItem = feed.find((f) => f.id === investorMenuId);
+                  if (!menuItem) return null;
+                  return (
+                    <div className="comment-modal-overlay" role="dialog" aria-modal="true" onClick={() => setInvestorMenuId(null)}>
+                      <div className="investor-menu" onClick={(e) => e.stopPropagation()}>
+                        <div className="comment-modal-handle" aria-hidden="true" />
+                        <div className="investor-menu-header">
+                          <h2 className="comment-modal-title">{menuItem.startupName}</h2>
+                          <button className="comment-close-button" onClick={() => setInvestorMenuId(null)} type="button" aria-label="Close menu">
+                            <X className="comment-close-icon" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div className="investor-menu-options">
+                          <button className="investor-menu-option" onClick={() => handleSaveToPipeline(menuItem)} type="button">
+                            <FolderKanban size={18} />
+                            <span>Save to pipeline</span>
+                          </button>
+                          <button className="investor-menu-option" onClick={() => handleShareWithPartner(menuItem)} type="button">
+                            <Share2 size={18} />
+                            <span>Share with partner</span>
+                          </button>
+                          <button className="investor-menu-option" onClick={() => { setInvestorMenuId(null); setPassModalId(menuItem.id); }} type="button">
+                            <ThumbsDown size={18} />
+                            <span>Pass</span>
+                          </button>
+                          <button className="investor-menu-option" onClick={() => handleRequestIntro(menuItem)} type="button">
+                            <Handshake size={18} />
+                            <span>Request intro</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })() : null}
+
+                {/* ── Pass modal ── */}
+                {passModalId ? (
+                  <div className="comment-modal-overlay" role="dialog" aria-modal="true" onClick={() => setPassModalId(null)}>
+                    <div className="investor-menu" onClick={(e) => e.stopPropagation()}>
+                      <div className="comment-modal-handle" aria-hidden="true" />
+                      <div className="investor-menu-header">
+                        <h2 className="comment-modal-title">Pass — reason (optional)</h2>
+                        <button className="comment-close-button" onClick={() => setPassModalId(null)} type="button" aria-label="Close">
+                          <X className="comment-close-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+                      <div className="investor-menu-options">
+                        {PASS_REASONS.map((reason) => (
+                          <button className="investor-menu-option" key={reason} onClick={() => handlePass(reason)} type="button">
+                            <span>{reason}</span>
+                          </button>
+                        ))}
+                        <button className="investor-menu-option investor-menu-option-muted" onClick={() => handlePass("")} type="button">
+                          <span>Skip — no reason</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* ── Intro request confirmation ── */}
+                {introModalId ? (
+                  <div className="intro-toast-overlay" aria-live="polite">
+                    <div className="intro-toast">
+                      <Handshake size={20} />
+                      <span>Intro request sent (demo)</span>
                     </div>
                   </div>
                 ) : null}
