@@ -315,7 +315,13 @@ const Index = () => {
         setInvestorMenuId(null);
         setPassModalId(null);
         setIntroModalId(null);
-        if (activeTab === "Inbox" || activeTab === "Profile") {
+        if (activeTab === "Inbox") {
+          if (inboxView === "thread") {
+            setInboxView("list");
+          } else {
+            setActiveTab("Home");
+          }
+        } else if (activeTab === "Profile") {
           setActiveTab("Home");
         }
       }
