@@ -1132,7 +1132,7 @@ const Index = () => {
                     </div>
 
                     <div className="deck-fs-body">
-                      <iframe className="deck-fs-frame" src={activeDeck.src} title={activeDeck.title} />
+                      <PdfViewer src={activeDeck.src} />
                     </div>
 
                     <div className="deck-fs-actions">
