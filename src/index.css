@@ -138,9 +138,10 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "DM Sans", sans-serif;
+    background: hsl(220 14% 96%);
     background-image:
-      radial-gradient(circle at top left, hsl(var(--page-sheen)) 0%, transparent 34%),
-      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--secondary)) 100%);
+      radial-gradient(ellipse 80% 60% at 50% 40%, hsl(220 20% 94%) 0%, transparent 70%),
+      radial-gradient(circle at 50% 50%, hsl(0 0% 100% / 0.6) 0%, transparent 60%);
     min-height: 100vh;
     overflow: hidden;
   }
@@ -185,8 +186,8 @@ All colors MUST be HSL.
   }
 
   .phone-glow {
-    @apply absolute left-1/2 top-1/2 h-[82vh] max-h-[48rem] w-[22rem] max-w-[82vw] -translate-x-1/2 -translate-y-1/2 rounded-[3.5rem] blur-3xl;
-    background: radial-gradient(circle, hsl(220 30% 8% / 0.22) 0%, transparent 68%);
+    @apply absolute left-1/2 top-1/2 h-[82vh] max-h-[48rem] w-[22rem] max-w-[82vw] -translate-x-1/2 -translate-y-1/2 rounded-[3.5rem] blur-[60px];
+    background: radial-gradient(circle, hsl(220 20% 50% / 0.12) 0%, hsl(220 30% 70% / 0.06) 40%, transparent 70%);
   }
 
   .phone-device {
@@ -196,8 +197,9 @@ All colors MUST be HSL.
     background:
       linear-gradient(180deg, hsl(220 8% 18%) 0%, hsl(220 10% 8%) 52%, hsl(220 9% 16%) 100%);
     box-shadow:
-      0 32px 80px -24px hsl(220 40% 6% / 0.62),
-      0 14px 28px -18px hsl(220 40% 4% / 0.7),
+      0 40px 100px -30px hsl(220 30% 20% / 0.35),
+      0 16px 40px -20px hsl(220 30% 15% / 0.25),
+      0 0 60px -10px hsl(220 30% 60% / 0.08),
       inset 0 1px 0 hsl(0 0% 100% / 0.08),
       inset 0 -2px 10px hsl(0 0% 0% / 0.42);
   }
