@@ -382,6 +382,9 @@ const Index = () => {
   const handleNavClick = (tab: NavTab) => {
     setActiveTab(tab);
     setFeedbackMessage(`${tab} opened`);
+    if (tab === "Discover") {
+      setSearchState({ open: false, query: "" });
+    }
     if (tab === "Inbox") {
       setInboxView("list");
       setSelectedThreadId(inboxThreads[0]?.id ?? "");
@@ -472,6 +475,12 @@ const Index = () => {
   const handleSaveToggle = (item: FeedItem) => {
     const nextSaved = !savedVideos[item.id];
     setSavedVideos((current) => ({ ...current, [item.id]: nextSaved }));
+    // Also toggle pipeline
+    if (nextSaved && !pipelineIds.includes(item.id)) {
+      setPipelineIds((prev) => [...prev, item.id]);
+    } else if (!nextSaved && pipelineIds.includes(item.id)) {
+      setPipelineIds((prev) => prev.filter((id) => id !== item.id));
+    }
     setFeedbackMessage(nextSaved ? `${item.startupName} saved` : `${item.startupName} unsaved`);
     setSaveAnimatingId(item.id);
     setTimeout(() => setSaveAnimatingId(null), 400);
@@ -620,9 +629,9 @@ const Index = () => {
 
             <div className="phone-screen">
               <div className="feed-shell">
+                <span className="topbar-time-notch">9:41</span>
                 <header className="phone-topbar phone-topbar-overlay" aria-label="Top bar placeholder">
-                  <span className="topbar-time">9:41</span>
-                  <div className="icon-row">
+                  <div className="icon-row" style={{ marginLeft: "auto" }}>
                     {topIcons.map((Icon, index) => (
                       <button
                         className="icon-chip icon-chip-button"
