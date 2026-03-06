@@ -495,6 +495,62 @@ All colors MUST be HSL.
     text-shadow: 0 3px 12px hsl(0 0% 0% / 0.52);
   }
 
+  .tag-pill-clickable {
+    @apply cursor-pointer transition-opacity;
+  }
+  .tag-pill-clickable:hover {
+    opacity: 0.7;
+  }
+  .tag-pill-clickable:active {
+    opacity: 0.5;
+  }
+
+  .action-pill-saved {
+    color: hsl(210 100% 62%);
+  }
+
+  /* Search bar */
+  .search-bar-overlay {
+    @apply absolute inset-x-0 top-0 z-30;
+    padding-top: max(env(safe-area-inset-top, 8px), 44px);
+    background: hsl(0 0% 0% / 0.5);
+    backdrop-filter: blur(8px);
+    height: 100%;
+  }
+
+  .search-bar {
+    @apply flex items-center gap-2 mx-3 mt-2 px-3 py-2 rounded-full;
+    background: hsl(0 0% 100% / 0.12);
+    border: 1px solid hsl(0 0% 100% / 0.15);
+  }
+
+  .search-bar-icon {
+    color: hsl(0 0% 60%);
+    flex-shrink: 0;
+  }
+
+  .search-bar-input {
+    @apply flex-1 bg-transparent text-sm outline-none;
+    color: hsl(0 0% 95%);
+    min-width: 0;
+  }
+  .search-bar-input::placeholder {
+    color: hsl(0 0% 50%);
+  }
+
+  .search-bar-btn {
+    @apply px-3 py-1 rounded-full text-[0.65rem] font-semibold uppercase tracking-widest;
+    background: hsl(0 0% 100% / 0.15);
+    color: hsl(0 0% 90%);
+    flex-shrink: 0;
+  }
+
+  .search-bar-close {
+    @apply flex h-6 w-6 items-center justify-center rounded-full;
+    color: hsl(0 0% 60%);
+    flex-shrink: 0;
+  }
+
   .deck-pill {
     @apply inline-flex items-center rounded-full px-4 py-2.5 text-[0.84rem] font-bold uppercase tracking-[0.08em] transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:scale-[1.03];
     border: 1px solid hsl(206 95% 66% / 0.82);
