@@ -1378,6 +1378,41 @@ const Index = () => {
                           </>
                         )}
                       </div>
+                      ) : (
+                      <div className="create-pitch-container">
+                        {pitchDrafts.length === 0 ? (
+                          <div className="pitch-drafts-empty">
+                            <FolderKanban size={32} className="pipeline-empty-icon" />
+                            <p>No drafts yet.</p>
+                            <p className="pipeline-empty-hint">Save a pitch as draft to see it here.</p>
+                          </div>
+                        ) : (
+                          <div className="pitch-drafts-list">
+                            {pitchDrafts.map((draft) => (
+                              <div className="pitch-draft-card" key={draft.id}>
+                                <div className="pitch-draft-card-info">
+                                  <p className="pitch-draft-card-title">{draft.details.startupName || "Untitled"}</p>
+                                  <p className="pitch-draft-card-meta">
+                                    {draft.details.founderName || "—"} · {draft.details.stage} · {new Date(draft.createdAt).toLocaleDateString()}
+                                  </p>
+                                </div>
+                                <div className="pitch-draft-card-actions">
+                                  <button className="pitch-draft-action-btn" type="button" onClick={() => handleEditDraft(draft.id)}>Edit</button>
+                                  <button className="pitch-draft-action-btn pitch-draft-publish-btn" type="button" onClick={() => handlePublishDraft(draft.id)}>Publish</button>
+                                  <button className="pitch-draft-action-btn pitch-draft-delete-btn" type="button" onClick={() => handleDeleteDraft(draft.id)}>
+                                    <X size={14} />
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        <button className="create-pitch-start-btn" type="button" onClick={() => setPostView("wizard")} style={{ marginTop: "16px" }}>
+                          <CirclePlus size={20} />
+                          <span>New pitch</span>
+                        </button>
+                      </div>
+                      )}
                     </div>
                   </div>
                 ) : null}
