@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import {
   ArrowLeft,
   Bookmark,
+  ChevronDown,
   CirclePlus,
   Clapperboard,
   Compass,
@@ -15,6 +16,7 @@ import {
   Mail,
   MessageCircle,
   MoreHorizontal,
+  NotebookPen,
   Pause,
   Play,
   PlusCircle,
@@ -193,6 +195,7 @@ const LIKE_COUNTS_STORAGE_KEY = "pitch-feed-like-counts";
 const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
 const INBOX_STORAGE_KEY = "pitch-feed-inbox";
 const PIPELINE_STORAGE_KEY = "pitch-feed-pipeline";
+const NOTES_STORAGE_KEY = "pitch-feed-notes";
 
 const PASS_REASONS = ["Not the right sector", "Too early stage", "Valuation concerns", "Competitive landscape", "Other"];
 
@@ -233,6 +236,9 @@ const Index = () => {
   const [discoverSubTab, setDiscoverSubTab] = useState<"explore" | "pipeline">("explore");
   const longPressTimer = useRef<number | null>(null);
   const [selectedPitchId, setSelectedPitchId] = useState<string>(feed[0].id);
+  const [founderNotes, setFounderNotes] = useState<Record<string, string>>({});
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [noteInput, setNoteInput] = useState("");
 
   const selectedFounder = useMemo(
     () => feed.find((f) => f.id === selectedPitchId) ?? feed[0],
