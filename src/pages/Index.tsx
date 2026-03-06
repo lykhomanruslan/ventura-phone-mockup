@@ -105,7 +105,21 @@ const navItems = [
   { id: "Profile", label: "Profile", icon: UserRound },
 ] as const;
 
-const inboxMessages = [
+// ── Inbox types ──
+
+interface ConversationEntry {
+  from: "them" | "you";
+  text: string;
+}
+
+interface InboxThread {
+  id: string;
+  name: string;
+  snippet: string;
+  conversation: ConversationEntry[];
+}
+
+const defaultInboxThreads: InboxThread[] = [
   {
     id: "msg-1",
     name: "Avery Kim",
@@ -113,7 +127,7 @@ const inboxMessages = [
     conversation: [
       { from: "them", text: "Loved the Fluxnote storytelling — can we chat traction?" },
       { from: "you", text: "Absolutely. We crossed 1.8k weekly active teams this month." },
-      { from: "them", text: "That’s compelling. Send the latest deck when ready." },
+      { from: "them", text: "That's compelling. Send the latest deck when ready." },
     ],
   },
   {
@@ -136,7 +150,7 @@ const inboxMessages = [
       { from: "them", text: "Makes sense. Keep me posted on the fundraise timeline." },
     ],
   },
-] as const;
+];
 
 const profileData = {
   founderName: "Maya Chen",
@@ -153,12 +167,12 @@ const profileData = {
 
 type NavTab = (typeof navItems)[number]["id"];
 type FeedItem = (typeof feed)[number];
-type InboxMessage = (typeof inboxMessages)[number];
 
 const LIKED_STORAGE_KEY = "pitch-feed-liked";
 const SAVED_STORAGE_KEY = "pitch-feed-saved";
 const LIKE_COUNTS_STORAGE_KEY = "pitch-feed-like-counts";
 const COMMENTS_STORAGE_KEY = "pitch-feed-comments";
+const INBOX_STORAGE_KEY = "pitch-feed-inbox";
 
 const starterLikeCounts = Object.fromEntries(feed.map((item) => [item.id, item.likeCount]));
 const starterComments = Object.fromEntries(feed.map((item) => [item.id, [...item.starterComments]]));
@@ -172,8 +186,7 @@ const Index = () => {
   const [likeCounts, setLikeCounts] = useState<Record<string, number>>(starterLikeCounts);
   const [commentsByVideo, setCommentsByVideo] = useState<Record<string, string[]>>(starterComments);
   const [activeCommentVideoId, setActiveCommentVideoId] = useState<string | null>(null);
-  const [activeDeck, setActiveDeck] = useState<{ title: string; src: string } | null>(null);
-  const [selectedMessageId, setSelectedMessageId] = useState<string>(inboxMessages[0].id);
+  const [activeDeck, setActiveDeck] = useState<{ title: string; src: string; founderName: string; startupName: string } | null>(null);
   const [commentInput, setCommentInput] = useState("");
   const [likeAnimatingId, setLikeAnimatingId] = useState<string | null>(null);
   const [saveAnimatingId, setSaveAnimatingId] = useState<string | null>(null);
@@ -183,6 +196,16 @@ const Index = () => {
   const feedScrollRef = useRef<HTMLDivElement | null>(null);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [showFilterSheet, setShowFilterSheet] = useState(false);
+
+  // ── Inbox state ──
+  const [inboxThreads, setInboxThreads] = useState<InboxThread[]>(defaultInboxThreads);
+  const [selectedThreadId, setSelectedThreadId] = useState<string>(defaultInboxThreads[0].id);
+  const [inboxReplyInput, setInboxReplyInput] = useState("");
+
+  const selectedThread = useMemo(
+    () => inboxThreads.find((t) => t.id === selectedThreadId) ?? null,
+    [inboxThreads, selectedThreadId],
+  );
 
   const filteredFeed = useMemo(() => {
     return feed.filter((item) => {
@@ -199,26 +222,29 @@ const Index = () => {
     [activeCommentVideoId],
   );
 
-  const selectedMessage = useMemo<InboxMessage | null>(
-    () => inboxMessages.find((message) => message.id === selectedMessageId) ?? null,
-    [selectedMessageId],
-  );
-
+  // ── localStorage hydration ──
   useEffect(() => {
     if (typeof window === "undefined") return;
-
     try {
       const storedLiked = window.localStorage.getItem(LIKED_STORAGE_KEY);
       const storedSaved = window.localStorage.getItem(SAVED_STORAGE_KEY);
       const storedLikeCounts = window.localStorage.getItem(LIKE_COUNTS_STORAGE_KEY);
       const storedComments = window.localStorage.getItem(COMMENTS_STORAGE_KEY);
+      const storedInbox = window.localStorage.getItem(INBOX_STORAGE_KEY);
 
       if (storedLiked) setLikedVideos(JSON.parse(storedLiked));
       if (storedSaved) setSavedVideos(JSON.parse(storedSaved));
       if (storedLikeCounts) setLikeCounts({ ...starterLikeCounts, ...JSON.parse(storedLikeCounts) });
       if (storedComments) setCommentsByVideo({ ...starterComments, ...JSON.parse(storedComments) });
+      if (storedInbox) {
+        const parsed = JSON.parse(storedInbox) as InboxThread[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setInboxThreads(parsed);
+          setSelectedThreadId(parsed[0].id);
+        }
+      }
     } catch {
-      // ignore corrupted localStorage and keep defaults
+      // ignore corrupted localStorage
     }
   }, []);
 
@@ -248,6 +274,11 @@ const Index = () => {
   }, [commentsByVideo]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(INBOX_STORAGE_KEY, JSON.stringify(inboxThreads));
+  }, [inboxThreads]);
+
+  useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveCommentVideoId(null);
@@ -258,7 +289,6 @@ const Index = () => {
         }
       }
     };
-
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
   }, [activeTab]);
@@ -270,14 +300,12 @@ const Index = () => {
   const handleNavClick = (tab: NavTab) => {
     setActiveTab(tab);
     setFeedbackMessage(`${tab} opened`);
-
     if (tab === "Inbox") {
-      setSelectedMessageId(inboxMessages[0].id);
+      setSelectedThreadId(inboxThreads[0]?.id ?? "");
     }
   };
 
   const handleTopIconClick = (index: number) => {
-    // index 1 = filter icon (SlidersHorizontal)
     if (index === 1) {
       setShowFilterSheet(true);
       return;
@@ -289,6 +317,8 @@ const Index = () => {
     setActiveDeck({
       title: `${item.startupName} deck`,
       src: item.deckPdfSrc,
+      founderName: item.founderName,
+      startupName: item.startupName,
     });
     setFeedbackMessage(`${item.startupName} deck opened`);
   };
@@ -323,51 +353,30 @@ const Index = () => {
 
   const handleLikeToggle = (item: FeedItem) => {
     const isLiked = Boolean(likedVideos[item.id]);
-
-    setLikedVideos((current) => ({
-      ...current,
-      [item.id]: !isLiked,
-    }));
-
+    setLikedVideos((current) => ({ ...current, [item.id]: !isLiked }));
     setLikeCounts((current) => ({
       ...current,
       [item.id]: Math.max((current[item.id] ?? item.likeCount) + (isLiked ? -1 : 1), 0),
     }));
-
-    // trigger pop animation
     setLikeAnimatingId(item.id);
     setTimeout(() => setLikeAnimatingId(null), 400);
   };
 
   const handleSaveToggle = (item: FeedItem) => {
     const nextSaved = !savedVideos[item.id];
-
-    setSavedVideos((current) => ({
-      ...current,
-      [item.id]: nextSaved,
-    }));
-
+    setSavedVideos((current) => ({ ...current, [item.id]: nextSaved }));
     setFeedbackMessage(nextSaved ? `${item.startupName} saved` : `${item.startupName} unsaved`);
-
-    // trigger pop animation
     setSaveAnimatingId(item.id);
     setTimeout(() => setSaveAnimatingId(null), 400);
   };
 
   const handleShare = async (item: FeedItem) => {
     const shareUrl = `${window.location.origin}/?v=${item.id}`;
-
     try {
       await navigator.clipboard.writeText(shareUrl);
-      toast.success("Link copied", {
-        position: "bottom-center",
-        duration: 2000,
-        className: "share-toast",
-      });
+      toast.success("Link copied", { position: "bottom-center", duration: 2000, className: "share-toast" });
     } catch {
-      toast.error("Copy failed", {
-        position: "bottom-center",
-      });
+      toast.error("Copy failed", { position: "bottom-center" });
     }
   };
 
@@ -383,18 +392,56 @@ const Index = () => {
 
   const handleAddComment = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
     const nextComment = commentInput.trim();
     if (!activeCommentVideoId || !nextComment) return;
-
     setCommentsByVideo((current) => ({
       ...current,
       [activeCommentVideoId]: [...(current[activeCommentVideoId] ?? []), nextComment],
     }));
-
     setCommentInput("");
     toast.success("Comment added");
     setFeedbackMessage("Comment added");
+  };
+
+  // ── Message founder ──
+
+  const handleMessageFounder = useCallback((founderName: string, startupName: string) => {
+    const draftText = `Hi ${founderName}, saw your ${startupName} pitch. Interested to learn more. Can you share traction + next steps?`;
+    // Check if a thread with this founder already exists
+    const existingThread = inboxThreads.find((t) => t.name === founderName);
+    if (existingThread) {
+      setSelectedThreadId(existingThread.id);
+      setInboxReplyInput(draftText);
+    } else {
+      const newThread: InboxThread = {
+        id: `msg-founder-${Date.now()}`,
+        name: founderName,
+        snippet: draftText.slice(0, 60) + "…",
+        conversation: [],
+      };
+      setInboxThreads((prev) => [newThread, ...prev]);
+      setSelectedThreadId(newThread.id);
+      setInboxReplyInput(draftText);
+    }
+    setActiveDeck(null);
+    setActiveTab("Inbox");
+    setFeedbackMessage(`Drafting message to ${founderName}`);
+  }, [inboxThreads]);
+
+  const handleSendInboxReply = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const text = inboxReplyInput.trim();
+    if (!selectedThreadId || !text) return;
+
+    setInboxThreads((prev) =>
+      prev.map((thread) => {
+        if (thread.id !== selectedThreadId) return thread;
+        const newConversation = [...thread.conversation, { from: "you" as const, text }];
+        return { ...thread, conversation: newConversation, snippet: text.slice(0, 60) };
+      }),
+    );
+    setInboxReplyInput("");
+    toast.success("Message sent", { position: "bottom-center", duration: 1500 });
   };
 
   return (
@@ -514,6 +561,16 @@ const Index = () => {
                             </button>
 
                             <button
+                              className="action-pill"
+                              onClick={() => handleMessageFounder(item.founderName, item.startupName)}
+                              type="button"
+                              aria-label={`Message ${item.founderName}`}
+                            >
+                              <Mail className="action-icon" aria-hidden="true" />
+                              <span className="action-label">Message</span>
+                            </button>
+
+                            <button
                               className={`action-pill ${isSaved ? "action-pill-active" : ""} ${saveAnimatingId === item.id ? "action-pop" : ""}`}
                               onClick={() => handleSaveToggle(item)}
                               type="button"
@@ -569,7 +626,6 @@ const Index = () => {
                 <nav className="phone-navbar phone-navbar-overlay" aria-label="Bottom navigation">
                   {navItems.map(({ id, label, icon: Icon }) => {
                     const isActive = activeTab === id;
-
                     return (
                       <button
                         className={isActive ? "nav-pill nav-pill-active" : "nav-pill"}
@@ -586,6 +642,7 @@ const Index = () => {
                   })}
                 </nav>
 
+                {/* ── Discover panel ── */}
                 {activeTab === "Discover" ? (
                   <div className="discover-overlay" role="dialog" aria-modal="true" aria-labelledby="discover-title">
                     <div className="discover-panel">
@@ -595,23 +652,11 @@ const Index = () => {
                           <X className="comment-close-icon" aria-hidden="true" />
                         </button>
                       </header>
-
                       <div className="discover-grid">
                         {filteredFeed.map((item) => (
-                          <button
-                            className="discover-card"
-                            key={item.id}
-                            onClick={() => handleDiscoverCardClick(item.id)}
-                            type="button"
-                          >
+                          <button className="discover-card" key={item.id} onClick={() => handleDiscoverCardClick(item.id)} type="button">
                             <div className="discover-thumb">
-                              <video
-                                className="discover-thumb-video"
-                                src={item.videoSrc}
-                                muted
-                                preload="metadata"
-                                playsInline
-                              />
+                              <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
                               <div className="discover-thumb-overlay" />
                             </div>
                             <div className="discover-card-body">
@@ -630,6 +675,7 @@ const Index = () => {
                   </div>
                 ) : null}
 
+                {/* ── Inbox panel ── */}
                 {activeTab === "Inbox" ? (
                   <div className="utility-panel-overlay" role="dialog" aria-modal="true" aria-labelledby="inbox-panel-title" onClick={handleClosePanels}>
                     <div className="utility-panel" onClick={(event) => event.stopPropagation()}>
@@ -644,42 +690,60 @@ const Index = () => {
                       </div>
 
                       <div className="message-list" aria-label="Message list">
-                        {inboxMessages.map((message) => {
-                          const isSelected = selectedMessageId === message.id;
+                        {inboxThreads.map((thread) => {
+                          const isSelected = selectedThreadId === thread.id;
                           return (
                             <button
                               className={isSelected ? "message-pill message-pill-active" : "message-pill"}
-                              key={message.id}
-                              onClick={() => setSelectedMessageId(message.id)}
+                              key={thread.id}
+                              onClick={() => { setSelectedThreadId(thread.id); setInboxReplyInput(""); }}
                               type="button"
                               aria-pressed={isSelected}
                             >
-                              <span className="message-pill-name">{message.name}</span>
-                              <span className="message-pill-snippet">{message.snippet}</span>
+                              <span className="message-pill-name">{thread.name}</span>
+                              <span className="message-pill-snippet">{thread.snippet}</span>
                             </button>
                           );
                         })}
                       </div>
 
-                      {selectedMessage ? (
+                      {selectedThread ? (
                         <div className="conversation-panel">
                           <div className="conversation-header">
-                            <p className="conversation-name">{selectedMessage.name}</p>
-                            <p className="conversation-subtitle">Simple conversation view</p>
+                            <p className="conversation-name">{selectedThread.name}</p>
+                            <p className="conversation-subtitle">
+                              {selectedThread.conversation.length === 0 ? "New conversation" : "Conversation"}
+                            </p>
                           </div>
                           <div className="conversation-thread">
-                            {selectedMessage.conversation.map((entry, index) => (
-                              <div className={entry.from === "you" ? "message-bubble message-bubble-self" : "message-bubble"} key={`${selectedMessage.id}-${index}`}>
-                                {entry.text}
-                              </div>
-                            ))}
+                            {selectedThread.conversation.length === 0 ? (
+                              <p className="conversation-empty">No messages yet — send your first one below.</p>
+                            ) : (
+                              selectedThread.conversation.map((entry, index) => (
+                                <div className={entry.from === "you" ? "message-bubble message-bubble-self" : "message-bubble"} key={`${selectedThread.id}-${index}`}>
+                                  {entry.text}
+                                </div>
+                              ))
+                            )}
                           </div>
+                          <form className="inbox-reply-form" onSubmit={handleSendInboxReply}>
+                            <input
+                              className="inbox-reply-input"
+                              value={inboxReplyInput}
+                              onChange={(e) => setInboxReplyInput(e.target.value)}
+                              placeholder="Type a message…"
+                            />
+                            <button className="inbox-reply-send" type="submit" disabled={!inboxReplyInput.trim()}>
+                              <Send className="h-4 w-4" />
+                            </button>
+                          </form>
                         </div>
                       ) : null}
                     </div>
                   </div>
                 ) : null}
 
+                {/* ── Profile panel ── */}
                 {activeTab === "Profile" ? (
                   <div className="utility-panel-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-panel-title" onClick={handleClosePanels}>
                     <div className="utility-panel" onClick={(event) => event.stopPropagation()}>
@@ -692,7 +756,6 @@ const Index = () => {
                           <X className="panel-close-icon" aria-hidden="true" />
                         </button>
                       </div>
-
                       <div className="profile-card">
                         <p className="profile-eyebrow">{profileData.company}</p>
                         <h3 className="profile-name">{profileData.founderName}</h3>
@@ -700,7 +763,6 @@ const Index = () => {
                         <p className="profile-bio">{profileData.bio}</p>
                         <p className="profile-location">{profileData.location}</p>
                       </div>
-
                       <div className="pitch-stack">
                         <div className="pitch-stack-header">
                           <p className="utility-panel-kicker">My pitches</p>
@@ -719,6 +781,7 @@ const Index = () => {
                   </div>
                 ) : null}
 
+                {/* ── Deck modal ── */}
                 {activeDeck ? (
                   <div className="deck-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deck-modal-title" onClick={() => setActiveDeck(null)}>
                     <div className="deck-modal" onClick={(event) => event.stopPropagation()}>
@@ -736,13 +799,24 @@ const Index = () => {
                         <iframe className="deck-frame" src={activeDeck.src} title={activeDeck.title} />
                       </div>
 
-                      <a className="deck-link" href={activeDeck.src} target="_blank" rel="noreferrer">
-                        Open PDF in new tab
-                      </a>
+                      <div className="deck-actions-row">
+                        <a className="deck-link" href={activeDeck.src} target="_blank" rel="noreferrer">
+                          Open PDF in new tab
+                        </a>
+                        <button
+                          className="deck-message-btn"
+                          onClick={() => handleMessageFounder(activeDeck.founderName, activeDeck.startupName)}
+                          type="button"
+                        >
+                          <Mail className="h-3.5 w-3.5 mr-1.5" />
+                          Message founder
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ) : null}
 
+                {/* ── Comment modal ── */}
                 {activeCommentVideo ? (
                   <div className="comment-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="comment-modal-title" onClick={handleCloseComments}>
                     <div className="comment-modal" onClick={(event) => event.stopPropagation()}>
@@ -784,6 +858,7 @@ const Index = () => {
                   </div>
                 ) : null}
 
+                {/* ── Filter sheet ── */}
                 {showFilterSheet ? (
                   <div className="comment-modal-overlay" role="dialog" aria-modal="true" onClick={() => setShowFilterSheet(false)}>
                     <div className="filter-sheet" onClick={(e) => e.stopPropagation()}>
@@ -800,50 +875,28 @@ const Index = () => {
                           <p className="filter-group-label">Stage</p>
                           <div className="filter-chips">
                             {(["All", ...STAGES] as const).map((opt) => (
-                              <button
-                                key={opt}
-                                className={`filter-chip ${filters.stage === opt ? "filter-chip-active" : ""}`}
-                                onClick={() => setFilters((f) => ({ ...f, stage: opt }))}
-                                type="button"
-                              >{opt}</button>
+                              <button key={opt} className={`filter-chip ${filters.stage === opt ? "filter-chip-active" : ""}`} onClick={() => setFilters((f) => ({ ...f, stage: opt }))} type="button">{opt}</button>
                             ))}
                           </div>
                         </div>
-
                         <div className="filter-group">
                           <p className="filter-group-label">Sector</p>
                           <div className="filter-chips">
                             {(["All", ...SECTORS] as const).map((opt) => (
-                              <button
-                                key={opt}
-                                className={`filter-chip ${filters.sector === opt ? "filter-chip-active" : ""}`}
-                                onClick={() => setFilters((f) => ({ ...f, sector: opt }))}
-                                type="button"
-                              >{opt}</button>
+                              <button key={opt} className={`filter-chip ${filters.sector === opt ? "filter-chip-active" : ""}`} onClick={() => setFilters((f) => ({ ...f, sector: opt }))} type="button">{opt}</button>
                             ))}
                           </div>
                         </div>
-
                         <div className="filter-group">
                           <p className="filter-group-label">Region</p>
                           <div className="filter-chips">
                             {(["All", ...REGIONS] as const).map((opt) => (
-                              <button
-                                key={opt}
-                                className={`filter-chip ${filters.region === opt ? "filter-chip-active" : ""}`}
-                                onClick={() => setFilters((f) => ({ ...f, region: opt }))}
-                                type="button"
-                              >{opt}</button>
+                              <button key={opt} className={`filter-chip ${filters.region === opt ? "filter-chip-active" : ""}`} onClick={() => setFilters((f) => ({ ...f, region: opt }))} type="button">{opt}</button>
                             ))}
                           </div>
                         </div>
-
                         <div className="filter-group">
-                          <button
-                            className="filter-toggle-row"
-                            onClick={() => setFilters((f) => ({ ...f, verifiedOnly: !f.verifiedOnly }))}
-                            type="button"
-                          >
+                          <button className="filter-toggle-row" onClick={() => setFilters((f) => ({ ...f, verifiedOnly: !f.verifiedOnly }))} type="button">
                             <span className="filter-group-label" style={{ margin: 0 }}>
                               <ShieldCheck className="inline-block h-3.5 w-3.5 mr-1.5 -mt-0.5" /> Verified only
                             </span>
@@ -855,16 +908,8 @@ const Index = () => {
                       </div>
 
                       <div className="filter-sheet-actions">
-                        <button
-                          className="filter-reset-btn"
-                          onClick={() => setFilters(DEFAULT_FILTERS)}
-                          type="button"
-                        >Reset</button>
-                        <button
-                          className="filter-apply-btn"
-                          onClick={() => setShowFilterSheet(false)}
-                          type="button"
-                        >Apply</button>
+                        <button className="filter-reset-btn" onClick={() => setFilters(DEFAULT_FILTERS)} type="button">Reset</button>
+                        <button className="filter-apply-btn" onClick={() => setShowFilterSheet(false)} type="button">Apply</button>
                       </div>
                     </div>
                   </div>
