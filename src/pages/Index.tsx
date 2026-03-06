@@ -846,6 +846,9 @@ const Index = () => {
                     {inboxView === "list" ? (
                       <>
                         <header className="inbox-fs-header">
+                          <button className="inbox-fs-back" onClick={() => setActiveTab("Home")} type="button" aria-label="Back to feed">
+                            <ArrowLeft size={20} />
+                          </button>
                           <h2 className="inbox-fs-title" id="inbox-panel-title">Messages</h2>
                         </header>
                         <div className="inbox-fs-list" aria-label="Message list">
