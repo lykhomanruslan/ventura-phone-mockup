@@ -573,7 +573,15 @@ const Index = () => {
 
                     return (
                       <article className="feed-item" key={item.id} data-pitch-id={item.id}>
-                        <div className="feed-media" onClick={() => handleVideoTap(item.id)}>
+                        <div
+                          className="feed-media"
+                          onClick={() => handleVideoTap(item.id)}
+                          onTouchStart={() => handleLongPressStart(item.id)}
+                          onTouchEnd={handleLongPressEnd}
+                          onMouseDown={() => handleLongPressStart(item.id)}
+                          onMouseUp={handleLongPressEnd}
+                          onMouseLeave={handleLongPressEnd}
+                        >
                           <div className="feed-gradient" aria-hidden="true" />
                           <video
                             autoPlay
