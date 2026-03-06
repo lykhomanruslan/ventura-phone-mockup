@@ -697,7 +697,7 @@ const Index = () => {
                   {filteredFeed.map((item) => {
                     const videoFailed = failedVideos[item.id];
                     const isLiked = Boolean(likedVideos[item.id]);
-                    const isSaved = Boolean(savedVideos[item.id]);
+                    const isSaved = pipelineIds.includes(item.id);
                     const commentCount = commentsByVideo[item.id]?.length ?? item.starterComments.length;
 
                     return (
