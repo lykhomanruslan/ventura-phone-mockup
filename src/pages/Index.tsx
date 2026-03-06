@@ -782,6 +782,92 @@ const Index = () => {
                     </div>
                   </div>
                 ) : null}
+
+                {showFilterSheet ? (
+                  <div className="comment-modal-overlay" role="dialog" aria-modal="true" onClick={() => setShowFilterSheet(false)}>
+                    <div className="filter-sheet" onClick={(e) => e.stopPropagation()}>
+                      <div className="comment-modal-handle" aria-hidden="true" />
+                      <div className="filter-sheet-header">
+                        <h2 className="comment-modal-title">Filters</h2>
+                        <button className="comment-close-button" onClick={() => setShowFilterSheet(false)} type="button" aria-label="Close filters">
+                          <X className="comment-close-icon" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className="filter-sheet-body">
+                        <div className="filter-group">
+                          <p className="filter-group-label">Stage</p>
+                          <div className="filter-chips">
+                            {(["All", ...STAGES] as const).map((opt) => (
+                              <button
+                                key={opt}
+                                className={`filter-chip ${filters.stage === opt ? "filter-chip-active" : ""}`}
+                                onClick={() => setFilters((f) => ({ ...f, stage: opt }))}
+                                type="button"
+                              >{opt}</button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="filter-group">
+                          <p className="filter-group-label">Sector</p>
+                          <div className="filter-chips">
+                            {(["All", ...SECTORS] as const).map((opt) => (
+                              <button
+                                key={opt}
+                                className={`filter-chip ${filters.sector === opt ? "filter-chip-active" : ""}`}
+                                onClick={() => setFilters((f) => ({ ...f, sector: opt }))}
+                                type="button"
+                              >{opt}</button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="filter-group">
+                          <p className="filter-group-label">Region</p>
+                          <div className="filter-chips">
+                            {(["All", ...REGIONS] as const).map((opt) => (
+                              <button
+                                key={opt}
+                                className={`filter-chip ${filters.region === opt ? "filter-chip-active" : ""}`}
+                                onClick={() => setFilters((f) => ({ ...f, region: opt }))}
+                                type="button"
+                              >{opt}</button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="filter-group">
+                          <button
+                            className="filter-toggle-row"
+                            onClick={() => setFilters((f) => ({ ...f, verifiedOnly: !f.verifiedOnly }))}
+                            type="button"
+                          >
+                            <span className="filter-group-label" style={{ margin: 0 }}>
+                              <ShieldCheck className="inline-block h-3.5 w-3.5 mr-1.5 -mt-0.5" /> Verified only
+                            </span>
+                            <span className={`filter-toggle ${filters.verifiedOnly ? "filter-toggle-on" : ""}`}>
+                              <span className="filter-toggle-thumb" />
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="filter-sheet-actions">
+                        <button
+                          className="filter-reset-btn"
+                          onClick={() => setFilters(DEFAULT_FILTERS)}
+                          type="button"
+                        >Reset</button>
+                        <button
+                          className="filter-apply-btn"
+                          onClick={() => setShowFilterSheet(false)}
+                          type="button"
+                        >Apply</button>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>
