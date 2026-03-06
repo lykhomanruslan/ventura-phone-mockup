@@ -473,15 +473,15 @@ const Index = () => {
   };
 
   const handleSaveToggle = (item: FeedItem) => {
-    const nextSaved = !savedVideos[item.id];
+    const currentlySaved = pipelineIds.includes(item.id);
+    const nextSaved = !currentlySaved;
+
+    setPipelineIds((prev) =>
+      nextSaved ? (prev.includes(item.id) ? prev : [...prev, item.id]) : prev.filter((id) => id !== item.id),
+    );
     setSavedVideos((current) => ({ ...current, [item.id]: nextSaved }));
-    // Also toggle pipeline
-    if (nextSaved && !pipelineIds.includes(item.id)) {
-      setPipelineIds((prev) => [...prev, item.id]);
-    } else if (!nextSaved && pipelineIds.includes(item.id)) {
-      setPipelineIds((prev) => prev.filter((id) => id !== item.id));
-    }
-    setFeedbackMessage(nextSaved ? `${item.startupName} saved` : `${item.startupName} unsaved`);
+
+    setFeedbackMessage(nextSaved ? `${item.startupName} saved to pipeline` : `${item.startupName} removed from pipeline`);
     setSaveAnimatingId(item.id);
     setTimeout(() => setSaveAnimatingId(null), 400);
   };
@@ -697,7 +697,7 @@ const Index = () => {
                   {filteredFeed.map((item) => {
                     const videoFailed = failedVideos[item.id];
                     const isLiked = Boolean(likedVideos[item.id]);
-                    const isSaved = Boolean(savedVideos[item.id]);
+                    const isSaved = pipelineIds.includes(item.id);
                     const commentCount = commentsByVideo[item.id]?.length ?? item.starterComments.length;
 
                     return (
