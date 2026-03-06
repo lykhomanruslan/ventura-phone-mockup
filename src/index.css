@@ -1169,6 +1169,7 @@ All colors MUST be HSL.
     transform: scale(0.96);
   }
 
+  .pitch-stack {
     @apply mt-4 flex flex-col gap-3;
   }
 
