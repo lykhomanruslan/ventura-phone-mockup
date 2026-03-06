@@ -1256,19 +1256,10 @@ All colors MUST be HSL.
     color: hsl(0 0% 90%);
   }
 
-  .deck-fs-title-group {
-    @apply flex items-center gap-1.5 overflow-hidden;
-    margin-left: auto;
-  }
-
-  .deck-fs-label {
-    @apply text-[0.6rem] font-semibold uppercase tracking-widest;
-    color: hsl(0 0% 100% / 0.4);
-  }
-
   .deck-fs-title {
-    @apply truncate text-xs font-medium;
+    @apply truncate text-xs font-medium flex-1;
     color: hsl(0 0% 85%);
+    text-align: center;
   }
 
   .deck-fs-body {
