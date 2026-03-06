@@ -509,6 +509,10 @@ const Index = () => {
     if (activeTab !== "Post") {
       setPitchStep(1);
       setPostView("wizard");
+      setShowPreview(false);
+      setShowDiscardConfirm(false);
+      setShowSuccessScreen(false);
+      setLastPublishedPitchId(null);
       if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
       setPitchVideoUrl(null);
       setPitchVideoSource(null);
