@@ -907,32 +907,28 @@ const Index = () => {
                   </div>
                 ) : null}
 
-                {/* ── Profile panel ── */}
+                {/* ── Profile full-screen view ── */}
                 {activeTab === "Profile" ? (
-                  <div className="utility-panel-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-panel-title" onClick={handleClosePanels}>
-                    <div className="utility-panel" onClick={(event) => event.stopPropagation()}>
-                      <div className="utility-panel-header">
-                        <div>
-                          <p className="utility-panel-kicker">Profile</p>
-                          <h2 className="utility-panel-title" id="profile-panel-title">Founder profile</h2>
-                        </div>
-                        <button className="panel-close-button" onClick={handleClosePanels} type="button" aria-label="Close profile">
-                          <X className="panel-close-icon" aria-hidden="true" />
-                        </button>
-                      </div>
-                      <div className="profile-card">
+                  <div className="profile-fullscreen" aria-labelledby="profile-panel-title">
+                    <header className="profile-fs-header">
+                      <h2 className="profile-fs-title" id="profile-panel-title">Profile</h2>
+                      <button className="profile-fs-settings" type="button" aria-label="Settings">
+                        <SlidersHorizontal size={18} />
+                      </button>
+                    </header>
+                    <div className="profile-fs-scroll">
+                      <div className="profile-fs-card">
+                        <div className="profile-fs-avatar">{profileData.founderName.charAt(0)}</div>
                         <p className="profile-eyebrow">{profileData.company}</p>
                         <h3 className="profile-name">{profileData.founderName}</h3>
                         <p className="profile-role">{profileData.role}</p>
                         <p className="profile-bio">{profileData.bio}</p>
                         <p className="profile-location">{profileData.location}</p>
                       </div>
-                      <div className="pitch-stack">
-                        <div className="pitch-stack-header">
-                          <p className="utility-panel-kicker">My pitches</p>
-                        </div>
+                      <div className="profile-fs-section">
+                        <p className="profile-fs-section-title">My pitches</p>
                         {profileData.myPitches.map((pitch) => (
-                          <div className="pitch-card" key={pitch.id}>
+                          <div className="profile-fs-pitch" key={pitch.id}>
                             <div>
                               <p className="pitch-title">{pitch.title}</p>
                               <p className="pitch-focus">{pitch.focus}</p>
