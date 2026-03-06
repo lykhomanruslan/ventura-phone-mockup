@@ -1401,6 +1401,11 @@ All colors MUST be HSL.
 
   .comment-list {
     @apply flex flex-1 flex-col gap-0 overflow-y-auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .comment-list::-webkit-scrollbar {
+    display: none;
   }
 
   .comment-card {
