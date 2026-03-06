@@ -58,6 +58,10 @@ const feed = [
     founderName: "Maya Chen",
     startupName: "RefillRoute",
     handle: "@refillroute",
+    role: "Founder & CEO",
+    bio: "Route planning and refill operations for field teams that need faster stops and tighter margins.",
+    location: "San Francisco, CA",
+    website: "https://refillroute.com",
     caption: "Route planning and refill operations for field teams that need faster stops and tighter margins.",
     tags: ["#logistics", "#field-ops", "#efficiency"],
     likeCount: 124,
@@ -74,6 +78,10 @@ const feed = [
     founderName: "Daniel Brooks",
     startupName: "InvoiceGuard",
     handle: "@invoiceguard",
+    role: "Co-founder & CTO",
+    bio: "Catching billing errors before they leak margin — building automated AP reconciliation for mid-market finance teams.",
+    location: "Berlin, DE",
+    website: "https://invoiceguard.io",
     caption: "Catching billing errors before they leak margin across finance, AP, and vendor workflows.",
     tags: ["#fintech", "#ap-automation", "#b2b-saas"],
     likeCount: 86,
@@ -90,6 +98,9 @@ const feed = [
     founderName: "Amara Singh",
     startupName: "PlantPulse",
     handle: "@plantpulse",
+    role: "Founder & CEO",
+    bio: "Operational visibility for plant teams — tracking throughput, downtime, and performance in one unified dashboard.",
+    location: "London, UK",
     caption: "Operational visibility for plant teams tracking throughput, downtime, and performance in one place.",
     tags: ["#industrial", "#operations", "#analytics"],
     likeCount: 203,
@@ -158,18 +169,7 @@ const defaultInboxThreads: InboxThread[] = [
   },
 ];
 
-const profileData = {
-  founderName: "Maya Chen",
-  role: "Founder & CEO",
-  company: "Fluxnote",
-  bio: "Building the memory layer for high-velocity product teams — from messy meetings to sharp decisions.",
-  location: "San Francisco, CA",
-  myPitches: [
-    { id: "mp-1", title: "Pitch Video 1", stage: "Live", focus: "Product story" },
-    { id: "mp-2", title: "Pitch Video 2", stage: "Draft", focus: "GTM motion" },
-    { id: "mp-3", title: "Pitch Video 3", stage: "Queued", focus: "Fundraising update" },
-  ],
-} as const;
+// profileData removed — profile is now dynamic per founder
 
 type NavTab = (typeof navItems)[number]["id"];
 type FeedItem = (typeof feed)[number];
@@ -219,6 +219,17 @@ const Index = () => {
   const [introModalId, setIntroModalId] = useState<string | null>(null);
   const [discoverSubTab, setDiscoverSubTab] = useState<"explore" | "pipeline">("explore");
   const longPressTimer = useRef<number | null>(null);
+  const [selectedPitchId, setSelectedPitchId] = useState<string>(feed[0].id);
+
+  const selectedFounder = useMemo(
+    () => feed.find((f) => f.id === selectedPitchId) ?? feed[0],
+    [selectedPitchId],
+  );
+
+  const handleOpenProfile = useCallback((pitchId: string) => {
+    setSelectedPitchId(pitchId);
+    setActiveTab("Profile");
+  }, []);
 
   const selectedThread = useMemo(
     () => inboxThreads.find((t) => t.id === selectedThreadId) ?? null,
@@ -694,7 +705,7 @@ const Index = () => {
 
                             <div className="feed-bottom-row">
                               <div className="feed-copy">
-                                <div>
+                                <div onClick={(e) => { e.stopPropagation(); handleOpenProfile(item.id); }} className="cursor-pointer">
                                   <p className="feed-handle">
                                     {item.handle}
                                     {item.isVerified && (
@@ -911,6 +922,9 @@ const Index = () => {
                 {activeTab === "Profile" ? (
                   <div className="profile-fullscreen" aria-labelledby="profile-panel-title">
                     <header className="profile-fs-header">
+                      <button className="inbox-fs-back" onClick={() => setActiveTab("Home")} type="button" aria-label="Back">
+                        <ArrowLeft size={20} />
+                      </button>
                       <h2 className="profile-fs-title" id="profile-panel-title">Profile</h2>
                       <button className="profile-fs-settings" type="button" aria-label="Settings">
                         <SlidersHorizontal size={18} />
@@ -918,24 +932,38 @@ const Index = () => {
                     </header>
                     <div className="profile-fs-scroll">
                       <div className="profile-fs-card">
-                        <div className="profile-fs-avatar">{profileData.founderName.charAt(0)}</div>
-                        <p className="profile-eyebrow">{profileData.company}</p>
-                        <h3 className="profile-name">{profileData.founderName}</h3>
-                        <p className="profile-role">{profileData.role}</p>
-                        <p className="profile-bio">{profileData.bio}</p>
-                        <p className="profile-location">{profileData.location}</p>
+                        <div className="profile-fs-avatar">{selectedFounder.founderName.charAt(0)}</div>
+                        <p className="profile-eyebrow">{selectedFounder.startupName}</p>
+                        <h3 className="profile-name">{selectedFounder.founderName}</h3>
+                        <p className="profile-role">{selectedFounder.role}</p>
+                        <p className="profile-bio">{selectedFounder.bio}</p>
+                        <p className="profile-location">{selectedFounder.location}</p>
+                        {selectedFounder.website && (
+                          <a className="profile-website" href={selectedFounder.website} target="_blank" rel="noreferrer">
+                            {selectedFounder.website.replace(/^https?:\/\//, "")}
+                          </a>
+                        )}
+                        {selectedFounder.isVerified && (
+                          <div className="profile-verified-badge">
+                            <ShieldCheck size={14} /> Verified founder
+                          </div>
+                        )}
                       </div>
                       <div className="profile-fs-section">
-                        <p className="profile-fs-section-title">My pitches</p>
-                        {profileData.myPitches.map((pitch) => (
-                          <div className="profile-fs-pitch" key={pitch.id}>
-                            <div>
-                              <p className="pitch-title">{pitch.title}</p>
-                              <p className="pitch-focus">{pitch.focus}</p>
-                            </div>
-                            <span className="pitch-stage">{pitch.stage}</span>
+                        <p className="profile-fs-section-title">About the pitch</p>
+                        <div className="profile-fs-pitch">
+                          <div>
+                            <p className="pitch-title">{selectedFounder.startupName}</p>
+                            <p className="pitch-focus">{selectedFounder.stage} · {selectedFounder.sector} · {selectedFounder.region}</p>
                           </div>
-                        ))}
+                          <button
+                            className="deck-pill"
+                            onClick={() => handleDeckOpen(selectedFounder)}
+                            type="button"
+                          >
+                            <span>DECK</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>

@@ -903,7 +903,7 @@ All colors MUST be HSL.
   }
 
   .profile-fs-header {
-    @apply flex items-center justify-between px-4 py-2.5;
+    @apply flex items-center gap-3 px-4 py-2.5;
     border-bottom: 1px solid hsl(0 0% 100% / 0.08);
     padding-top: max(env(safe-area-inset-top, 12px), 48px);
     position: sticky;
@@ -921,7 +921,7 @@ All colors MUST be HSL.
   }
 
   .profile-fs-settings {
-    @apply inline-flex items-center justify-center rounded-full h-8 w-8 transition-colors;
+    @apply inline-flex items-center justify-center rounded-full h-8 w-8 transition-colors ml-auto;
     color: hsl(0 0% 100% / 0.6);
   }
 
@@ -987,6 +987,19 @@ All colors MUST be HSL.
   .profile-location {
     @apply mt-2 text-xs;
     color: hsl(0 0% 100% / 0.4);
+  }
+
+  .profile-website {
+    @apply inline-block mt-2 text-xs;
+    color: hsl(210 80% 65%);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .profile-verified-badge {
+    @apply inline-flex items-center gap-1.5 mt-3 text-[0.65rem] font-medium uppercase tracking-[0.18em] px-3 py-1.5 rounded-full;
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(142 60% 55%);
   }
 
   .pitch-stack {
