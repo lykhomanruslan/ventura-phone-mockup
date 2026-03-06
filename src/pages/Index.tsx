@@ -753,32 +753,79 @@ const Index = () => {
                           <X className="comment-close-icon" aria-hidden="true" />
                         </button>
                       </header>
-                      <div className="discover-grid">
-                        {filteredFeed.map((item) => (
-                          <button className="discover-card" key={item.id} onClick={() => handleDiscoverCardClick(item.id)} type="button">
-                            <div className="discover-thumb">
-                              <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
-                              <div className="discover-thumb-overlay" />
-                            </div>
-                            <div className="discover-card-body">
-                              <p className="discover-startup">{item.startupName}</p>
-                              <p className="discover-founder">
-                                {item.founderName}
-                                {item.isVerified && (
-                                  <span className="verified-label">
-                                    <ShieldCheck size={12} /> Verified
-                                  </span>
-                                )}
-                              </p>
-                              <div className="discover-tags">
-                                {item.tags.slice(0, 2).map((tag) => (
-                                  <span className="discover-tag" key={tag}>{tag}</span>
-                                ))}
-                              </div>
-                            </div>
-                          </button>
-                        ))}
+
+                      <div className="discover-sub-tabs">
+                        <button
+                          className={`discover-sub-tab ${discoverSubTab === "explore" ? "discover-sub-tab-active" : ""}`}
+                          onClick={() => setDiscoverSubTab("explore")}
+                          type="button"
+                        >
+                          <Compass size={14} /> Explore
+                        </button>
+                        <button
+                          className={`discover-sub-tab ${discoverSubTab === "pipeline" ? "discover-sub-tab-active" : ""}`}
+                          onClick={() => setDiscoverSubTab("pipeline")}
+                          type="button"
+                        >
+                          <FolderKanban size={14} /> Pipeline{pipelineIds.length > 0 ? ` (${pipelineIds.length})` : ""}
+                        </button>
                       </div>
+
+                      {discoverSubTab === "explore" ? (
+                        <div className="discover-grid">
+                          {filteredFeed.map((item) => (
+                            <button className="discover-card" key={item.id} onClick={() => handleDiscoverCardClick(item.id)} type="button">
+                              <div className="discover-thumb">
+                                <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
+                                <div className="discover-thumb-overlay" />
+                              </div>
+                              <div className="discover-card-body">
+                                <p className="discover-startup">{item.startupName}</p>
+                                <p className="discover-founder">
+                                  {item.founderName}
+                                  {item.isVerified && (
+                                    <span className="verified-label">
+                                      <ShieldCheck size={12} /> Verified
+                                    </span>
+                                  )}
+                                </p>
+                                <div className="discover-tags">
+                                  {item.tags.slice(0, 2).map((tag) => (
+                                    <span className="discover-tag" key={tag}>{tag}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="pipeline-list">
+                          {pipelineFeed.length === 0 ? (
+                            <div className="pipeline-empty">
+                              <FolderKanban size={32} className="pipeline-empty-icon" />
+                              <p>No pitches in your pipeline yet.</p>
+                              <p className="pipeline-empty-hint">Use the ⋯ menu or long-press on a pitch to save it here.</p>
+                            </div>
+                          ) : (
+                            pipelineFeed.map((item) => (
+                              <div className="pipeline-card" key={item.id}>
+                                <div className="pipeline-card-info">
+                                  <p className="pipeline-card-startup">{item.startupName}</p>
+                                  <p className="pipeline-card-founder">{item.founderName} · {item.stage} · {item.sector}</p>
+                                </div>
+                                <button
+                                  className="pipeline-card-remove"
+                                  onClick={() => setPipelineIds((prev) => prev.filter((id) => id !== item.id))}
+                                  type="button"
+                                  aria-label={`Remove ${item.startupName} from pipeline`}
+                                >
+                                  <X size={14} />
+                                </button>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 ) : null}
