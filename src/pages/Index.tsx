@@ -19,6 +19,11 @@ import {
   ShieldCheck,
   UserRound,
   X,
+  FolderKanban,
+  Share2,
+  ThumbsDown,
+  Handshake,
+  PlusCircle,
 } from "lucide-react";
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
