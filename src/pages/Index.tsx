@@ -247,6 +247,43 @@ const Index = () => {
   const [noteInput, setNoteInput] = useState("");
   const [founderProfileId, setFounderProfileId] = useState<string | null>(null);
 
+  // ── Create Pitch wizard state ──
+  const [pitchStep, setPitchStep] = useState(1);
+  const [pitchVideoUrl, setPitchVideoUrl] = useState<string | null>(null);
+  const [pitchVideoSource, setPitchVideoSource] = useState<"upload" | "demo" | null>(null);
+  const pitchFileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const demoVideos = useMemo(() => [
+    { label: "Demo 1 — RefillRoute", src: videoSlide1 },
+    { label: "Demo 2 — InvoiceGuard", src: videoSlide2 },
+    { label: "Demo 3 — PlantPulse", src: videoSlide3 },
+  ], []);
+
+  const handlePitchFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    // Revoke previous object URL to avoid memory leaks
+    if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
+    setPitchVideoUrl(URL.createObjectURL(file));
+    setPitchVideoSource("upload");
+  }, [pitchVideoSource, pitchVideoUrl]);
+
+  const handleDemoSelect = useCallback((src: string) => {
+    if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
+    setPitchVideoUrl(src);
+    setPitchVideoSource("demo");
+  }, [pitchVideoSource, pitchVideoUrl]);
+
+  // Reset wizard when leaving Post tab
+  useEffect(() => {
+    if (activeTab !== "Post") {
+      setPitchStep(1);
+      if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
+      setPitchVideoUrl(null);
+      setPitchVideoSource(null);
+    }
+  }, [activeTab]);
+
   const selectedFounder = useMemo(
     () => feed.find((f) => f.id === selectedPitchId) ?? feed[0],
     [selectedPitchId],
@@ -893,19 +930,105 @@ const Index = () => {
                         <ArrowLeft size={20} />
                       </button>
                       <h2 className="profile-fs-title" id="create-pitch-title">Create pitch</h2>
+                      <span className="pitch-step-indicator">{pitchStep} / 3</span>
                     </header>
                     <div className="profile-fs-scroll">
                       <div className="create-pitch-container">
-                        <p className="create-pitch-subheader">Upload a short pitch video and attach a deck</p>
+                        {pitchStep === 1 && (
+                          <>
+                            <p className="create-pitch-step-title">Video</p>
+                            <p className="create-pitch-subheader">Record or upload your pitch video</p>
 
-                        <button className="create-pitch-start-btn" type="button" onClick={() => toast("Recording flow coming soon!")}>
-                          <CirclePlus size={22} />
-                          <span>Start</span>
-                        </button>
+                            {/* Upload option */}
+                            <input
+                              ref={pitchFileInputRef}
+                              type="file"
+                              accept="video/mp4,video/*"
+                              className="hidden"
+                              onChange={handlePitchFileChange}
+                            />
+                            <button
+                              className="create-pitch-start-btn"
+                              type="button"
+                              onClick={() => pitchFileInputRef.current?.click()}
+                            >
+                              <CirclePlus size={20} />
+                              <span>Upload MP4</span>
+                            </button>
 
-                        <button className="create-pitch-drafts-btn" type="button" onClick={() => toast("Drafts coming soon!")}>
-                          View drafts
-                        </button>
+                            {/* Demo video selector */}
+                            <div className="pitch-demo-selector">
+                              <p className="pitch-demo-label">Or use a demo video</p>
+                              <div className="pitch-demo-options">
+                                {demoVideos.map((d) => (
+                                  <button
+                                    key={d.src}
+                                    className={`pitch-demo-chip ${pitchVideoSource === "demo" && pitchVideoUrl === d.src ? "pitch-demo-chip-active" : ""}`}
+                                    type="button"
+                                    onClick={() => handleDemoSelect(d.src)}
+                                  >
+                                    {d.label}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Video preview */}
+                            {pitchVideoUrl && (
+                              <div className="pitch-video-preview">
+                                <video
+                                  src={pitchVideoUrl}
+                                  muted
+                                  loop
+                                  playsInline
+                                  autoPlay
+                                  className="pitch-video-player"
+                                />
+                              </div>
+                            )}
+
+                            {/* Navigation */}
+                            <div className="pitch-wizard-nav">
+                              <button
+                                className="create-pitch-drafts-btn"
+                                type="button"
+                                onClick={() => toast("Drafts coming soon!")}
+                              >
+                                View drafts
+                              </button>
+                              <button
+                                className="create-pitch-start-btn"
+                                type="button"
+                                disabled={!pitchVideoUrl}
+                                onClick={() => setPitchStep(2)}
+                              >
+                                Next
+                              </button>
+                            </div>
+                          </>
+                        )}
+
+                        {pitchStep === 2 && (
+                          <div className="pitch-placeholder-step">
+                            <p className="create-pitch-step-title">Deck</p>
+                            <p className="create-pitch-subheader">Attach your pitch deck (coming soon)</p>
+                            <div className="pitch-wizard-nav">
+                              <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(1)}>Back</button>
+                              <button className="create-pitch-start-btn" type="button" onClick={() => setPitchStep(3)}>Next</button>
+                            </div>
+                          </div>
+                        )}
+
+                        {pitchStep === 3 && (
+                          <div className="pitch-placeholder-step">
+                            <p className="create-pitch-step-title">Details</p>
+                            <p className="create-pitch-subheader">Add caption and tags (coming soon)</p>
+                            <div className="pitch-wizard-nav">
+                              <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(2)}>Back</button>
+                              <button className="create-pitch-start-btn" type="button" onClick={() => { toast("Pitch published (demo)"); setActiveTab("Home"); }}>Publish</button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
