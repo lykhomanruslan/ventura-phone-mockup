@@ -513,7 +513,12 @@ All colors MUST be HSL.
     opacity: 0.5;
   }
 
-  .action-pill-saved {
+  .sponsored-label {
+    @apply text-[10px] font-medium tracking-wide uppercase;
+    color: hsl(0 0% 60%);
+    margin-top: 4px;
+  }
+
     color: hsl(210 100% 62%);
   }
 
