@@ -348,7 +348,14 @@ const Index = () => {
 
   // ── User-created pitches (published) & drafts ──
   const [userPitches, setUserPitches] = useState<typeof feed>(() => {
-    try { const s = localStorage.getItem(USER_PITCHES_STORAGE_KEY); return s ? JSON.parse(s) : []; } catch { return []; }
+    try {
+      const s = localStorage.getItem(USER_PITCHES_STORAGE_KEY);
+      const parsed = s ? JSON.parse(s) : [];
+      // One-time cleanup: remove pitches with handle "@g"
+      const cleaned = parsed.filter((p: any) => p.handle !== "@g");
+      if (cleaned.length !== parsed.length) localStorage.setItem(USER_PITCHES_STORAGE_KEY, JSON.stringify(cleaned));
+      return cleaned;
+    } catch { return []; }
   });
   const [pitchDrafts, setPitchDrafts] = useState<Array<{ id: string; details: PitchDetails; videoUrl: string | null; deckUrl: string | null; createdAt: string }>>(() => {
     try { const s = localStorage.getItem(DRAFTS_STORAGE_KEY); return s ? JSON.parse(s) : []; } catch { return []; }
