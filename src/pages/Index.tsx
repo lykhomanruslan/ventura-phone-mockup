@@ -58,6 +58,10 @@ const feed = [
     founderName: "Maya Chen",
     startupName: "RefillRoute",
     handle: "@refillroute",
+    role: "Founder & CEO",
+    bio: "Route planning and refill operations for field teams that need faster stops and tighter margins.",
+    location: "San Francisco, CA",
+    website: "https://refillroute.com",
     caption: "Route planning and refill operations for field teams that need faster stops and tighter margins.",
     tags: ["#logistics", "#field-ops", "#efficiency"],
     likeCount: 124,
@@ -74,6 +78,10 @@ const feed = [
     founderName: "Daniel Brooks",
     startupName: "InvoiceGuard",
     handle: "@invoiceguard",
+    role: "Co-founder & CTO",
+    bio: "Catching billing errors before they leak margin — building automated AP reconciliation for mid-market finance teams.",
+    location: "Berlin, DE",
+    website: "https://invoiceguard.io",
     caption: "Catching billing errors before they leak margin across finance, AP, and vendor workflows.",
     tags: ["#fintech", "#ap-automation", "#b2b-saas"],
     likeCount: 86,
@@ -90,6 +98,9 @@ const feed = [
     founderName: "Amara Singh",
     startupName: "PlantPulse",
     handle: "@plantpulse",
+    role: "Founder & CEO",
+    bio: "Operational visibility for plant teams — tracking throughput, downtime, and performance in one unified dashboard.",
+    location: "London, UK",
     caption: "Operational visibility for plant teams tracking throughput, downtime, and performance in one place.",
     tags: ["#industrial", "#operations", "#analytics"],
     likeCount: 203,
@@ -158,18 +169,7 @@ const defaultInboxThreads: InboxThread[] = [
   },
 ];
 
-const profileData = {
-  founderName: "Maya Chen",
-  role: "Founder & CEO",
-  company: "Fluxnote",
-  bio: "Building the memory layer for high-velocity product teams — from messy meetings to sharp decisions.",
-  location: "San Francisco, CA",
-  myPitches: [
-    { id: "mp-1", title: "Pitch Video 1", stage: "Live", focus: "Product story" },
-    { id: "mp-2", title: "Pitch Video 2", stage: "Draft", focus: "GTM motion" },
-    { id: "mp-3", title: "Pitch Video 3", stage: "Queued", focus: "Fundraising update" },
-  ],
-} as const;
+// profileData removed — profile is now dynamic per founder
 
 type NavTab = (typeof navItems)[number]["id"];
 type FeedItem = (typeof feed)[number];
