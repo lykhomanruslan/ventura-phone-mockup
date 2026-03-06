@@ -565,29 +565,50 @@ All colors MUST be HSL.
     to { transform: translateY(0); }
   }
 
-  .utility-panel-header,
-  .comment-modal-header {
+  .utility-panel-header {
     @apply mb-4 flex items-start justify-between gap-3;
   }
 
-  .utility-panel-kicker,
-  .comment-modal-kicker {
+  .comment-modal-handle {
+    @apply mx-auto mt-2 mb-1 h-1 w-10 rounded-full;
+    background: hsl(0 0% 100% / 0.2);
+  }
+
+  .comment-modal-header {
+    @apply flex items-center justify-between gap-3 px-4 py-3;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .utility-panel-kicker {
     @apply text-[0.65rem] font-medium uppercase tracking-[0.24em] text-muted-foreground;
   }
 
-  .utility-panel-title,
-  .comment-modal-title {
+  .utility-panel-title {
     @apply text-3xl text-foreground;
   }
 
-  .panel-close-button,
-  .comment-close-button {
+  .comment-modal-title {
+    @apply text-sm font-semibold;
+    color: hsl(0 0% 95%);
+    font-family: "DM Sans", sans-serif;
+  }
+
+  .panel-close-button {
     @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5;
   }
 
-  .panel-close-icon,
-  .comment-close-icon {
+  .comment-close-button {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-full;
+    background: hsl(0 0% 100% / 0.1);
+  }
+
+  .panel-close-icon {
     @apply h-4 w-4 text-foreground;
+  }
+
+  .comment-close-icon {
+    @apply h-3.5 w-3.5;
+    color: hsl(0 0% 80%);
   }
 
   .message-list {
@@ -708,55 +729,61 @@ All colors MUST be HSL.
   }
 
   .comment-list {
-    @apply flex max-h-56 flex-col gap-3 overflow-y-auto pr-1;
+    @apply flex flex-1 flex-col gap-0 overflow-y-auto;
   }
 
   .comment-card {
-    @apply px-4 py-3;
+    @apply flex items-start gap-3 px-4 py-3;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.06);
+  }
+
+  .comment-avatar {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold;
+    background: hsl(0 0% 100% / 0.12);
+    color: hsl(0 0% 80%);
+  }
+
+  .comment-content {
+    @apply flex flex-col gap-0.5;
   }
 
   .comment-author {
-    @apply text-[0.65rem] font-medium uppercase tracking-[0.22em] text-muted-foreground;
+    @apply text-[0.7rem] font-semibold;
+    color: hsl(0 0% 85%);
   }
 
   .comment-body {
-    @apply mt-2 text-sm leading-6 text-foreground;
+    @apply text-[0.8rem] leading-5;
+    color: hsl(0 0% 72%);
   }
 
   .comment-form {
-    @apply mt-4 flex flex-col gap-3 border-t pt-4;
-    border-color: hsl(var(--border));
-  }
-
-  .comment-label {
-    @apply text-[0.65rem] font-medium uppercase tracking-[0.22em] text-muted-foreground;
+    @apply flex items-center gap-2 px-4 py-3;
+    border-top: 1px solid hsl(0 0% 100% / 0.1);
+    background: hsl(220 10% 10%);
   }
 
   .comment-input {
-    @apply min-h-24 rounded-[1.4rem] border bg-card px-4 py-3 text-sm text-foreground outline-none transition-shadow duration-300;
-    border-color: hsl(var(--border));
-    resize: none;
+    @apply flex-1 rounded-full border-0 bg-transparent px-3 py-2 text-sm outline-none;
+    color: hsl(0 0% 90%);
+    min-height: auto;
   }
 
-  .comment-input:focus {
-    box-shadow: 0 0 0 2px hsl(var(--ring));
+  .comment-input::placeholder {
+    color: hsl(0 0% 50%);
   }
 
-  .comment-form-actions {
-    @apply flex items-center justify-end gap-2;
+  .comment-send-button {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-opacity;
+    color: hsl(210 100% 60%);
   }
 
-  .comment-secondary-button,
-  .comment-primary-button {
-    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-0.5;
+  .comment-send-button:disabled {
+    opacity: 0.3;
   }
 
-  .comment-secondary-button {
-    @apply border bg-card text-foreground;
-    border-color: hsl(var(--border));
-  }
-
-  .comment-primary-button {
-    @apply bg-primary text-primary-foreground;
+  /* Share toast positioning */
+  .share-toast {
+    @apply rounded-full text-sm;
   }
 }
