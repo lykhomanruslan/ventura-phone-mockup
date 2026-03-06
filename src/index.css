@@ -810,7 +810,8 @@ All colors MUST be HSL.
 
   .inbox-fullscreen {
     @apply absolute inset-0 z-40 flex flex-col;
-    background-color: hsl(var(--background));
+    background-color: hsl(220 15% 8%);
+    color: hsl(0 0% 92%);
   }
 
   .inbox-fs-header {
