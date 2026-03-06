@@ -245,17 +245,22 @@ const Index = () => {
   const [founderNotes, setFounderNotes] = useState<Record<string, string>>({});
   const [notesOpen, setNotesOpen] = useState(false);
   const [noteInput, setNoteInput] = useState("");
+  const [founderProfileId, setFounderProfileId] = useState<string | null>(null);
 
   const selectedFounder = useMemo(
     () => feed.find((f) => f.id === selectedPitchId) ?? feed[0],
     [selectedPitchId],
   );
 
-  const handleOpenProfile = useCallback((pitchId: string) => {
+  const founderProfileData = useMemo(
+    () => (founderProfileId ? feed.find((f) => f.id === founderProfileId) ?? null : null),
+    [founderProfileId],
+  );
+
+  const handleOpenFounderProfile = useCallback((pitchId: string) => {
     setSelectedPitchId(pitchId);
-    setActiveTab("Profile");
+    setFounderProfileId(pitchId);
     setNotesOpen(false);
-    // Load note for this founder
     try {
       const stored = window.localStorage.getItem(NOTES_STORAGE_KEY);
       const all = stored ? JSON.parse(stored) : {};
