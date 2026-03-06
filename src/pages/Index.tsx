@@ -376,7 +376,7 @@ const Index = () => {
           } else {
             setActiveTab("Home");
           }
-        } else if (activeTab === "Profile") {
+        } else if (activeTab === "Profile" || activeTab === "Post") {
           setActiveTab("Home");
         }
       }
@@ -884,6 +884,32 @@ const Index = () => {
                     );
                   })}
                 </nav>
+
+                {/* ── Create Pitch (Post) full-screen view ── */}
+                {activeTab === "Post" ? (
+                  <div className="profile-fullscreen" aria-labelledby="create-pitch-title">
+                    <header className="profile-fs-header">
+                      <button className="inbox-fs-back" onClick={() => setActiveTab("Home")} type="button" aria-label="Back">
+                        <ArrowLeft size={20} />
+                      </button>
+                      <h2 className="profile-fs-title" id="create-pitch-title">Create pitch</h2>
+                    </header>
+                    <div className="profile-fs-scroll">
+                      <div className="create-pitch-container">
+                        <p className="create-pitch-subheader">Upload a short pitch video and attach a deck</p>
+
+                        <button className="create-pitch-start-btn" type="button" onClick={() => toast("Recording flow coming soon!")}>
+                          <CirclePlus size={22} />
+                          <span>Start</span>
+                        </button>
+
+                        <button className="create-pitch-drafts-btn" type="button" onClick={() => toast("Drafts coming soon!")}>
+                          View drafts
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
 
                 {/* ── Discover panel ── */}
                 {activeTab === "Discover" ? (
