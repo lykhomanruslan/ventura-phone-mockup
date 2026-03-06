@@ -884,7 +884,7 @@ All colors MUST be HSL.
     margin-bottom: max(env(safe-area-inset-bottom, 12px), 70px);
   }
 
-
+  .profile-card {
     @apply p-4;
   }
 
