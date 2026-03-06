@@ -40,6 +40,7 @@ import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
 import PdfViewer from "@/components/PdfViewer";
 
 const topIcons = [Search, SlidersHorizontal, MoreHorizontal];
+type SearchState = { open: boolean; query: string };
 
 type Stage = "Pre-seed" | "Seed" | "Series A";
 type Sector = "Fintech" | "SaaS" | "Climate";
@@ -223,6 +224,7 @@ const Index = () => {
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const feedScrollRef = useRef<HTMLDivElement | null>(null);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [searchState, setSearchState] = useState<SearchState>({ open: false, query: "" });
   const [showFilterSheet, setShowFilterSheet] = useState(false);
 
   // ── Inbox state ──
@@ -387,18 +389,35 @@ const Index = () => {
   };
 
   const handleTopIconClick = (index: number) => {
+    if (index === 0) {
+      setSearchState({ open: true, query: "" });
+      return;
+    }
     if (index === 1) {
       setShowFilterSheet(true);
       return;
     }
     if (index === 2) {
-      // Open investor menu for current visible pitch
       const currentId = filteredFeed[0]?.id;
       if (currentId) setInvestorMenuId(currentId);
       return;
     }
-    setFeedbackMessage(`Top action ${index + 1} tapped`);
   };
+
+  const handleSearchSubmit = () => {
+    const q = searchState.query.trim().toLowerCase();
+    setSearchState({ open: false, query: "" });
+    if (!q) return;
+    // Filter feed by search query matching tags, caption, startup name, or founder name
+    setActiveTab("Discover");
+    setDiscoverSubTab("explore");
+  };
+
+  const handleTagClick = useCallback((tag: string) => {
+    setSearchState({ open: false, query: tag });
+    setActiveTab("Discover");
+    setDiscoverSubTab("explore");
+  }, []);
 
   const handleDeckOpen = (item: FeedItem) => {
     setActiveDeck({
@@ -618,6 +637,26 @@ const Index = () => {
                   </div>
                 </header>
 
+                {/* Search bar */}
+                {searchState.open && (
+                  <div className="search-bar-overlay" onClick={() => setSearchState({ open: false, query: "" })}>
+                    <form className="search-bar" onClick={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); handleSearchSubmit(); }}>
+                      <Search size={14} className="search-bar-icon" />
+                      <input
+                        className="search-bar-input"
+                        autoFocus
+                        placeholder="Search startups, tags…"
+                        value={searchState.query}
+                        onChange={(e) => setSearchState((s) => ({ ...s, query: e.target.value }))}
+                      />
+                      <button className="search-bar-btn" type="submit">Search</button>
+                      <button className="search-bar-close" type="button" onClick={() => setSearchState({ open: false, query: "" })}>
+                        <X size={14} />
+                      </button>
+                    </form>
+                  </div>
+                )}
+
                 {feedbackMessage ? (
                   <div className="feedback-pill" role="status" aria-live="polite">
                     {feedbackMessage}
@@ -719,7 +758,7 @@ const Index = () => {
                             </button>
 
                             <button
-                              className={`action-pill ${isSaved ? "action-pill-active" : ""} ${saveAnimatingId === item.id ? "action-pop" : ""}`}
+                              className={`action-pill ${isSaved ? "action-pill-saved" : ""} ${saveAnimatingId === item.id ? "action-pop" : ""}`}
                               onClick={() => handleSaveToggle(item)}
                               type="button"
                               aria-label={`Save ${item.startupName}`}
@@ -742,8 +781,8 @@ const Index = () => {
                                   <p className="feed-handle">
                                     {item.handle}
                                     {item.isVerified && (
-                                      <span className="verified-badge" title="Verified founder: identity + company email confirmed (demo).">
-                                        <ShieldCheck size={14} />
+                                      <span className="verified-badge">
+                                        <ShieldCheck size={16} />
                                       </span>
                                     )}
                                   </p>
@@ -755,9 +794,9 @@ const Index = () => {
 
                                 <div className="tag-row" aria-label="Video tags">
                                   {item.tags.map((tag) => (
-                                    <span className="tag-pill" key={tag}>
+                                    <button className="tag-pill tag-pill-clickable" key={tag} type="button" onClick={(e) => { e.stopPropagation(); handleTagClick(tag); }}>
                                       {tag}
-                                    </span>
+                                    </button>
                                   ))}
                                 </div>
                               </div>
@@ -827,7 +866,14 @@ const Index = () => {
 
                       {discoverSubTab === "explore" ? (
                         <div className="discover-grid">
-                          {filteredFeed.map((item) => (
+                          {filteredFeed.filter((item) => {
+                            const q = searchState.query.trim().toLowerCase();
+                            if (!q) return true;
+                            return item.tags.some((t) => t.toLowerCase().includes(q)) ||
+                              item.startupName.toLowerCase().includes(q) ||
+                              item.founderName.toLowerCase().includes(q) ||
+                              item.caption.toLowerCase().includes(q);
+                          }).map((item) => (
                             <button className="discover-card" key={item.id} onClick={() => handleDiscoverCardClick(item.id)} type="button">
                               <div className="discover-thumb">
                                 <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
@@ -959,9 +1005,6 @@ const Index = () => {
                         <ArrowLeft size={20} />
                       </button>
                       <h2 className="profile-fs-title" id="profile-panel-title">{selectedFounder.handle}</h2>
-                      <button className="profile-fs-settings" type="button" aria-label="Settings">
-                        <SlidersHorizontal size={18} />
-                      </button>
                     </header>
                     <div className="profile-fs-scroll">
                       {/* Avatar + name row */}
@@ -1127,12 +1170,8 @@ const Index = () => {
                     <div className="deck-fs-header">
                       <button className="deck-fs-back" onClick={() => setActiveDeck(null)} type="button" aria-label="Back">
                         <ArrowLeft size={18} />
-                        <span>Back</span>
                       </button>
-                      <div className="deck-fs-title-group">
-                        <span className="deck-fs-label">Deck</span>
-                        <span className="deck-fs-title">{activeDeck.title}</span>
-                      </div>
+                      <span className="deck-fs-title">{activeDeck.title}</span>
                     </div>
 
                     <div className="deck-fs-body">

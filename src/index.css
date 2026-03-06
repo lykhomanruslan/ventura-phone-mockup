@@ -262,6 +262,7 @@ All colors MUST be HSL.
     @apply text-[0.72rem] font-medium tracking-[0.18em];
     color: hsl(var(--primary-foreground) / 0.82);
     text-shadow: 0 1px 8px hsl(0 0% 0% / 0.72);
+    margin-top: -2px;
   }
 
   .icon-row {
@@ -465,20 +466,9 @@ All colors MUST be HSL.
   }
 
   .verified-badge {
-    @apply inline-flex items-center cursor-help relative;
-    color: hsl(210 100% 56%);
-    filter: drop-shadow(0 1px 4px hsl(0 0% 0% / 0.4));
-  }
-  .verified-badge:hover::after,
-  .verified-badge:active::after {
-    content: attr(title);
-    @apply absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 text-xs font-normal rounded-lg whitespace-nowrap z-50;
-    background: hsl(var(--popover));
-    color: hsl(var(--popover-foreground));
-    border: 1px solid hsl(var(--border));
-    box-shadow: 0 4px 12px hsl(0 0% 0% / 0.25);
-    text-shadow: none;
-    pointer-events: none;
+    @apply inline-flex items-center relative;
+    color: hsl(210 100% 62%);
+    filter: drop-shadow(0 1px 6px hsl(210 100% 50% / 0.5));
   }
 
   .verified-label {
@@ -503,6 +493,62 @@ All colors MUST be HSL.
     background: transparent;
     color: hsl(var(--primary-foreground) / 0.9);
     text-shadow: 0 3px 12px hsl(0 0% 0% / 0.52);
+  }
+
+  .tag-pill-clickable {
+    @apply cursor-pointer transition-opacity;
+  }
+  .tag-pill-clickable:hover {
+    opacity: 0.7;
+  }
+  .tag-pill-clickable:active {
+    opacity: 0.5;
+  }
+
+  .action-pill-saved {
+    color: hsl(210 100% 62%);
+  }
+
+  /* Search bar */
+  .search-bar-overlay {
+    @apply absolute inset-x-0 top-0 z-30;
+    padding-top: max(env(safe-area-inset-top, 8px), 44px);
+    background: hsl(0 0% 0% / 0.5);
+    backdrop-filter: blur(8px);
+    height: 100%;
+  }
+
+  .search-bar {
+    @apply flex items-center gap-2 mx-3 mt-2 px-3 py-2 rounded-full;
+    background: hsl(0 0% 100% / 0.12);
+    border: 1px solid hsl(0 0% 100% / 0.15);
+  }
+
+  .search-bar-icon {
+    color: hsl(0 0% 60%);
+    flex-shrink: 0;
+  }
+
+  .search-bar-input {
+    @apply flex-1 bg-transparent text-sm outline-none;
+    color: hsl(0 0% 95%);
+    min-width: 0;
+  }
+  .search-bar-input::placeholder {
+    color: hsl(0 0% 50%);
+  }
+
+  .search-bar-btn {
+    @apply px-3 py-1 rounded-full text-[0.65rem] font-semibold uppercase tracking-widest;
+    background: hsl(0 0% 100% / 0.15);
+    color: hsl(0 0% 90%);
+    flex-shrink: 0;
+  }
+
+  .search-bar-close {
+    @apply flex h-6 w-6 items-center justify-center rounded-full;
+    color: hsl(0 0% 60%);
+    flex-shrink: 0;
   }
 
   .deck-pill {
@@ -647,7 +693,7 @@ All colors MUST be HSL.
   .comment-modal {
     @apply flex w-full flex-col overflow-hidden border-0 p-0 shadow-device;
     border-radius: 1.25rem 1.25rem 0 0;
-    background: hsl(220 10% 12%);
+    background: hsl(220 10% 8%);
     max-height: 60%;
     margin-top: auto;
     animation: slide-up-modal 0.3s cubic-bezier(0.32, 0.72, 0, 1);
@@ -1207,22 +1253,13 @@ All colors MUST be HSL.
 
   .deck-fs-back {
     @apply flex items-center gap-1 text-xs font-medium;
-    color: hsl(var(--primary));
-  }
-
-  .deck-fs-title-group {
-    @apply flex items-center gap-1.5 overflow-hidden;
-    margin-left: auto;
-  }
-
-  .deck-fs-label {
-    @apply text-[0.6rem] font-semibold uppercase tracking-widest;
-    color: hsl(0 0% 100% / 0.4);
+    color: hsl(0 0% 90%);
   }
 
   .deck-fs-title {
-    @apply truncate text-xs font-medium;
+    @apply truncate text-xs font-medium flex-1;
     color: hsl(0 0% 85%);
+    text-align: center;
   }
 
   .deck-fs-body {
@@ -1338,7 +1375,8 @@ All colors MUST be HSL.
     background: hsl(0 0% 100% / 0.15);
   }
   .deck-action-icon-active {
-    color: hsl(var(--primary));
+    color: hsl(142 60% 55%);
+    background: hsl(142 60% 55% / 0.15);
   }
 
   .deck-message-btn {
@@ -1509,8 +1547,8 @@ All colors MUST be HSL.
 @layer components {
   .investor-menu {
     @apply absolute bottom-0 left-0 right-0 rounded-t-2xl px-5 pt-3 pb-6 z-50;
-    background: hsl(var(--card));
-    border-top: 1px solid hsl(var(--border));
+    background: hsl(220 10% 12%);
+    border-top: 1px solid hsl(0 0% 100% / 0.1);
     animation: slideUp 0.25s ease-out;
   }
 
@@ -1524,16 +1562,20 @@ All colors MUST be HSL.
 
   .investor-menu-option {
     @apply flex items-center gap-3 w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-colors;
-    color: hsl(var(--foreground));
+    color: hsl(0 0% 90%);
   }
 
   .investor-menu-option:hover,
   .investor-menu-option:active {
-    background: hsl(var(--muted));
+    background: hsl(0 0% 100% / 0.08);
   }
 
   .investor-menu-option-muted {
-    color: hsl(var(--muted-foreground));
+    color: hsl(0 0% 50%);
+  }
+
+  .investor-menu-header .comment-modal-title {
+    color: hsl(0 0% 95%);
   }
 
   /* ── Discover sub-tabs ── */
