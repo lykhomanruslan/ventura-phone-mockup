@@ -300,11 +300,19 @@ const Index = () => {
   }, [inboxThreads]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(PIPELINE_STORAGE_KEY, JSON.stringify(pipelineIds));
+  }, [pipelineIds]);
+
+  useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveCommentVideoId(null);
         setActiveDeck(null);
         setShowFilterSheet(false);
+        setInvestorMenuId(null);
+        setPassModalId(null);
+        setIntroModalId(null);
         if (activeTab === "Inbox" || activeTab === "Profile") {
           setActiveTab("Home");
         }
