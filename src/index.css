@@ -1930,4 +1930,62 @@ All colors MUST be HSL.
   .pitch-draft-btn:active {
     transform: scale(0.96);
   }
+
+  /* ── Drafts list ── */
+  .pitch-drafts-empty {
+    @apply flex flex-col items-center justify-center gap-2 py-10 text-center;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-drafts-list {
+    @apply flex flex-col gap-2 w-full;
+  }
+
+  .pitch-draft-card {
+    @apply flex items-center justify-between gap-3 rounded-xl px-4 py-3;
+    background: hsl(var(--muted) / 0.5);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .pitch-draft-card-info {
+    @apply flex flex-col gap-0.5 min-w-0;
+  }
+
+  .pitch-draft-card-title {
+    @apply text-[0.82rem] font-semibold truncate;
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-draft-card-meta {
+    @apply text-[0.68rem];
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-draft-card-actions {
+    @apply flex items-center gap-1.5 flex-shrink-0;
+  }
+
+  .pitch-draft-action-btn {
+    @apply rounded-lg px-3 py-1.5 text-[0.7rem] font-medium transition-all duration-150;
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+
+  .pitch-draft-action-btn:active {
+    transform: scale(0.95);
+  }
+
+  .pitch-draft-publish-btn {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .pitch-draft-delete-btn {
+    @apply p-1.5;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pitch-draft-delete-btn:hover {
+    color: hsl(var(--destructive, 0 84% 60%));
+  }
 }
