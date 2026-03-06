@@ -1019,3 +1019,125 @@ All colors MUST be HSL.
     transform: scale(0.97);
   }
 }
+
+/* ── Investor actions menu ── */
+
+@layer components {
+  .investor-menu {
+    @apply absolute bottom-0 left-0 right-0 rounded-t-2xl px-5 pt-3 pb-6 z-50;
+    background: hsl(var(--card));
+    border-top: 1px solid hsl(var(--border));
+    animation: slideUp 0.25s ease-out;
+  }
+
+  .investor-menu-header {
+    @apply flex items-center justify-between mb-3;
+  }
+
+  .investor-menu-options {
+    @apply flex flex-col gap-1;
+  }
+
+  .investor-menu-option {
+    @apply flex items-center gap-3 w-full text-left px-3 py-3 rounded-xl text-sm font-medium transition-colors;
+    color: hsl(var(--foreground));
+  }
+
+  .investor-menu-option:hover,
+  .investor-menu-option:active {
+    background: hsl(var(--muted));
+  }
+
+  .investor-menu-option-muted {
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* ── Discover sub-tabs ── */
+
+  .discover-sub-tabs {
+    @apply flex gap-2 px-4 mb-3;
+  }
+
+  .discover-sub-tab {
+    @apply flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all;
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+  }
+
+  .discover-sub-tab-active {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* ── Pipeline view ── */
+
+  .pipeline-list {
+    @apply flex flex-col gap-2 px-4 pb-4 overflow-y-auto;
+    max-height: calc(100% - 120px);
+  }
+
+  .pipeline-empty {
+    @apply flex flex-col items-center justify-center text-center py-12 gap-2;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pipeline-empty-icon {
+    @apply mb-2 opacity-40;
+  }
+
+  .pipeline-empty-hint {
+    @apply text-xs opacity-70;
+  }
+
+  .pipeline-card {
+    @apply flex items-center justify-between px-4 py-3 rounded-xl;
+    background: hsl(var(--muted));
+  }
+
+  .pipeline-card-info {
+    @apply flex flex-col gap-0.5;
+  }
+
+  .pipeline-card-startup {
+    @apply text-sm font-bold;
+    color: hsl(var(--foreground));
+  }
+
+  .pipeline-card-founder {
+    @apply text-xs;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pipeline-card-remove {
+    @apply p-1.5 rounded-full transition-colors;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .pipeline-card-remove:hover {
+    background: hsl(var(--destructive) / 0.1);
+    color: hsl(var(--destructive));
+  }
+
+  /* ── Intro toast ── */
+
+  .intro-toast-overlay {
+    @apply absolute inset-0 flex items-center justify-center z-50 pointer-events-none;
+  }
+
+  .intro-toast {
+    @apply flex items-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-semibold shadow-lg;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    animation: fadeInScale 0.3s ease-out;
+  }
+
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+}
