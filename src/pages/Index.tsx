@@ -1074,6 +1074,45 @@ const Index = () => {
                           ))}
                         </div>
                       </div>
+
+                      {/* Divider */}
+                      <div className="profile-divider" />
+
+                      {/* Notes section */}
+                      <div className="profile-notes-section">
+                        <button
+                          className="profile-notes-toggle"
+                          type="button"
+                          onClick={() => setNotesOpen((o) => !o)}
+                        >
+                          <NotebookPen size={13} />
+                          <span>Notes</span>
+                          <ChevronDown size={14} className={`profile-notes-chevron ${notesOpen ? "profile-notes-chevron-open" : ""}`} />
+                        </button>
+                        {notesOpen && (
+                          <div className="profile-notes-body">
+                            <textarea
+                              className="profile-notes-textarea"
+                              placeholder="Add private notes about this founder…"
+                              value={noteInput}
+                              onChange={(e) => setNoteInput(e.target.value)}
+                              rows={3}
+                            />
+                            <button
+                              className="profile-notes-save"
+                              type="button"
+                              onClick={() => {
+                                const updated = { ...founderNotes, [selectedFounder.id]: noteInput };
+                                setFounderNotes(updated);
+                                window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(updated));
+                                toast.success("Saved", { position: "bottom-center", duration: 1500 });
+                              }}
+                            >
+                              Save
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
                 ) : null}
