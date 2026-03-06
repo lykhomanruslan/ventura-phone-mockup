@@ -360,6 +360,10 @@ const Index = () => {
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (founderProfileId) {
+          setFounderProfileId(null);
+          return;
+        }
         setActiveCommentVideoId(null);
         setActiveDeck(null);
         setShowFilterSheet(false);
@@ -379,7 +383,7 @@ const Index = () => {
     };
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, [activeTab]);
+  }, [activeTab, founderProfileId]);
 
   // Auto-play the currently visible video and pause all others
   useEffect(() => {
