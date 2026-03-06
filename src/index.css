@@ -734,14 +734,11 @@ All colors MUST be HSL.
 
   .message-pill-snippet,
   .conversation-subtitle,
-  .pitch-focus,
-  .profile-role,
-  .profile-location {
+  .pitch-focus {
     @apply mt-1 text-xs leading-5 text-muted-foreground;
   }
 
   .conversation-panel,
-  .profile-card,
   .pitch-card,
   .comment-card,
   .deck-frame-wrap {
