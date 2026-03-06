@@ -251,7 +251,10 @@ const Index = () => {
   const [pitchStep, setPitchStep] = useState(1);
   const [pitchVideoUrl, setPitchVideoUrl] = useState<string | null>(null);
   const [pitchVideoSource, setPitchVideoSource] = useState<"upload" | "demo" | null>(null);
+  const [pitchDeckUrl, setPitchDeckUrl] = useState<string | null>(null);
+  const [pitchDeckSource, setPitchDeckSource] = useState<"upload" | "demo" | null>(null);
   const pitchFileInputRef = useRef<HTMLInputElement | null>(null);
+  const pitchDeckInputRef = useRef<HTMLInputElement | null>(null);
 
   const demoVideos = useMemo(() => [
     { label: "Demo 1 — RefillRoute", src: videoSlide1 },
@@ -259,10 +262,15 @@ const Index = () => {
     { label: "Demo 3 — PlantPulse", src: videoSlide3 },
   ], []);
 
+  const demoDecks = useMemo(() => [
+    { label: "RefillRoute Deck", src: refillrouteDeckPdf },
+    { label: "InvoiceGuard Deck", src: invoiceguardDeckPdf },
+    { label: "PlantPulse Deck", src: plantpulseDeckPdf },
+  ], []);
+
   const handlePitchFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    // Revoke previous object URL to avoid memory leaks
     if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
     setPitchVideoUrl(URL.createObjectURL(file));
     setPitchVideoSource("upload");
@@ -274,6 +282,20 @@ const Index = () => {
     setPitchVideoSource("demo");
   }, [pitchVideoSource, pitchVideoUrl]);
 
+  const handleDeckFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (pitchDeckSource === "upload" && pitchDeckUrl) URL.revokeObjectURL(pitchDeckUrl);
+    setPitchDeckUrl(URL.createObjectURL(file));
+    setPitchDeckSource("upload");
+  }, [pitchDeckSource, pitchDeckUrl]);
+
+  const handleDemoDeckSelect = useCallback((src: string) => {
+    if (pitchDeckSource === "upload" && pitchDeckUrl) URL.revokeObjectURL(pitchDeckUrl);
+    setPitchDeckUrl(src);
+    setPitchDeckSource("demo");
+  }, [pitchDeckSource, pitchDeckUrl]);
+
   // Reset wizard when leaving Post tab
   useEffect(() => {
     if (activeTab !== "Post") {
@@ -281,6 +303,9 @@ const Index = () => {
       if (pitchVideoSource === "upload" && pitchVideoUrl) URL.revokeObjectURL(pitchVideoUrl);
       setPitchVideoUrl(null);
       setPitchVideoSource(null);
+      if (pitchDeckSource === "upload" && pitchDeckUrl) URL.revokeObjectURL(pitchDeckUrl);
+      setPitchDeckUrl(null);
+      setPitchDeckSource(null);
     }
   }, [activeTab]);
 
@@ -1009,14 +1034,72 @@ const Index = () => {
                         )}
 
                         {pitchStep === 2 && (
-                          <div className="pitch-placeholder-step">
+                          <>
                             <p className="create-pitch-step-title">Deck</p>
-                            <p className="create-pitch-subheader">Attach your pitch deck (coming soon)</p>
+                            <p className="create-pitch-subheader">Attach your pitch deck PDF</p>
+
+                            {/* Upload option */}
+                            <input
+                              ref={pitchDeckInputRef}
+                              type="file"
+                              accept="application/pdf"
+                              className="hidden"
+                              onChange={handleDeckFileChange}
+                            />
+                            <button
+                              className="create-pitch-start-btn"
+                              type="button"
+                              onClick={() => pitchDeckInputRef.current?.click()}
+                            >
+                              <CirclePlus size={20} />
+                              <span>Upload PDF</span>
+                            </button>
+
+                            {/* Demo deck selector */}
+                            <div className="pitch-demo-selector">
+                              <p className="pitch-demo-label">Or use a demo deck</p>
+                              <div className="pitch-demo-options">
+                                {demoDecks.map((d) => (
+                                  <button
+                                    key={d.src}
+                                    className={`pitch-demo-chip ${pitchDeckSource === "demo" && pitchDeckUrl === d.src ? "pitch-demo-chip-active" : ""}`}
+                                    type="button"
+                                    onClick={() => handleDemoDeckSelect(d.src)}
+                                  >
+                                    {d.label}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Deck selected confirmation + test open */}
+                            {pitchDeckUrl && (
+                              <div className="pitch-deck-confirm">
+                                <span className="pitch-deck-confirm-text">✓ Deck attached</span>
+                                <button
+                                  className="pitch-deck-test-btn"
+                                  type="button"
+                                  onClick={() => window.open(pitchDeckUrl, "_blank")}
+                                >
+                                  <ExternalLink size={14} />
+                                  <span>Test open</span>
+                                </button>
+                              </div>
+                            )}
+
+                            {/* Navigation */}
                             <div className="pitch-wizard-nav">
                               <button className="pitch-back-btn" type="button" onClick={() => setPitchStep(1)}>Back</button>
-                              <button className="create-pitch-start-btn" type="button" onClick={() => setPitchStep(3)}>Next</button>
+                              <button
+                                className="create-pitch-start-btn"
+                                type="button"
+                                disabled={!pitchDeckUrl}
+                                onClick={() => setPitchStep(3)}
+                              >
+                                Next
+                              </button>
                             </div>
-                          </div>
+                          </>
                         )}
 
                         {pitchStep === 3 && (
