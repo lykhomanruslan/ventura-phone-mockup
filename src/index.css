@@ -1185,26 +1185,73 @@ All colors MUST be HSL.
     background-color: hsl(var(--secondary));
   }
 
-  .deck-modal {
-    @apply max-h-[75vh];
+  /* ── Deck full-screen ── */
+
+  .deck-fullscreen {
+    @apply absolute inset-0 z-50 flex flex-col;
+    background: hsl(0 0% 0% / 0.94);
+    -webkit-backdrop-filter: blur(32px) saturate(1.6);
+    backdrop-filter: blur(32px) saturate(1.6);
+    color: hsl(0 0% 92%);
   }
 
-  .deck-frame-wrap {
-    @apply min-h-[20rem] overflow-hidden;
+  .deck-fs-header {
+    @apply flex items-center gap-3 px-3 py-2;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.08);
+    padding-top: max(env(safe-area-inset-top, 8px), 44px);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: hsl(0 0% 0% / 0.6);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
   }
 
-  .deck-frame {
-    @apply h-[24rem] w-full bg-card;
+  .deck-fs-back {
+    @apply flex items-center gap-1 text-xs font-medium;
+    color: hsl(var(--primary));
   }
 
-  .deck-actions-row {
-    @apply mt-3 flex items-center gap-2;
+  .deck-fs-title-group {
+    @apply flex items-center gap-1.5 overflow-hidden;
+    margin-left: auto;
+  }
+
+  .deck-fs-label {
+    @apply text-[0.6rem] font-semibold uppercase tracking-widest;
+    color: hsl(0 0% 100% / 0.4);
+  }
+
+  .deck-fs-title {
+    @apply truncate text-xs font-medium;
+    color: hsl(0 0% 85%);
+  }
+
+  .deck-fs-body {
+    @apply flex-1 overflow-auto;
+  }
+
+  .deck-fs-frame {
+    @apply h-full w-full;
+    min-height: 100%;
+    background: hsl(0 0% 8%);
+  }
+
+  .deck-fs-actions {
+    @apply flex items-center gap-2 px-3 py-2.5;
+    border-top: 1px solid hsl(0 0% 100% / 0.08);
+    position: sticky;
+    bottom: 0;
+    background: hsl(0 0% 0% / 0.8);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
   }
 
   .deck-link {
-    @apply inline-flex flex-1 items-center justify-center rounded-full border px-3 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-foreground transition-transform duration-300 ease-out motion-safe:hover:-translate-y-0.5;
-    border-color: hsl(var(--border));
-    background-color: hsl(var(--card));
+    @apply inline-flex flex-1 items-center justify-center rounded-full border px-3 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.18em] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-0.5;
+    border-color: hsl(0 0% 100% / 0.15);
+    background-color: hsl(0 0% 100% / 0.06);
+    color: hsl(0 0% 85%);
   }
 
   .deck-message-btn {
