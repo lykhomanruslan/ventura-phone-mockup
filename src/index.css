@@ -170,7 +170,8 @@ All colors MUST be HSL.
 
   /* ── Hero text block ── */
   .hero-text-block {
-    @apply hidden flex-col items-start justify-center gap-5 max-w-lg z-10;
+    @apply hidden flex-col items-start justify-center gap-5 z-10;
+    max-width: 36rem;
   }
 
   @media (min-width: 960px) {
