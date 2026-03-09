@@ -45,6 +45,7 @@ import refillrouteDeckPdf from "@/assets/refillroute_pitch_deck.pdf";
 import invoiceguardDeckPdf from "@/assets/invoiceguard_pitch_deck.pdf";
 import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
 import PdfViewer from "@/components/PdfViewer";
+import igniteLogo from "@/assets/ignite_logo.png";
 
 const topIcons = [Search, SlidersHorizontal, MoreHorizontal];
 type SearchState = { open: boolean; query: string };
