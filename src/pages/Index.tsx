@@ -37,6 +37,10 @@ import {
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
 import videoSlide3 from "@/assets/video_slide_3.mp4";
+import pitcher1Img from "@/assets/pitcher1_img.jpg";
+import pitcher2Img from "@/assets/pitcher2_img.jpg";
+import pitcher3Img from "@/assets/pitcher3_img.jpg";
+import investorImg from "@/assets/investor_img.jpg";
 import refillrouteDeckPdf from "@/assets/refillroute_pitch_deck.pdf";
 import invoiceguardDeckPdf from "@/assets/invoiceguard_pitch_deck.pdf";
 import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
