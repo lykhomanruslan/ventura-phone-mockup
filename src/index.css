@@ -216,7 +216,7 @@ All colors MUST be HSL.
   }
 
   .hero-heading {
-    @apply text-3xl leading-tight font-medium;
+    @apply text-4xl leading-tight font-medium;
     color: hsl(220 16% 10%);
     font-family: "DM Sans", sans-serif;
     letter-spacing: -0.03em;
@@ -229,13 +229,13 @@ All colors MUST be HSL.
   }
 
   .hero-subtext {
-    @apply text-base leading-relaxed;
+    @apply text-lg leading-relaxed;
     color: hsl(220 12% 32%);
     max-width: 360px;
   }
 
   .hero-cta {
-    @apply mt-1 text-sm font-semibold tracking-wide;
+    @apply mt-1 text-base font-semibold tracking-wide;
     color: hsl(24 90% 50%);
     animation: hero-nudge 2.5s ease-in-out infinite;
   }
