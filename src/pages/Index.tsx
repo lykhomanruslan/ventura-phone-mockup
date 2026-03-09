@@ -2089,6 +2089,40 @@ const Index = () => {
                         </button>
                       </div>
 
+                      {/* ── Poll ── */}
+                      <div className="poll-section">
+                        <p className="poll-question">Would you invest in this startup?</p>
+                        {(() => {
+                          const vote = pollVotes[activeCommentVideo.id];
+                          const totalVotes = vote ? vote.yesCount + vote.noCount : 0;
+                          const yesPct = vote ? Math.round((vote.yesCount / totalVotes) * 100) : 0;
+                          const noPct = vote ? 100 - yesPct : 0;
+                          return (
+                            <div className="poll-options">
+                              <button
+                                className={`poll-btn ${vote?.choice === "yes" ? "poll-btn-selected" : ""} ${vote ? "poll-btn-voted" : ""}`}
+                                disabled={!!vote}
+                                onClick={() => handlePollVote(activeCommentVideo.id, "yes")}
+                                type="button"
+                              >
+                                <span>Yes</span>
+                                {vote && <span className="poll-pct">{yesPct}%</span>}
+                              </button>
+                              <button
+                                className={`poll-btn ${vote?.choice === "no" ? "poll-btn-selected" : ""} ${vote ? "poll-btn-voted" : ""}`}
+                                disabled={!!vote}
+                                onClick={() => handlePollVote(activeCommentVideo.id, "no")}
+                                type="button"
+                              >
+                                <span>No</span>
+                                {vote && <span className="poll-pct">{noPct}%</span>}
+                              </button>
+                              {vote && <span className="poll-total">{totalVotes} votes</span>}
+                            </div>
+                          );
+                        })()}
+                      </div>
+
                       <div className="comment-list" aria-label="Comments list">
                         {(commentsByVideo[activeCommentVideo.id] ?? []).map((comment, index) => (
                           <div className="comment-card" key={`${activeCommentVideo.id}-${index}`}>
