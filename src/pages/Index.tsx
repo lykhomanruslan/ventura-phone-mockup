@@ -215,8 +215,12 @@ const DRAFTS_STORAGE_KEY = "pitch-feed-drafts";
 const USER_PITCHES_STORAGE_KEY = "pitch-feed-user-pitches";
 const POLL_VOTES_STORAGE_KEY = "pitch-feed-poll-votes";
 
-// Poll vote type: { [pitchId]: { choice: "yes" | "no", yesCount: number, noCount: number } }
-interface PollVote { choice: "yes" | "no"; yesCount: number; noCount: number; }
+// Poll vote type per pitch
+interface PollVote {
+  choice: "yes" | "no";
+  investorYesPct: number; investorNoPct: number; investorTotal: number;
+  founderYesPct: number; founderNoPct: number; founderTotal: number;
+}
 
 interface PitchDetails {
   startupName: string;
