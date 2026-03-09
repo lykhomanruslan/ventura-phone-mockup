@@ -1731,7 +1731,9 @@ const Index = () => {
                     <div className="profile-fs-scroll">
                       {/* Avatar + name row */}
                       <div className="profile-top-row">
-                        <div className="profile-fs-avatar">A</div>
+                        <div className="profile-fs-avatar" style={{ overflow: 'hidden', padding: 0 }}>
+                          <img src={investorImg} alt="Alex Rivera" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                        </div>
                         <div className="profile-top-info">
                           <h3 className="profile-name">
                             Alex Rivera
