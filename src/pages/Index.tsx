@@ -275,6 +275,7 @@ const Index = () => {
   const [activeCommentVideoId, setActiveCommentVideoId] = useState<string | null>(null);
   const [activeDeck, setActiveDeck] = useState<{ id: string; title: string; src: string; founderName: string; startupName: string } | null>(null);
   const [commentInput, setCommentInput] = useState("");
+  const [pollVotes, setPollVotes] = useState<Record<string, PollVote>>({});
   const [likeAnimatingId, setLikeAnimatingId] = useState<string | null>(null);
   const [saveAnimatingId, setSaveAnimatingId] = useState<string | null>(null);
   const [playPauseIconId, setPlayPauseIconId] = useState<string | null>(null);
