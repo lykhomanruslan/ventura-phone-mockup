@@ -683,15 +683,23 @@ const Index = () => {
   }, [pollVotes]);
 
   const handlePollVote = (pitchId: string, choice: "yes" | "no") => {
-    if (pollVotes[pitchId]) return; // already voted
-    // Generate demo base counts
-    let hash = 0;
-    for (let i = 0; i < pitchId.length; i++) hash = ((hash << 5) - hash + pitchId.charCodeAt(i)) | 0;
-    const baseYes = 30 + (Math.abs(hash) % 40);
-    const baseNo = 10 + (Math.abs(hash >> 4) % 20);
-    const yesCount = baseYes + (choice === "yes" ? 1 : 0);
-    const noCount = baseNo + (choice === "no" ? 1 : 0);
-    setPollVotes((prev) => ({ ...prev, [pitchId]: { choice, yesCount, noCount } }));
+    if (pollVotes[pitchId]) return;
+    // Seeded demo numbers from pitch id
+    let h = 0;
+    for (let i = 0; i < pitchId.length; i++) h = ((h << 5) - h + pitchId.charCodeAt(i)) | 0;
+    const ah = Math.abs(h);
+    const invYes = 55 + (ah % 30);            // 55-84%
+    const invTotal = 40 + (ah % 60);           // 40-99
+    const fdrYes = 60 + ((ah >> 4) % 28);      // 60-87%
+    const fdrTotal = 20 + ((ah >> 8) % 40);     // 20-59
+    setPollVotes((prev) => ({
+      ...prev,
+      [pitchId]: {
+        choice,
+        investorYesPct: invYes, investorNoPct: 100 - invYes, investorTotal: invTotal,
+        founderYesPct: fdrYes, founderNoPct: 100 - fdrYes, founderTotal: fdrTotal,
+      },
+    }));
   };
 
 
