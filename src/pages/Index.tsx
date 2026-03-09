@@ -213,6 +213,10 @@ const PIPELINE_STORAGE_KEY = "pitch-feed-pipeline";
 const NOTES_STORAGE_KEY = "pitch-feed-notes";
 const DRAFTS_STORAGE_KEY = "pitch-feed-drafts";
 const USER_PITCHES_STORAGE_KEY = "pitch-feed-user-pitches";
+const POLL_VOTES_STORAGE_KEY = "pitch-feed-poll-votes";
+
+// Poll vote type: { [pitchId]: { choice: "yes" | "no", yesCount: number, noCount: number } }
+interface PollVote { choice: "yes" | "no"; yesCount: number; noCount: number; }
 
 interface PitchDetails {
   startupName: string;
