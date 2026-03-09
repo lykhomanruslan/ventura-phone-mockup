@@ -691,6 +691,7 @@ const Index = () => {
   };
 
 
+  useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (founderProfileId) {
