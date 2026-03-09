@@ -1050,7 +1050,7 @@ const Index = () => {
                             autoPlay
                             className={videoFailed ? "feed-video feed-video-hidden" : "feed-video"}
                             loop
-                            muted
+                            
                             onError={() => handleVideoError(item.id)}
                             playsInline
                             preload="metadata"
