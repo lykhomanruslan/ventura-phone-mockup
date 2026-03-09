@@ -1825,7 +1825,11 @@ const Index = () => {
                     </header>
                     <div className="profile-fs-scroll">
                       <div className="profile-top-row">
-                        <div className="profile-fs-avatar">{founderProfileData.founderName.charAt(0)}</div>
+                        <div className="profile-fs-avatar" style={{ overflow: 'hidden', padding: 0 }}>
+                          {founderProfileData.avatarImg ? (
+                            <img src={founderProfileData.avatarImg} alt={founderProfileData.founderName} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                          ) : founderProfileData.founderName.charAt(0)}
+                        </div>
                         <div className="profile-top-info">
                           <h3 className="profile-name">
                             {founderProfileData.founderName}
