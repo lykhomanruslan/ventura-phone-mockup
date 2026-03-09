@@ -82,6 +82,7 @@ const feed = [
     starterComments: ["Love how clear the route optimization story is.", "Would like to see the full deck."],
     videoSrc: videoSlide1,
     deckPdfSrc: refillrouteDeckPdf,
+    avatarImg: pitcher1Img,
     stage: "Seed" as Stage,
     sector: "Climate" as Sector,
     region: "US" as Region,
