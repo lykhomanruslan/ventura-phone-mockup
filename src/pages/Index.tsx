@@ -514,6 +514,7 @@ const Index = () => {
       sector: d.sector,
       region: d.region,
       isVerified: d.isVerified,
+      avatarImg: undefined,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
     setPitchDrafts((prev) => prev.filter((dr) => dr.id !== draftId));
