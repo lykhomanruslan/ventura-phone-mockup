@@ -624,6 +624,7 @@ const Index = () => {
       }
       const storedPollVotes = window.localStorage.getItem(POLL_VOTES_STORAGE_KEY);
       if (storedPollVotes) setPollVotes(JSON.parse(storedPollVotes));
+      const storedNotes = window.localStorage.getItem(NOTES_STORAGE_KEY);
       if (storedNotes) setFounderNotes(JSON.parse(storedNotes));
       if (storedInbox) {
         const parsed = JSON.parse(storedInbox) as InboxThread[];
