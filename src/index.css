@@ -235,7 +235,7 @@ All colors MUST be HSL.
   }
 
   .hero-cta {
-    @apply mt-1 text-sm font-semibold tracking-wide;
+    @apply mt-1 text-base font-semibold tracking-wide;
     color: hsl(24 90% 50%);
     animation: hero-nudge 2.5s ease-in-out infinite;
   }
