@@ -338,6 +338,9 @@ const Index = () => {
   const [notesOpen, setNotesOpen] = useState(false);
   const [noteInput, setNoteInput] = useState("");
   const [founderProfileId, setFounderProfileId] = useState<string | null>(null);
+  const [investorProfile, setInvestorProfile] = useState<InvestorProfile>(DEFAULT_INVESTOR_PROFILE);
+  const [editingProfile, setEditingProfile] = useState(false);
+  const [editProfileDraft, setEditProfileDraft] = useState<InvestorProfile>(DEFAULT_INVESTOR_PROFILE);
 
   // ── Create Pitch wizard state ──
   const [pitchStep, setPitchStep] = useState(1);
