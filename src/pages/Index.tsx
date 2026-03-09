@@ -2105,10 +2105,26 @@ const Index = () => {
                       {(() => {
                         const vote = pollVotes[activeCommentVideo.id];
                         if (vote) {
+                          const bars = [
+                            { label: "Investors", yesPct: vote.investorYesPct, noPct: vote.investorNoPct, total: vote.investorTotal },
+                            { label: "Founders", yesPct: vote.founderYesPct, noPct: vote.founderNoPct, total: vote.founderTotal },
+                          ];
                           return (
                             <div className="poll-results">
-                              <span className="poll-result-line">Investors: Yes {vote.investorYesPct}% • No {vote.investorNoPct}% ({vote.investorTotal} votes)</span>
-                              <span className="poll-result-line">Founders: Yes {vote.founderYesPct}% • No {vote.founderNoPct}% ({vote.founderTotal} votes)</span>
+                              {bars.map((b) => (
+                                <div className="poll-bar-row" key={b.label}>
+                                  <span className="poll-bar-label">{b.label}</span>
+                                  <div className="poll-bar-track">
+                                    <div className="poll-bar-seg poll-bar-no" style={{ width: `${b.noPct}%` }}>
+                                      {b.noPct >= 15 && <span>NO {b.noPct}%</span>}
+                                    </div>
+                                    <div className="poll-bar-seg poll-bar-yes" style={{ width: `${b.yesPct}%` }}>
+                                      {b.yesPct >= 15 && <span>YES {b.yesPct}%</span>}
+                                    </div>
+                                  </div>
+                                  <span className="poll-bar-total">{b.total}</span>
+                                </div>
+                              ))}
                             </div>
                           );
                         }

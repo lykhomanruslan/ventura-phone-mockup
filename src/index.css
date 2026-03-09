@@ -1579,9 +1579,43 @@ All colors MUST be HSL.
     border-bottom: 1px solid hsl(0 0% 100% / 0.1);
   }
 
-  .poll-result-line {
-    @apply text-xs;
-    color: hsl(0 0% 55%);
+  .poll-bar-row {
+    @apply flex items-center gap-2;
+  }
+
+  .poll-bar-label {
+    @apply text-[10px] font-medium shrink-0;
+    color: hsl(0 0% 60%);
+    width: 52px;
+    text-align: right;
+  }
+
+  .poll-bar-track {
+    @apply flex flex-1 h-5 rounded overflow-hidden;
+  }
+
+  .poll-bar-seg {
+    @apply flex items-center justify-center;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: width 0.4s ease;
+  }
+
+  .poll-bar-no {
+    background: hsl(0 45% 45% / 0.55);
+    color: hsl(0 0% 85%);
+  }
+
+  .poll-bar-yes {
+    background: hsl(145 45% 38% / 0.6);
+    color: hsl(0 0% 90%);
+  }
+
+  .poll-bar-total {
+    @apply text-[9px] shrink-0;
+    color: hsl(0 0% 45%);
+    width: 18px;
   }
   .share-toast {
     @apply rounded-full text-sm;
