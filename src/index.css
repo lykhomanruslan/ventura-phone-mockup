@@ -1547,7 +1547,53 @@ All colors MUST be HSL.
     opacity: 0.3;
   }
 
-  /* Share toast positioning */
+  /* Poll section */
+  .poll-section {
+    @apply px-4 py-3;
+    border-bottom: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .poll-question {
+    @apply text-sm font-medium mb-2;
+    color: hsl(0 0% 90%);
+  }
+
+  .poll-options {
+    @apply flex items-center gap-2;
+  }
+
+  .poll-btn {
+    @apply flex-1 flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-all;
+    background: hsl(0 0% 100% / 0.08);
+    color: hsl(0 0% 80%);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .poll-btn:not(:disabled):hover {
+    background: hsl(0 0% 100% / 0.14);
+    border-color: hsl(0 0% 100% / 0.2);
+  }
+
+  .poll-btn-voted {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .poll-btn-selected {
+    opacity: 1 !important;
+    background: hsl(210 100% 60% / 0.2);
+    border-color: hsl(210 100% 60% / 0.5);
+    color: hsl(210 100% 70%);
+  }
+
+  .poll-pct {
+    @apply text-xs font-bold;
+  }
+
+  .poll-total {
+    @apply text-xs shrink-0;
+    color: hsl(0 0% 50%);
+  }
   .share-toast {
     @apply rounded-full text-sm;
   }
