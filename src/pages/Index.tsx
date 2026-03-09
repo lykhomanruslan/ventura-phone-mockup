@@ -130,7 +130,7 @@ const feed = [
     starterComments: ["Clear value prop for operators.", "Would absolutely open this deck."],
     videoSrc: videoSlide3,
     deckPdfSrc: plantpulseDeckPdf,
-    avatarImg: pitcher3Img,
+    avatarImg: pitcher3Img as string | undefined,
     stage: "Series A" as Stage,
     sector: "SaaS" as Sector,
     region: "Global" as Region,
