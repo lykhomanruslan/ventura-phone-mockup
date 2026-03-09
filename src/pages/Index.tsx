@@ -674,6 +674,23 @@ const Index = () => {
   }, [pipelineIds]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(POLL_VOTES_STORAGE_KEY, JSON.stringify(pollVotes));
+  }, [pollVotes]);
+
+  const handlePollVote = (pitchId: string, choice: "yes" | "no") => {
+    if (pollVotes[pitchId]) return; // already voted
+    // Generate demo base counts
+    let hash = 0;
+    for (let i = 0; i < pitchId.length; i++) hash = ((hash << 5) - hash + pitchId.charCodeAt(i)) | 0;
+    const baseYes = 30 + (Math.abs(hash) % 40);
+    const baseNo = 10 + (Math.abs(hash >> 4) % 20);
+    const yesCount = baseYes + (choice === "yes" ? 1 : 0);
+    const noCount = baseNo + (choice === "no" ? 1 : 0);
+    setPollVotes((prev) => ({ ...prev, [pitchId]: { choice, yesCount, noCount } }));
+  };
+
+
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (founderProfileId) {
