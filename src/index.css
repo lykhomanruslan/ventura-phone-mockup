@@ -165,7 +165,94 @@ All colors MUST be HSL.
   }
 
   .content-wrap {
-    @apply container relative flex h-screen items-center justify-center py-4;
+    @apply container relative flex h-screen items-center justify-center gap-12 py-4;
+  }
+
+  /* ── Hero text block ── */
+  .hero-text-block {
+    @apply hidden flex-col items-start justify-center gap-4 max-w-md z-10;
+  }
+
+  @media (min-width: 960px) {
+    .hero-text-block {
+      display: flex;
+    }
+    .content-wrap {
+      justify-content: center;
+      gap: 4rem;
+    }
+  }
+
+  @media (max-width: 959px) {
+    .content-wrap {
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-top: 2rem;
+    }
+    .hero-text-block {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      max-width: 22rem;
+      gap: 0.5rem;
+    }
+    .hero-text-block .hero-cta {
+      display: none;
+    }
+  }
+
+  .hero-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] rounded-full px-3 py-1;
+    color: hsl(24 90% 50%);
+    background: hsl(24 90% 50% / 0.08);
+    border: 1px solid hsl(24 90% 50% / 0.15);
+  }
+
+  .hero-logo {
+    width: 180px;
+    height: auto;
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 959px) {
+    .hero-logo {
+      width: 120px;
+    }
+  }
+
+  .hero-heading {
+    @apply text-3xl leading-tight;
+    color: hsl(220 14% 18%);
+    font-family: "Instrument Serif", serif;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 959px) {
+    .hero-heading {
+      font-size: 1.35rem;
+    }
+  }
+
+  .hero-subtext {
+    @apply text-sm leading-relaxed;
+    color: hsl(220 10% 46%);
+    max-width: 360px;
+  }
+
+  .hero-playful {
+    @apply text-xs italic;
+    color: hsl(220 10% 58%);
+  }
+
+  .hero-cta {
+    @apply mt-2 text-sm font-semibold tracking-wide;
+    color: hsl(24 90% 50%);
+    animation: hero-nudge 2.5s ease-in-out infinite;
+  }
+
+  @keyframes hero-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
   }
 
   .ambient-orb {
