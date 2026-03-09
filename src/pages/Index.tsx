@@ -214,6 +214,35 @@ const NOTES_STORAGE_KEY = "pitch-feed-notes";
 const DRAFTS_STORAGE_KEY = "pitch-feed-drafts";
 const USER_PITCHES_STORAGE_KEY = "pitch-feed-user-pitches";
 const POLL_VOTES_STORAGE_KEY = "pitch-feed-poll-votes";
+const INVESTOR_PROFILE_STORAGE_KEY = "pitch-feed-investor-profile";
+
+interface InvestorProfile {
+  name: string;
+  handle: string;
+  title: string;
+  location: string;
+  bio: string;
+  website: string;
+  email: string;
+  defaultStage: Stage;
+  preferredSectors: Sector[];
+  region: Region;
+  showVerifiedFirst: boolean;
+}
+
+const DEFAULT_INVESTOR_PROFILE: InvestorProfile = {
+  name: "Alex Rivera",
+  handle: "@alexrivera",
+  title: "Angel Investor",
+  location: "New York, NY",
+  bio: "Early-stage investor focused on B2B SaaS, climate tech, and fintech. Looking for bold founders solving real problems.",
+  website: "",
+  email: "",
+  defaultStage: "Pre-seed",
+  preferredSectors: ["Fintech", "SaaS", "Climate"],
+  region: "US",
+  showVerifiedFirst: true,
+};
 
 // Poll vote type per pitch
 interface PollVote {
