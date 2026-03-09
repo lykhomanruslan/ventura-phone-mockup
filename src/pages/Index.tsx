@@ -957,13 +957,11 @@ const Index = () => {
       <section className="content-wrap">
         {/* ── Left presentation block ── */}
         <div className="hero-text-block">
-          <span className="hero-eyebrow">Built for Ignite</span>
           <img src={igniteLogo} alt="Ignite logo" className="hero-logo" />
-          <h2 className="hero-heading">MVP UI Presentation for Ignite</h2>
+          <h2 className="hero-heading">MVP UI Presentation</h2>
           <p className="hero-subtext">
             Watch the video pitches inside the app and follow the instructions to explore the concept.
           </p>
-          <p className="hero-playful">Yes, the phone is clickable ;)</p>
           <span className="hero-cta">Start here →</span>
         </div>
 
