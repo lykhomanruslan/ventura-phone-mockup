@@ -107,7 +107,7 @@ const feed = [
     starterComments: ["Strong problem setup.", "This feels like a very sellable wedge."],
     videoSrc: videoSlide2,
     deckPdfSrc: invoiceguardDeckPdf,
-    avatarImg: pitcher2Img,
+    avatarImg: pitcher2Img as string | undefined,
     stage: "Pre-seed" as Stage,
     sector: "Fintech" as Sector,
     region: "EU" as Region,
