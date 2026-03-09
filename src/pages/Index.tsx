@@ -961,7 +961,7 @@ const Index = () => {
           <p className="hero-subtext">
             Watch the video pitches inside the app and follow the instructions to explore the concept.
           </p>
-          <span className="hero-cta">Start here →</span>
+          <span className="hero-cta">Yes, the phone is clickable ;)</span>
         </div>
 
         {/* ── Phone mockup ── */}
