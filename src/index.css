@@ -205,15 +205,15 @@ All colors MUST be HSL.
     }
   }
 
-  .hero-logo {
-    width: 160px;
-    height: auto;
+  .hero-logo-inline {
+    display: inline-block;
+    height: 1.05em;
+    width: auto;
+    vertical-align: baseline;
+    position: relative;
+    top: 0.05em;
+    margin-left: 0.15em;
   }
-
-  @media (max-width: 959px) {
-    .hero-logo {
-      width: 110px;
-    }
   }
 
   .hero-heading {
