@@ -1806,27 +1806,168 @@ const Index = () => {
                 {/* ── Profile full-screen view ── */}
                 {activeTab === "Profile" ? (
                   <div className="profile-fullscreen" aria-labelledby="profile-panel-title">
+                    {editingProfile ? (
+                      /* ── Edit Profile screen ── */
+                      <>
+                        <header className="profile-fs-header">
+                          <button className="inbox-fs-back" onClick={() => setEditingProfile(false)} type="button" aria-label="Cancel">
+                            <ArrowLeft size={20} />
+                          </button>
+                          <h2 className="profile-fs-title">Edit Profile</h2>
+                          <button
+                            className="edit-profile-save-btn"
+                            type="button"
+                            onClick={() => {
+                              setInvestorProfile(editProfileDraft);
+                              window.localStorage.setItem(INVESTOR_PROFILE_STORAGE_KEY, JSON.stringify(editProfileDraft));
+                              setEditingProfile(false);
+                              toast.success("Saved", { position: "bottom-center", duration: 1500 });
+                            }}
+                          >
+                            Save
+                          </button>
+                        </header>
+                        <div className="profile-fs-scroll">
+                          {/* Verified badge preview */}
+                          <div className="edit-profile-badge-preview">
+                            <ShieldCheck size={14} style={{ color: "hsl(45 100% 50%)" }} />
+                            <span>Verified Investor</span>
+                          </div>
+
+                          {/* Basic */}
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Name</label>
+                            <input className="edit-profile-input" value={editProfileDraft.name} onChange={(e) => setEditProfileDraft((d) => ({ ...d, name: e.target.value }))} />
+                          </div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Handle</label>
+                            <input className="edit-profile-input" value={editProfileDraft.handle} onChange={(e) => setEditProfileDraft((d) => ({ ...d, handle: e.target.value }))} />
+                          </div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Title</label>
+                            <input className="edit-profile-input" value={editProfileDraft.title} onChange={(e) => setEditProfileDraft((d) => ({ ...d, title: e.target.value }))} />
+                          </div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Location</label>
+                            <input className="edit-profile-input" value={editProfileDraft.location} onChange={(e) => setEditProfileDraft((d) => ({ ...d, location: e.target.value }))} />
+                          </div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Bio</label>
+                            <textarea className="edit-profile-input edit-profile-textarea" value={editProfileDraft.bio} onChange={(e) => setEditProfileDraft((d) => ({ ...d, bio: e.target.value }))} rows={3} />
+                          </div>
+
+                          {/* Links */}
+                          <div className="edit-profile-section-title">Links</div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Website</label>
+                            <input className="edit-profile-input" value={editProfileDraft.website} onChange={(e) => setEditProfileDraft((d) => ({ ...d, website: e.target.value }))} placeholder="https://..." />
+                          </div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Email <span style={{ color: "hsl(0 0% 45%)" }}>(optional)</span></label>
+                            <input className="edit-profile-input" value={editProfileDraft.email} onChange={(e) => setEditProfileDraft((d) => ({ ...d, email: e.target.value }))} placeholder="you@email.com" />
+                          </div>
+
+                          {/* Preferences */}
+                          <div className="edit-profile-section-title">Preferences</div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Default stage</label>
+                            <div className="edit-profile-chip-row">
+                              {STAGES.map((s) => (
+                                <button
+                                  key={s}
+                                  type="button"
+                                  className={`edit-profile-chip ${editProfileDraft.defaultStage === s ? "edit-profile-chip-active" : ""}`}
+                                  onClick={() => setEditProfileDraft((d) => ({ ...d, defaultStage: s }))}
+                                >
+                                  {s}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Preferred sectors</label>
+                            <div className="edit-profile-chip-row">
+                              {SECTORS.map((s) => {
+                                const active = editProfileDraft.preferredSectors.includes(s);
+                                return (
+                                  <button
+                                    key={s}
+                                    type="button"
+                                    className={`edit-profile-chip ${active ? "edit-profile-chip-active" : ""}`}
+                                    onClick={() =>
+                                      setEditProfileDraft((d) => ({
+                                        ...d,
+                                        preferredSectors: active ? d.preferredSectors.filter((x) => x !== s) : [...d.preferredSectors, s],
+                                      }))
+                                    }
+                                  >
+                                    {s}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                          <div className="edit-profile-group">
+                            <label className="edit-profile-label">Region</label>
+                            <div className="edit-profile-chip-row">
+                              {REGIONS.map((r) => (
+                                <button
+                                  key={r}
+                                  type="button"
+                                  className={`edit-profile-chip ${editProfileDraft.region === r ? "edit-profile-chip-active" : ""}`}
+                                  onClick={() => setEditProfileDraft((d) => ({ ...d, region: r }))}
+                                >
+                                  {r}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="edit-profile-group edit-profile-toggle-row">
+                            <label className="edit-profile-label" style={{ marginBottom: 0 }}>Show verified founders first</label>
+                            <button
+                              type="button"
+                              className={`edit-profile-toggle ${editProfileDraft.showVerifiedFirst ? "edit-profile-toggle-on" : ""}`}
+                              onClick={() => setEditProfileDraft((d) => ({ ...d, showVerifiedFirst: !d.showVerifiedFirst }))}
+                              aria-pressed={editProfileDraft.showVerifiedFirst}
+                            >
+                              <span className="edit-profile-toggle-thumb" />
+                            </button>
+                          </div>
+
+                          <div style={{ height: "24px" }} />
+                        </div>
+                      </>
+                    ) : (
+                      /* ── Profile display ── */
+                      <>
                     <header className="profile-fs-header">
                       <button className="inbox-fs-back" onClick={() => setActiveTab("Home")} type="button" aria-label="Back">
                         <ArrowLeft size={20} />
                       </button>
                       <h2 className="profile-fs-title" id="profile-panel-title">My Profile</h2>
+                      <button
+                        className="edit-profile-header-btn"
+                        type="button"
+                        onClick={() => { setEditProfileDraft(investorProfile); setEditingProfile(true); }}
+                      >
+                        Edit profile
+                      </button>
                     </header>
                     <div className="profile-fs-scroll">
                       {/* Avatar + name row */}
                       <div className="profile-top-row">
                         <div className="profile-fs-avatar" style={{ overflow: 'hidden', padding: 0 }}>
-                          <img src={investorImg} alt="Alex Rivera" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                          <img src={investorImg} alt={investorProfile.name} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
                         </div>
                         <div className="profile-top-info">
                           <h3 className="profile-name">
-                            Alex Rivera
+                            {investorProfile.name}
                             <span className="investor-verified-badge" title="Verified Investor">
                               <ShieldCheck size={14} />
                             </span>
                           </h3>
-                          <p className="profile-role">Angel Investor</p>
-                          <p className="profile-startup-label">Independent</p>
+                          <p className="profile-role">{investorProfile.title}</p>
+                          <p className="profile-startup-label">{investorProfile.handle}</p>
                         </div>
                       </div>
 
@@ -1848,9 +1989,9 @@ const Index = () => {
 
                       {/* Bio */}
                       <div className="profile-bio-section">
-                        <p className="profile-bio">Early-stage investor focused on B2B SaaS, climate tech, and fintech. Looking for bold founders solving real problems.</p>
+                        <p className="profile-bio">{investorProfile.bio}</p>
                         <div className="profile-meta-row">
-                          <span className="profile-location">New York, NY</span>
+                          <span className="profile-location">{investorProfile.location}</span>
                         </div>
                       </div>
 
@@ -1859,11 +2000,10 @@ const Index = () => {
                       <div className="profile-pitches-section">
                         <p className="profile-section-label">Investment focus</p>
                         <div className="tag-row" style={{ flexWrap: "wrap", gap: "6px", marginTop: "8px" }}>
-                          <span className="tag-pill">Pre-seed</span>
-                          <span className="tag-pill">Seed</span>
-                          <span className="tag-pill">B2B SaaS</span>
-                          <span className="tag-pill">Climate</span>
-                          <span className="tag-pill">Fintech</span>
+                          <span className="tag-pill">{investorProfile.defaultStage}</span>
+                          {investorProfile.preferredSectors.map((s) => (
+                            <span className="tag-pill" key={s}>{s}</span>
+                          ))}
                         </div>
                       </div>
 
@@ -1895,6 +2035,8 @@ const Index = () => {
                         )}
                       </div>
                     </div>
+                      </>
+                    )}
                   </div>
                 ) : null}
 
