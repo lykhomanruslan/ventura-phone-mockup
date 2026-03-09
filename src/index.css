@@ -214,7 +214,6 @@ All colors MUST be HSL.
     top: 0.05em;
     margin-left: 0.15em;
   }
-  }
 
   .hero-heading {
     @apply text-4xl leading-tight font-medium;
