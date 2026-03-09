@@ -37,6 +37,10 @@ import {
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
 import videoSlide3 from "@/assets/video_slide_3.mp4";
+import pitcher1Img from "@/assets/pitcher1_img.jpg";
+import pitcher2Img from "@/assets/pitcher2_img.jpg";
+import pitcher3Img from "@/assets/pitcher3_img.jpg";
+import investorImg from "@/assets/investor_img.jpg";
 import refillrouteDeckPdf from "@/assets/refillroute_pitch_deck.pdf";
 import invoiceguardDeckPdf from "@/assets/invoiceguard_pitch_deck.pdf";
 import plantpulseDeckPdf from "@/assets/plantpulse_pitch_deck.pdf";
@@ -78,6 +82,7 @@ const feed = [
     starterComments: ["Love how clear the route optimization story is.", "Would like to see the full deck."],
     videoSrc: videoSlide1,
     deckPdfSrc: refillrouteDeckPdf,
+    avatarImg: pitcher1Img as string | undefined,
     stage: "Seed" as Stage,
     sector: "Climate" as Sector,
     region: "US" as Region,
@@ -102,6 +107,7 @@ const feed = [
     starterComments: ["Strong problem setup.", "This feels like a very sellable wedge."],
     videoSrc: videoSlide2,
     deckPdfSrc: invoiceguardDeckPdf,
+    avatarImg: pitcher2Img as string | undefined,
     stage: "Pre-seed" as Stage,
     sector: "Fintech" as Sector,
     region: "EU" as Region,
@@ -124,6 +130,7 @@ const feed = [
     starterComments: ["Clear value prop for operators.", "Would absolutely open this deck."],
     videoSrc: videoSlide3,
     deckPdfSrc: plantpulseDeckPdf,
+    avatarImg: pitcher3Img as string | undefined,
     stage: "Series A" as Stage,
     sector: "SaaS" as Sector,
     region: "Global" as Region,
@@ -407,6 +414,7 @@ const Index = () => {
       sector: pitchDetails.sector,
       region: pitchDetails.region,
       isVerified: pitchDetails.isVerified,
+      avatarImg: undefined,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
     setUserPitches((prev) => [newPitch, ...prev]);
@@ -506,6 +514,7 @@ const Index = () => {
       sector: d.sector,
       region: d.region,
       isVerified: d.isVerified,
+      avatarImg: undefined,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
     setPitchDrafts((prev) => prev.filter((dr) => dr.id !== draftId));
@@ -1724,7 +1733,9 @@ const Index = () => {
                     <div className="profile-fs-scroll">
                       {/* Avatar + name row */}
                       <div className="profile-top-row">
-                        <div className="profile-fs-avatar">A</div>
+                        <div className="profile-fs-avatar" style={{ overflow: 'hidden', padding: 0 }}>
+                          <img src={investorImg} alt="Alex Rivera" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                        </div>
                         <div className="profile-top-info">
                           <h3 className="profile-name">
                             Alex Rivera
@@ -1816,7 +1827,11 @@ const Index = () => {
                     </header>
                     <div className="profile-fs-scroll">
                       <div className="profile-top-row">
-                        <div className="profile-fs-avatar">{founderProfileData.founderName.charAt(0)}</div>
+                        <div className="profile-fs-avatar" style={{ overflow: 'hidden', padding: 0 }}>
+                          {founderProfileData.avatarImg ? (
+                            <img src={founderProfileData.avatarImg} alt={founderProfileData.founderName} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+                          ) : founderProfileData.founderName.charAt(0)}
+                        </div>
                         <div className="profile-top-info">
                           <h3 className="profile-name">
                             {founderProfileData.founderName}
