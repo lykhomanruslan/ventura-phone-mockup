@@ -229,7 +229,7 @@ All colors MUST be HSL.
   }
 
   .hero-subtext {
-    @apply text-base leading-relaxed;
+    @apply text-lg leading-relaxed;
     color: hsl(220 12% 32%);
     max-width: 360px;
   }
