@@ -957,7 +957,7 @@ const Index = () => {
       <section className="content-wrap">
         {/* ── Left presentation block ── */}
         <div className="hero-text-block">
-          <h2 className="hero-heading">MVP UI Presentation for <img src={igniteLogo} alt="Ignite" className="hero-logo-inline" /></h2>
+          <h2 className="hero-heading">MVP UI Presentation<br />for <img src={igniteLogo} alt="Ignite" className="hero-logo-inline" /></h2>
           <p className="hero-subtext">
             Watch the video pitches inside the app and follow the instructions to explore the concept.
           </p>
