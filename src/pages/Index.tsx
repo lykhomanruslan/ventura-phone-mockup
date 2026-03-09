@@ -660,6 +660,8 @@ const Index = () => {
       }
       const storedPollVotes = window.localStorage.getItem(POLL_VOTES_STORAGE_KEY);
       if (storedPollVotes) setPollVotes(JSON.parse(storedPollVotes));
+      const storedInvestorProfile = window.localStorage.getItem(INVESTOR_PROFILE_STORAGE_KEY);
+      if (storedInvestorProfile) setInvestorProfile({ ...DEFAULT_INVESTOR_PROFILE, ...JSON.parse(storedInvestorProfile) });
       const storedNotes = window.localStorage.getItem(NOTES_STORAGE_KEY);
       if (storedNotes) setFounderNotes(JSON.parse(storedNotes));
       if (storedInbox) {
