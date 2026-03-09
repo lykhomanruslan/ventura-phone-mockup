@@ -213,6 +213,10 @@ const PIPELINE_STORAGE_KEY = "pitch-feed-pipeline";
 const NOTES_STORAGE_KEY = "pitch-feed-notes";
 const DRAFTS_STORAGE_KEY = "pitch-feed-drafts";
 const USER_PITCHES_STORAGE_KEY = "pitch-feed-user-pitches";
+const POLL_VOTES_STORAGE_KEY = "pitch-feed-poll-votes";
+
+// Poll vote type: { [pitchId]: { choice: "yes" | "no", yesCount: number, noCount: number } }
+interface PollVote { choice: "yes" | "no"; yesCount: number; noCount: number; }
 
 interface PitchDetails {
   startupName: string;
@@ -271,6 +275,7 @@ const Index = () => {
   const [activeCommentVideoId, setActiveCommentVideoId] = useState<string | null>(null);
   const [activeDeck, setActiveDeck] = useState<{ id: string; title: string; src: string; founderName: string; startupName: string } | null>(null);
   const [commentInput, setCommentInput] = useState("");
+  const [pollVotes, setPollVotes] = useState<Record<string, PollVote>>({});
   const [likeAnimatingId, setLikeAnimatingId] = useState<string | null>(null);
   const [saveAnimatingId, setSaveAnimatingId] = useState<string | null>(null);
   const [playPauseIconId, setPlayPauseIconId] = useState<string | null>(null);
@@ -617,6 +622,8 @@ const Index = () => {
         const parsed = JSON.parse(storedPipeline);
         if (Array.isArray(parsed)) setPipelineIds(parsed);
       }
+      const storedPollVotes = window.localStorage.getItem(POLL_VOTES_STORAGE_KEY);
+      if (storedPollVotes) setPollVotes(JSON.parse(storedPollVotes));
       const storedNotes = window.localStorage.getItem(NOTES_STORAGE_KEY);
       if (storedNotes) setFounderNotes(JSON.parse(storedNotes));
       if (storedInbox) {
@@ -665,6 +672,24 @@ const Index = () => {
     if (typeof window === "undefined") return;
     window.localStorage.setItem(PIPELINE_STORAGE_KEY, JSON.stringify(pipelineIds));
   }, [pipelineIds]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem(POLL_VOTES_STORAGE_KEY, JSON.stringify(pollVotes));
+  }, [pollVotes]);
+
+  const handlePollVote = (pitchId: string, choice: "yes" | "no") => {
+    if (pollVotes[pitchId]) return; // already voted
+    // Generate demo base counts
+    let hash = 0;
+    for (let i = 0; i < pitchId.length; i++) hash = ((hash << 5) - hash + pitchId.charCodeAt(i)) | 0;
+    const baseYes = 30 + (Math.abs(hash) % 40);
+    const baseNo = 10 + (Math.abs(hash >> 4) % 20);
+    const yesCount = baseYes + (choice === "yes" ? 1 : 0);
+    const noCount = baseNo + (choice === "no" ? 1 : 0);
+    setPollVotes((prev) => ({ ...prev, [pitchId]: { choice, yesCount, noCount } }));
+  };
+
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
@@ -2062,6 +2087,40 @@ const Index = () => {
                         <button className="comment-close-button" onClick={handleCloseComments} type="button" aria-label="Close comments">
                           <X className="comment-close-icon" aria-hidden="true" />
                         </button>
+                      </div>
+
+                      {/* ── Poll ── */}
+                      <div className="poll-section">
+                        <p className="poll-question">Would you invest in this startup?</p>
+                        {(() => {
+                          const vote = pollVotes[activeCommentVideo.id];
+                          const totalVotes = vote ? vote.yesCount + vote.noCount : 0;
+                          const yesPct = vote ? Math.round((vote.yesCount / totalVotes) * 100) : 0;
+                          const noPct = vote ? 100 - yesPct : 0;
+                          return (
+                            <div className="poll-options">
+                              <button
+                                className={`poll-btn ${vote?.choice === "yes" ? "poll-btn-selected" : ""} ${vote ? "poll-btn-voted" : ""}`}
+                                disabled={!!vote}
+                                onClick={() => handlePollVote(activeCommentVideo.id, "yes")}
+                                type="button"
+                              >
+                                <span>Yes</span>
+                                {vote && <span className="poll-pct">{yesPct}%</span>}
+                              </button>
+                              <button
+                                className={`poll-btn ${vote?.choice === "no" ? "poll-btn-selected" : ""} ${vote ? "poll-btn-voted" : ""}`}
+                                disabled={!!vote}
+                                onClick={() => handlePollVote(activeCommentVideo.id, "no")}
+                                type="button"
+                              >
+                                <span>No</span>
+                                {vote && <span className="poll-pct">{noPct}%</span>}
+                              </button>
+                              {vote && <span className="poll-total">{totalVotes} votes</span>}
+                            </div>
+                          );
+                        })()}
                       </div>
 
                       <div className="comment-list" aria-label="Comments list">
