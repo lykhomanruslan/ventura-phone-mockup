@@ -215,8 +215,12 @@ const DRAFTS_STORAGE_KEY = "pitch-feed-drafts";
 const USER_PITCHES_STORAGE_KEY = "pitch-feed-user-pitches";
 const POLL_VOTES_STORAGE_KEY = "pitch-feed-poll-votes";
 
-// Poll vote type: { [pitchId]: { choice: "yes" | "no", yesCount: number, noCount: number } }
-interface PollVote { choice: "yes" | "no"; yesCount: number; noCount: number; }
+// Poll vote type per pitch
+interface PollVote {
+  choice: "yes" | "no";
+  investorYesPct: number; investorNoPct: number; investorTotal: number;
+  founderYesPct: number; founderNoPct: number; founderTotal: number;
+}
 
 interface PitchDetails {
   startupName: string;
@@ -679,15 +683,23 @@ const Index = () => {
   }, [pollVotes]);
 
   const handlePollVote = (pitchId: string, choice: "yes" | "no") => {
-    if (pollVotes[pitchId]) return; // already voted
-    // Generate demo base counts
-    let hash = 0;
-    for (let i = 0; i < pitchId.length; i++) hash = ((hash << 5) - hash + pitchId.charCodeAt(i)) | 0;
-    const baseYes = 30 + (Math.abs(hash) % 40);
-    const baseNo = 10 + (Math.abs(hash >> 4) % 20);
-    const yesCount = baseYes + (choice === "yes" ? 1 : 0);
-    const noCount = baseNo + (choice === "no" ? 1 : 0);
-    setPollVotes((prev) => ({ ...prev, [pitchId]: { choice, yesCount, noCount } }));
+    if (pollVotes[pitchId]) return;
+    // Seeded demo numbers from pitch id
+    let h = 0;
+    for (let i = 0; i < pitchId.length; i++) h = ((h << 5) - h + pitchId.charCodeAt(i)) | 0;
+    const ah = Math.abs(h);
+    const invYes = 55 + (ah % 30);            // 55-84%
+    const invTotal = 40 + (ah % 60);           // 40-99
+    const fdrYes = 60 + ((ah >> 4) % 28);      // 60-87%
+    const fdrTotal = 20 + ((ah >> 8) % 40);     // 20-59
+    setPollVotes((prev) => ({
+      ...prev,
+      [pitchId]: {
+        choice,
+        investorYesPct: invYes, investorNoPct: 100 - invYes, investorTotal: invTotal,
+        founderYesPct: fdrYes, founderNoPct: 100 - fdrYes, founderTotal: fdrTotal,
+      },
+    }));
   };
 
 
@@ -2090,38 +2102,26 @@ const Index = () => {
                       </div>
 
                       {/* ── Poll ── */}
-                      <div className="poll-section">
-                        <p className="poll-question">Would you invest in this startup?</p>
-                        {(() => {
-                          const vote = pollVotes[activeCommentVideo.id];
-                          const totalVotes = vote ? vote.yesCount + vote.noCount : 0;
-                          const yesPct = vote ? Math.round((vote.yesCount / totalVotes) * 100) : 0;
-                          const noPct = vote ? 100 - yesPct : 0;
+                      {(() => {
+                        const vote = pollVotes[activeCommentVideo.id];
+                        if (vote) {
                           return (
-                            <div className="poll-options">
-                              <button
-                                className={`poll-btn ${vote?.choice === "yes" ? "poll-btn-selected" : ""} ${vote ? "poll-btn-voted" : ""}`}
-                                disabled={!!vote}
-                                onClick={() => handlePollVote(activeCommentVideo.id, "yes")}
-                                type="button"
-                              >
-                                <span>Yes</span>
-                                {vote && <span className="poll-pct">{yesPct}%</span>}
-                              </button>
-                              <button
-                                className={`poll-btn ${vote?.choice === "no" ? "poll-btn-selected" : ""} ${vote ? "poll-btn-voted" : ""}`}
-                                disabled={!!vote}
-                                onClick={() => handlePollVote(activeCommentVideo.id, "no")}
-                                type="button"
-                              >
-                                <span>No</span>
-                                {vote && <span className="poll-pct">{noPct}%</span>}
-                              </button>
-                              {vote && <span className="poll-total">{totalVotes} votes</span>}
+                            <div className="poll-results">
+                              <span className="poll-result-line">Investors: Yes {vote.investorYesPct}% • No {vote.investorNoPct}% ({vote.investorTotal} votes)</span>
+                              <span className="poll-result-line">Founders: Yes {vote.founderYesPct}% • No {vote.founderNoPct}% ({vote.founderTotal} votes)</span>
                             </div>
                           );
-                        })()}
-                      </div>
+                        }
+                        return (
+                          <div className="poll-section">
+                            <p className="poll-question">Would you invest in this startup?</p>
+                            <div className="poll-options">
+                              <button className="poll-btn" onClick={() => handlePollVote(activeCommentVideo.id, "yes")} type="button">Yes</button>
+                              <button className="poll-btn" onClick={() => handlePollVote(activeCommentVideo.id, "no")} type="button">No</button>
+                            </div>
+                          </div>
+                        );
+                      })()}
 
                       <div className="comment-list" aria-label="Comments list">
                         {(commentsByVideo[activeCommentVideo.id] ?? []).map((comment, index) => (
