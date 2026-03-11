@@ -143,7 +143,7 @@ All colors MUST be HSL.
       radial-gradient(ellipse 80% 60% at 50% 40%, hsl(220 20% 94%) 0%, transparent 70%),
       radial-gradient(circle at 50% 50%, hsl(0 0% 100% / 0.6) 0%, transparent 60%);
     min-height: 100vh;
-    overflow: hidden;
+    overflow: auto;
   }
 
   #root {
@@ -161,11 +161,11 @@ All colors MUST be HSL.
 
 @layer components {
   .page-shell {
-    @apply relative h-screen overflow-hidden;
+    @apply relative min-h-screen overflow-visible;
   }
 
   .content-wrap {
-    @apply container relative flex h-screen items-center justify-center gap-12 py-4;
+    @apply container relative flex min-h-screen items-center justify-center gap-12 py-4;
   }
 
   /* ── Hero text block ── */
