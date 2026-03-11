@@ -161,7 +161,7 @@ All colors MUST be HSL.
 
 @layer components {
   .page-shell {
-    @apply relative h-screen overflow-hidden;
+    @apply relative min-h-screen overflow-visible;
   }
 
   .content-wrap {
