@@ -165,7 +165,7 @@ All colors MUST be HSL.
   }
 
   .content-wrap {
-    @apply container relative flex h-screen items-center justify-center gap-12 py-4;
+    @apply container relative flex min-h-screen items-center justify-center gap-12 py-4;
   }
 
   /* ── Hero text block ── */
