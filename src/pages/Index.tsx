@@ -1026,15 +1026,6 @@ const Index = () => {
       <div className="ambient-orb ambient-orb-right" aria-hidden="true" />
 
       <section className="content-wrap">
-        {/* ── Left presentation block ── */}
-        <div className="hero-text-block">
-          <h2 className="hero-heading"><span style={{ whiteSpace: 'nowrap' }}>MVP UI Presentation</span><br /><span style={{ position: 'relative', top: '0.35em' }}>for</span> <img src={igniteLogo} alt="Ignite" className="hero-logo-inline" /></h2>
-          <p className="hero-subtext">
-            Watch the video pitches inside the app and follow the instructions to explore the concept.
-          </p>
-          <span className="hero-cta">Yes, the phone is clickable ;)</span>
-        </div>
-
         {/* ── Phone mockup ── */}
         <div className="phone-stage">
           <div className="phone-glow" aria-hidden="true" />
