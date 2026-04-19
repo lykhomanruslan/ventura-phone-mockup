@@ -2077,11 +2077,11 @@ const Index = () => {
                           <span className="profile-stat-label">Pitches</span>
                         </div>
                         <div className="profile-stat">
-                          <span className="profile-stat-num">{founderProfileData.pitches.reduce((s, p) => s + p.saves, 0 as number)}</span>
+                          <span className="profile-stat-num">{founderProfileData.pitches.reduce<number>((s, p) => s + p.saves, 0)}</span>
                           <span className="profile-stat-label">Pipeline saves</span>
                         </div>
                         <div className="profile-stat">
-                          <span className="profile-stat-num">{founderProfileData.pitches.reduce((s, p) => s + p.deckOpens, 0 as number)}</span>
+                          <span className="profile-stat-num">{founderProfileData.pitches.reduce<number>((s, p) => s + p.deckOpens, 0)}</span>
                           <span className="profile-stat-label">Messages</span>
                         </div>
                       </div>
