@@ -444,6 +444,11 @@ All colors MUST be HSL.
     100% { opacity: 0; transform: scale(1); }
   }
 
+  .play-pause-static {
+    animation: none;
+    opacity: 0.9;
+  }
+
   .feed-meta {
     @apply pointer-events-none absolute inset-x-0 bottom-0 z-20 px-4 pb-24 pt-24;
   }
