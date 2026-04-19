@@ -1152,6 +1152,12 @@ const Index = () => {
                             </div>
                           )}
 
+                          {item.id === "pitch-1" && (
+                            <div className="play-pause-feedback play-pause-static" aria-hidden="true">
+                              <Play className="play-pause-icon" />
+                            </div>
+                          )}
+
                           {videoFailed && (
                             <div className="feed-fallback" role="status" aria-live="polite">
                               <p className="feed-fallback-eyebrow">Fallback preview</p>
