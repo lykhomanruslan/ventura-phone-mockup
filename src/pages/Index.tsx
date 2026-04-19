@@ -1683,7 +1683,11 @@ const Index = () => {
                           }).map((item) => (
                             <button className="discover-card" key={item.id} onClick={() => handleDiscoverCardClick(item.id)} type="button">
                               <div className="discover-thumb">
-                                <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
+                                {item.imageSrc ? (
+                                  <img className="discover-thumb-video" src={item.imageSrc} alt={item.startupName} />
+                                ) : (
+                                  <video className="discover-thumb-video" src={item.videoSrc} muted preload="metadata" playsInline />
+                                )}
                                 <div className="discover-thumb-overlay" />
                               </div>
                               <div className="discover-card-body">
