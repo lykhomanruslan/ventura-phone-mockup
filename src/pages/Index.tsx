@@ -1228,18 +1228,16 @@ const Index = () => {
                                 </div>
 
                                 {item.id !== "pitch-1" && (
-                                  <>
-                                    <p className="feed-caption">{item.caption}</p>
-
-                                    <div className="tag-row" aria-label="Video tags">
-                                      {item.tags.map((tag) => (
-                                        <button className="tag-pill tag-pill-clickable" key={tag} type="button" onClick={(e) => { e.stopPropagation(); handleTagClick(tag); }}>
-                                          {tag}
-                                        </button>
-                                      ))}
-                                    </div>
-                                  </>
+                                  <p className="feed-caption">{item.caption}</p>
                                 )}
+
+                                <div className="tag-row" aria-label="Video tags">
+                                  {item.tags.map((tag) => (
+                                    <button className="tag-pill tag-pill-clickable" key={tag} type="button" onClick={(e) => { e.stopPropagation(); handleTagClick(tag); }}>
+                                      {tag}
+                                    </button>
+                                  ))}
+                                </div>
                                 {item.id === "pitch-3" && (
                                   <span className="sponsored-label">Sponsored</span>
                                 )}
