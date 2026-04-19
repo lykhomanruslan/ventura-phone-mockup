@@ -426,9 +426,10 @@ All colors MUST be HSL.
     display: none;
   }
 
-  /* Play/pause feedback icon */
+  /* Play/pause feedback icon - centered in the phone screen */
   .play-pause-feedback {
-    @apply pointer-events-none absolute inset-0 z-30 flex items-center justify-center;
+    @apply pointer-events-none absolute left-1/2 top-1/2 z-30 flex items-center justify-center;
+    transform: translate(-50%, -50%);
     animation: play-pause-fade 0.8s ease-out forwards;
   }
 
