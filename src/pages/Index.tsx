@@ -37,6 +37,7 @@ import {
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
 import videoSlide3 from "@/assets/video_slide_3.mp4";
+import feedSlide1Img from "@/assets/feed_slide_1.jpeg";
 import pitcher1Img from "@/assets/pitcher1_img.jpg";
 import pitcher2Img from "@/assets/pitcher2_img.jpg";
 import pitcher3Img from "@/assets/pitcher3_img.jpg";
@@ -82,6 +83,7 @@ const feed = [
     likeCount: 124,
     starterComments: ["Love how clear the route optimization story is.", "Would like to see the full deck."],
     videoSrc: videoSlide1,
+    imageSrc: feedSlide1Img as string | undefined,
     deckPdfSrc: refillrouteDeckPdf,
     avatarImg: pitcher1Img as string | undefined,
     stage: "Seed" as Stage,
@@ -1119,17 +1121,25 @@ const Index = () => {
                           onMouseLeave={handleLongPressEnd}
                         >
                           <div className="feed-gradient" aria-hidden="true" />
-                          <video
-                            autoPlay
-                            className={videoFailed ? "feed-video feed-video-hidden" : "feed-video"}
-                            loop
-                            
-                            onError={() => handleVideoError(item.id)}
-                            playsInline
-                            preload="metadata"
-                            ref={(el) => { videoRefs.current[item.id] = el; }}
-                            src={item.videoSrc}
-                          />
+                          {item.imageSrc ? (
+                            <img
+                              src={item.imageSrc}
+                              alt={item.startupName}
+                              className="feed-video"
+                              draggable={false}
+                            />
+                          ) : (
+                            <video
+                              autoPlay
+                              className={videoFailed ? "feed-video feed-video-hidden" : "feed-video"}
+                              loop
+                              onError={() => handleVideoError(item.id)}
+                              playsInline
+                              preload="metadata"
+                              ref={(el) => { videoRefs.current[item.id] = el; }}
+                              src={item.videoSrc}
+                            />
+                          )}
                           <div className="feed-shade" aria-hidden="true" />
 
                           {playPauseIconId === item.id && (
