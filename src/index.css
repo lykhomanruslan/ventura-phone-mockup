@@ -480,14 +480,14 @@ All colors MUST be HSL.
 
   .verified-badge {
     @apply inline-flex items-center relative;
-    color: hsl(210 100% 62%);
-    filter: drop-shadow(0 1px 6px hsl(210 100% 50% / 0.5));
+    color: hsl(7 100% 62%);
+    filter: drop-shadow(0 1px 6px hsl(7 100% 50% / 0.5));
   }
 
   .verified-label {
     @apply inline-flex items-center gap-1 ml-2 text-[0.65rem] font-semibold px-1.5 py-0.5 rounded-full;
-    background: hsl(210 100% 56% / 0.15);
-    color: hsl(210 100% 56%);
+    background: hsl(7 100% 56% / 0.15);
+    color: hsl(7 100% 56%);
   }
 
   .feed-caption {
@@ -524,7 +524,7 @@ All colors MUST be HSL.
     margin-top: 4px;
   }
   .action-pill-saved {
-    color: hsl(210 100% 62%);
+    color: hsl(7 100% 62%);
   }
 
   /* Search bar */
@@ -571,10 +571,10 @@ All colors MUST be HSL.
 
   .deck-pill {
     @apply inline-flex items-center rounded-full px-4 py-2.5 text-[0.84rem] font-bold uppercase tracking-[0.08em] transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:scale-[1.03];
-    border: 1px solid hsl(206 95% 66% / 0.82);
-    background: linear-gradient(180deg, hsl(208 96% 58%) 0%, hsl(214 87% 50%) 100%);
+    border: 1px solid hsl(10 95% 66% / 0.82);
+    background: linear-gradient(180deg, hsl(8 96% 56%) 0%, hsl(7 100% 50%) 100%);
     color: hsl(0 0% 100%);
-    box-shadow: 0 14px 26px -18px hsl(214 87% 40% / 0.9);
+    box-shadow: 0 14px 26px -18px hsl(7 100% 40% / 0.9);
   }
 
   .phone-navbar {
@@ -1023,7 +1023,7 @@ All colors MUST be HSL.
 
   .profile-verified-inline {
     @apply inline-flex;
-    color: hsl(210 100% 56%);
+    color: hsl(7 100% 56%);
     filter: drop-shadow(0 1px 3px hsl(0 0% 0% / 0.4));
   }
 
@@ -1085,7 +1085,7 @@ All colors MUST be HSL.
 
   .profile-website {
     @apply text-[0.65rem];
-    color: hsl(210 80% 65%);
+    color: hsl(7 90% 62%);
     text-decoration: none;
   }
 
@@ -1096,7 +1096,7 @@ All colors MUST be HSL.
 
   .profile-action-primary {
     @apply flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[0.7rem] font-semibold transition-all;
-    background: hsl(210 100% 56%);
+    background: hsl(7 100% 56%);
     color: hsl(0 0% 100%);
   }
   .profile-action-primary:active {
@@ -1142,13 +1142,13 @@ All colors MUST be HSL.
 
   .edit-profile-save-btn {
     @apply text-xs font-semibold rounded-full px-3 py-1;
-    background: hsl(210 100% 60%);
+    background: hsl(7 100% 60%);
     color: hsl(0 0% 100%);
     margin-left: auto;
   }
 
   .edit-profile-save-btn:hover {
-    background: hsl(210 100% 55%);
+    background: hsl(7 100% 55%);
   }
 
   .edit-profile-badge-preview {
@@ -1179,7 +1179,7 @@ All colors MUST be HSL.
   }
 
   .edit-profile-input:focus {
-    box-shadow: 0 0 0 1px hsl(210 100% 60% / 0.5);
+    box-shadow: 0 0 0 1px hsl(7 100% 60% / 0.5);
   }
 
   .edit-profile-input::placeholder {
@@ -1207,9 +1207,9 @@ All colors MUST be HSL.
   }
 
   .edit-profile-chip-active {
-    background: hsl(210 100% 60% / 0.18) !important;
-    border-color: hsl(210 100% 60% / 0.45);
-    color: hsl(210 100% 72%);
+    background: hsl(7 100% 60% / 0.18) !important;
+    border-color: hsl(7 100% 60% / 0.45);
+    color: hsl(7 100% 72%);
   }
 
   .edit-profile-toggle-row {
@@ -1579,7 +1579,7 @@ All colors MUST be HSL.
 
   .comment-send-button {
     @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-opacity;
-    color: hsl(210 100% 60%);
+    color: hsl(7 100% 60%);
   }
 
   .comment-send-button:disabled {
@@ -1719,7 +1719,7 @@ All colors MUST be HSL.
   }
 
   .filter-toggle-on {
-    background: hsl(210 100% 55%);
+    background: hsl(7 100% 55%);
   }
 
   .filter-toggle-thumb {
