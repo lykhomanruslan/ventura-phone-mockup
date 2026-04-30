@@ -37,7 +37,6 @@ import {
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
 import videoSlide3 from "@/assets/video_slide_3.mp4";
-import feedSlide1Img from "@/assets/feed_slide_1.jpeg";
 import pitcher1Img from "@/assets/pitcher1_img.jpg";
 import pitcher2Img from "@/assets/pitcher2_img.jpg";
 import pitcher3Img from "@/assets/pitcher3_img.jpg";
@@ -83,7 +82,6 @@ const feed = [
     likeCount: 124,
     starterComments: ["Love how clear the route optimization story is.", "Would like to see the full deck."],
     videoSrc: videoSlide1,
-    imageSrc: feedSlide1Img as string | undefined,
     deckPdfSrc: refillrouteDeckPdf,
     avatarImg: pitcher1Img as string | undefined,
     stage: "Seed" as Stage,
@@ -1149,12 +1147,6 @@ const Index = () => {
                               ) : (
                                 <Play className="play-pause-icon" />
                               )}
-                            </div>
-                          )}
-
-                          {item.id === "pitch-1" && (
-                            <div className="play-pause-feedback play-pause-static" aria-hidden="true">
-                              <Play className="play-pause-icon" />
                             </div>
                           )}
 
