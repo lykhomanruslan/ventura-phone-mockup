@@ -37,7 +37,6 @@ import {
 import videoSlide1 from "@/assets/video_slide_1.mp4";
 import videoSlide2 from "@/assets/video_slide_2.mp4";
 import videoSlide3 from "@/assets/video_slide_3.mp4";
-import feedSlide1Img from "@/assets/feed_slide_1.jpeg";
 import pitcher1Img from "@/assets/pitcher1_img.jpg";
 import pitcher2Img from "@/assets/pitcher2_img.jpg";
 import pitcher3Img from "@/assets/pitcher3_img.jpg";
@@ -83,7 +82,7 @@ const feed = [
     likeCount: 124,
     starterComments: ["Love how clear the route optimization story is.", "Would like to see the full deck."],
     videoSrc: videoSlide1,
-    imageSrc: feedSlide1Img as string | undefined,
+    imageSrc: undefined as string | undefined,
     deckPdfSrc: refillrouteDeckPdf,
     avatarImg: pitcher1Img as string | undefined,
     stage: "Seed" as Stage,
@@ -109,6 +108,7 @@ const feed = [
     likeCount: 86,
     starterComments: ["Strong problem setup.", "This feels like a very sellable wedge."],
     videoSrc: videoSlide2,
+    imageSrc: undefined as string | undefined,
     deckPdfSrc: invoiceguardDeckPdf,
     avatarImg: pitcher2Img as string | undefined,
     stage: "Pre-seed" as Stage,
@@ -132,6 +132,7 @@ const feed = [
     likeCount: 203,
     starterComments: ["Clear value prop for operators.", "Would absolutely open this deck."],
     videoSrc: videoSlide3,
+    imageSrc: undefined as string | undefined,
     deckPdfSrc: plantpulseDeckPdf,
     avatarImg: pitcher3Img as string | undefined,
     stage: "Series A" as Stage,
@@ -459,6 +460,7 @@ const Index = () => {
       region: pitchDetails.region,
       isVerified: pitchDetails.isVerified,
       avatarImg: undefined,
+      imageSrc: undefined as string | undefined,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
     setUserPitches((prev) => [newPitch, ...prev]);
@@ -559,6 +561,7 @@ const Index = () => {
       region: d.region,
       isVerified: d.isVerified,
       avatarImg: undefined,
+      imageSrc: undefined as string | undefined,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
     setPitchDrafts((prev) => prev.filter((dr) => dr.id !== draftId));
@@ -1149,12 +1152,6 @@ const Index = () => {
                               ) : (
                                 <Play className="play-pause-icon" />
                               )}
-                            </div>
-                          )}
-
-                          {item.id === "pitch-1" && (
-                            <div className="play-pause-feedback play-pause-static" aria-hidden="true">
-                              <Play className="play-pause-icon" />
                             </div>
                           )}
 
