@@ -460,6 +460,7 @@ const Index = () => {
       region: pitchDetails.region,
       isVerified: pitchDetails.isVerified,
       avatarImg: undefined,
+      imageSrc: undefined as string | undefined,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
     setUserPitches((prev) => [newPitch, ...prev]);
@@ -560,6 +561,7 @@ const Index = () => {
       region: d.region,
       isVerified: d.isVerified,
       avatarImg: undefined,
+      imageSrc: undefined as string | undefined,
       pitches: [{ title: "Pitch", status: "LIVE" as const, views: 0, saves: 0, deckOpens: 0 }],
     };
     setPitchDrafts((prev) => prev.filter((dr) => dr.id !== draftId));
