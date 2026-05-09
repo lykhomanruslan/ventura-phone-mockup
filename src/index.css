@@ -2472,9 +2472,10 @@ All colors MUST be HSL.
   }
   .landing-section-title {
     font-family: "Archivo", system-ui, sans-serif;
+    font-weight: 800;
     font-size: clamp(1.9rem, 3.4vw, 2.6rem);
     line-height: 1.15;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     color: hsl(220 28% 14%);
     max-width: 36ch;
   }
