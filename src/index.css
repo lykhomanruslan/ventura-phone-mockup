@@ -2429,9 +2429,10 @@ All colors MUST be HSL.
   }
   .landing-hero-title {
     font-family: "Archivo", system-ui, sans-serif;
+    font-weight: 800;
     font-size: clamp(2.4rem, 5vw, 3.8rem);
     line-height: 1.05;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
     color: hsl(220 30% 12%);
   }
   .landing-hero-sub {
