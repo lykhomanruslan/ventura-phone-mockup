@@ -2363,6 +2363,7 @@ All colors MUST be HSL.
     @apply relative w-full;
     color: hsl(220 25% 12%);
     font-weight: 500;
+    font-family: "Righteous", system-ui, sans-serif;
   }
 
   .landing-nav {
