@@ -2362,6 +2362,7 @@ All colors MUST be HSL.
   .landing-root {
     @apply relative w-full;
     color: hsl(220 25% 12%);
+    font-weight: 500;
   }
 
   .landing-nav {
@@ -2380,8 +2381,8 @@ All colors MUST be HSL.
     color: hsl(220 30% 14%);
   }
   .landing-nav-links {
-    @apply hidden md:flex items-center gap-7 text-sm;
-    color: hsl(220 12% 35%);
+    @apply hidden md:flex items-center gap-7 text-sm font-semibold;
+    color: hsl(220 18% 22%);
   }
   .landing-nav-links a {
     @apply transition-colors;
@@ -2391,7 +2392,7 @@ All colors MUST be HSL.
   }
 
   .landing-btn {
-    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-all;
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold transition-all;
   }
   .landing-btn-primary {
     background: hsl(7 100% 50%);
@@ -2433,8 +2434,8 @@ All colors MUST be HSL.
     color: hsl(220 30% 12%);
   }
   .landing-hero-sub {
-    @apply text-base md:text-lg max-w-xl;
-    color: hsl(220 14% 32%);
+    @apply text-base md:text-lg max-w-xl font-medium;
+    color: hsl(220 18% 24%);
     line-height: 1.55;
   }
   .landing-hero-buttons {
@@ -2464,7 +2465,7 @@ All colors MUST be HSL.
     max-width: 1100px;
   }
   .landing-eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.18em];
+    @apply text-xs font-bold uppercase tracking-[0.18em];
     color: hsl(7 100% 48%);
   }
   .landing-section-title {
@@ -2476,8 +2477,8 @@ All colors MUST be HSL.
     max-width: 36ch;
   }
   .landing-section-lead {
-    @apply text-base md:text-lg max-w-3xl;
-    color: hsl(220 14% 32%);
+    @apply text-base md:text-lg max-w-3xl font-medium;
+    color: hsl(220 18% 24%);
     line-height: 1.6;
   }
 
@@ -2502,14 +2503,15 @@ All colors MUST be HSL.
   }
   .landing-card h3 {
     font-family: "DM Sans", sans-serif;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1.05rem;
     color: hsl(220 28% 14%);
     letter-spacing: -0.01em;
   }
   .landing-card p {
-    color: hsl(220 14% 38%);
+    color: hsl(220 18% 28%);
     font-size: 0.95rem;
+    font-weight: 500;
     line-height: 1.55;
   }
 
@@ -2517,14 +2519,14 @@ All colors MUST be HSL.
     @apply flex flex-wrap gap-2 mt-2;
   }
   .landing-tag {
-    @apply rounded-full px-3.5 py-1.5 text-sm;
+    @apply rounded-full px-3.5 py-1.5 text-sm font-semibold;
     background: hsl(0 0% 100%);
-    color: hsl(220 22% 22%);
-    border: 1px solid hsl(220 14% 88%);
+    color: hsl(220 22% 18%);
+    border: 1px solid hsl(220 14% 84%);
   }
 
   .landing-contact-email {
-    @apply inline-block text-lg md:text-xl font-medium mt-2;
+    @apply inline-block text-lg md:text-xl font-bold mt-2;
     color: hsl(7 100% 48%);
     word-break: break-all;
   }
@@ -2542,12 +2544,12 @@ All colors MUST be HSL.
     max-width: 1100px;
   }
   .landing-footer-brand {
-    @apply font-medium;
+    @apply font-bold;
     color: hsl(0 0% 100%);
   }
   .landing-footer-meta {
-    @apply text-sm mt-1;
-    color: hsl(220 12% 70%);
+    @apply text-sm font-medium mt-1;
+    color: hsl(220 12% 78%);
   }
   .landing-footer-meta a {
     color: hsl(220 12% 88%);
