@@ -2357,4 +2357,215 @@ All colors MUST be HSL.
   .pitch-success-actions .pitch-draft-btn {
     @apply w-full justify-center;
   }
+
+  /* ============ Landing page ============ */
+  .landing-root {
+    @apply relative w-full;
+    color: hsl(220 25% 12%);
+  }
+
+  .landing-nav {
+    @apply sticky top-0 z-40 w-full backdrop-blur-md;
+    background: hsl(0 0% 100% / 0.78);
+    border-bottom: 1px solid hsl(220 14% 90%);
+  }
+  .landing-nav-inner {
+    @apply mx-auto flex items-center justify-between gap-6 px-6 py-4;
+    max-width: 1200px;
+  }
+  .landing-brand {
+    @apply text-xl font-semibold tracking-tight;
+    font-family: "Instrument Serif", serif;
+    font-size: 1.6rem;
+    color: hsl(220 30% 14%);
+  }
+  .landing-nav-links {
+    @apply hidden md:flex items-center gap-7 text-sm;
+    color: hsl(220 12% 35%);
+  }
+  .landing-nav-links a {
+    @apply transition-colors;
+  }
+  .landing-nav-links a:hover {
+    color: hsl(7 100% 50%);
+  }
+
+  .landing-btn {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-all;
+  }
+  .landing-btn-primary {
+    background: hsl(7 100% 50%);
+    color: hsl(0 0% 100%);
+    box-shadow: 0 8px 20px -10px hsl(7 100% 50% / 0.55);
+  }
+  .landing-btn-primary:hover {
+    background: hsl(7 100% 45%);
+    transform: translateY(-1px);
+  }
+  .landing-btn-ghost {
+    background: hsl(0 0% 100%);
+    color: hsl(220 25% 14%);
+    border: 1px solid hsl(220 14% 86%);
+  }
+  .landing-btn-ghost:hover {
+    border-color: hsl(220 14% 70%);
+  }
+  .landing-nav-cta {
+    @apply hidden sm:inline-flex;
+  }
+
+  .landing-hero {
+    @apply mx-auto grid items-center gap-10 px-6 py-12 md:py-20;
+    max-width: 1200px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .landing-hero { grid-template-columns: 1.05fr 1fr; gap: 3rem; }
+  }
+  .landing-hero-text {
+    @apply flex flex-col gap-6;
+  }
+  .landing-hero-title {
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: hsl(220 30% 12%);
+  }
+  .landing-hero-sub {
+    @apply text-base md:text-lg max-w-xl;
+    color: hsl(220 14% 32%);
+    line-height: 1.55;
+  }
+  .landing-hero-buttons {
+    @apply flex flex-wrap gap-3 mt-2;
+  }
+  .landing-hero-phone {
+    @apply relative flex items-center justify-center;
+    min-height: 600px;
+  }
+  .landing-hero-phone.page-shell {
+    min-height: 600px;
+  }
+  .landing-hero-phone .content-wrap {
+    @apply min-h-0 py-0;
+  }
+
+  .landing-section {
+    @apply px-6 py-16 md:py-24;
+  }
+  .landing-section-alt {
+    background: hsl(220 16% 97%);
+    border-top: 1px solid hsl(220 14% 92%);
+    border-bottom: 1px solid hsl(220 14% 92%);
+  }
+  .landing-section-inner {
+    @apply mx-auto flex flex-col gap-6;
+    max-width: 1100px;
+  }
+  .landing-eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.18em];
+    color: hsl(7 100% 48%);
+  }
+  .landing-section-title {
+    font-family: "Instrument Serif", serif;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: hsl(220 28% 14%);
+    max-width: 36ch;
+  }
+  .landing-section-lead {
+    @apply text-base md:text-lg max-w-3xl;
+    color: hsl(220 14% 32%);
+    line-height: 1.6;
+  }
+
+  .landing-cards {
+    @apply grid gap-5 mt-4;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 720px) {
+    .landing-cards { grid-template-columns: repeat(3, 1fr); }
+  }
+  .landing-card {
+    @apply rounded-2xl p-6 flex flex-col gap-3;
+    background: hsl(0 0% 100%);
+    border: 1px solid hsl(220 14% 90%);
+    box-shadow: 0 1px 2px hsl(220 30% 20% / 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .landing-card:hover {
+    transform: translateY(-2px);
+    border-color: hsl(220 14% 80%);
+    box-shadow: 0 12px 30px -18px hsl(220 30% 20% / 0.18);
+  }
+  .landing-card h3 {
+    font-family: "DM Sans", sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: hsl(220 28% 14%);
+    letter-spacing: -0.01em;
+  }
+  .landing-card p {
+    color: hsl(220 14% 38%);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .landing-tags {
+    @apply flex flex-wrap gap-2 mt-2;
+  }
+  .landing-tag {
+    @apply rounded-full px-3.5 py-1.5 text-sm;
+    background: hsl(0 0% 100%);
+    color: hsl(220 22% 22%);
+    border: 1px solid hsl(220 14% 88%);
+  }
+
+  .landing-contact-email {
+    @apply inline-block text-lg md:text-xl font-medium mt-2;
+    color: hsl(7 100% 48%);
+    word-break: break-all;
+  }
+  .landing-contact-email:hover {
+    text-decoration: underline;
+  }
+
+  .landing-footer {
+    @apply px-6 py-10 mt-8;
+    background: hsl(220 18% 14%);
+    color: hsl(220 14% 78%);
+  }
+  .landing-footer-inner {
+    @apply mx-auto flex flex-col gap-6 md:flex-row md:items-center md:justify-between;
+    max-width: 1100px;
+  }
+  .landing-footer-brand {
+    @apply font-medium;
+    color: hsl(0 0% 100%);
+  }
+  .landing-footer-meta {
+    @apply text-sm mt-1;
+    color: hsl(220 12% 70%);
+  }
+  .landing-footer-meta a {
+    color: hsl(220 12% 88%);
+  }
+  .landing-footer-meta a:hover {
+    color: hsl(0 0% 100%);
+  }
+  .landing-footer-right {
+    @apply flex flex-col gap-2 md:items-end;
+  }
+  .landing-footer-links {
+    @apply flex gap-5 text-sm;
+  }
+  .landing-footer-links a {
+    color: hsl(220 12% 80%);
+  }
+  .landing-footer-links a:hover {
+    color: hsl(0 0% 100%);
+  }
 }
+
