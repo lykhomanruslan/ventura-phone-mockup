@@ -2363,6 +2363,7 @@ All colors MUST be HSL.
     @apply relative w-full;
     color: hsl(220 25% 12%);
     font-weight: 500;
+    font-family: "Righteous", system-ui, sans-serif;
   }
 
   .landing-nav {
@@ -2376,7 +2377,7 @@ All colors MUST be HSL.
   }
   .landing-brand {
     @apply text-xl font-semibold tracking-tight;
-    font-family: "Instrument Serif", serif;
+    font-family: "Righteous", system-ui, sans-serif;
     font-size: 1.6rem;
     color: hsl(220 30% 14%);
   }
@@ -2427,7 +2428,7 @@ All colors MUST be HSL.
     @apply flex flex-col gap-6;
   }
   .landing-hero-title {
-    font-family: "Instrument Serif", serif;
+    font-family: "Righteous", system-ui, sans-serif;
     font-size: clamp(2.4rem, 5vw, 3.8rem);
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -2469,7 +2470,7 @@ All colors MUST be HSL.
     color: hsl(7 100% 48%);
   }
   .landing-section-title {
-    font-family: "Instrument Serif", serif;
+    font-family: "Righteous", system-ui, sans-serif;
     font-size: clamp(1.9rem, 3.4vw, 2.6rem);
     line-height: 1.15;
     letter-spacing: -0.02em;
@@ -2502,7 +2503,7 @@ All colors MUST be HSL.
     box-shadow: 0 12px 30px -18px hsl(220 30% 20% / 0.18);
   }
   .landing-card h3 {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Righteous", system-ui, sans-serif;
     font-weight: 700;
     font-size: 1.05rem;
     color: hsl(220 28% 14%);
