@@ -1025,12 +1025,37 @@ const Index = () => {
   };
 
   return (
-    <main className="page-shell">
-      <h1 className="sr-only">Founder pitch video feed inside an iPhone frame</h1>
-      <div className="ambient-orb ambient-orb-left" aria-hidden="true" />
-      <div className="ambient-orb ambient-orb-right" aria-hidden="true" />
+    <main className="landing-root" id="top">
+      <header className="landing-nav">
+        <div className="landing-nav-inner">
+          <a href="#top" className="landing-brand">Ventura</a>
+          <nav className="landing-nav-links" aria-label="Primary">
+            <a href="#product">Product</a>
+            <a href="#founders">For Founders</a>
+            <a href="#investors">For Investors</a>
+            <a href="#technology">Technology</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a href="#contact" className="landing-btn landing-btn-primary landing-nav-cta">Join waitlist</a>
+        </div>
+      </header>
 
-      <section className="content-wrap">
+      <section className="landing-hero">
+        <div className="landing-hero-text">
+          <h1 className="landing-hero-title">Pitch-native startup discovery</h1>
+          <p className="landing-hero-sub">
+            Ventura helps founders present their startups through structured short-form pitch videos, while investors discover and evaluate relevant startups faster.
+          </p>
+          <div className="landing-hero-buttons">
+            <a href="#contact" className="landing-btn landing-btn-primary">Join waitlist</a>
+            <a href="#product" className="landing-btn landing-btn-ghost">View product demo</a>
+          </div>
+        </div>
+
+        <div className="landing-hero-phone page-shell">
+          <div className="ambient-orb ambient-orb-left" aria-hidden="true" />
+          <div className="ambient-orb ambient-orb-right" aria-hidden="true" />
+          <div className="content-wrap">
         {/* ── Phone mockup ── */}
         <div className="phone-stage">
           <div className="phone-glow" aria-hidden="true" />
