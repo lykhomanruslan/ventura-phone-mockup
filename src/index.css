@@ -2503,7 +2503,7 @@ All colors MUST be HSL.
     box-shadow: 0 12px 30px -18px hsl(220 30% 20% / 0.18);
   }
   .landing-card h3 {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Righteous", system-ui, sans-serif;
     font-weight: 700;
     font-size: 1.05rem;
     color: hsl(220 28% 14%);
