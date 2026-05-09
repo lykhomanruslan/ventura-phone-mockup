@@ -2508,7 +2508,107 @@ const Index = () => {
             </div>
           </div>
         </div>
+          </div>
+        </div>
       </section>
+
+      <section id="product" className="landing-section">
+        <div className="landing-section-inner">
+          <p className="landing-eyebrow">What we are building</p>
+          <h2 className="landing-section-title">A focused platform for startup discovery</h2>
+          <p className="landing-section-lead">
+            Ventura is a short-form video platform built specifically for startup discovery. Founders upload structured pitch videos and pitch decks. Investors browse, filter, save, and contact startups that match their investment interests.
+          </p>
+        </div>
+      </section>
+
+      <section id="founders" className="landing-section landing-section-alt">
+        <div className="landing-section-inner">
+          <p className="landing-eyebrow">For founders</p>
+          <h2 className="landing-section-title">Tell your story, reach the right investors</h2>
+          <div className="landing-cards">
+            <article className="landing-card">
+              <h3>Upload a structured video pitch</h3>
+              <p>Present your startup through a short, focused video designed for investor attention.</p>
+            </article>
+            <article className="landing-card">
+              <h3>Attach your pitch deck</h3>
+              <p>Pair your video with a full pitch deck so interested investors can dig deeper instantly.</p>
+            </article>
+            <article className="landing-card">
+              <h3>Get discovered beyond your personal network</h3>
+              <p>Reach investors actively scouting in your sector, stage, and region.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="investors" className="landing-section">
+        <div className="landing-section-inner">
+          <p className="landing-eyebrow">For investors</p>
+          <h2 className="landing-section-title">Source startups in a focused, structured feed</h2>
+          <div className="landing-cards">
+            <article className="landing-card">
+              <h3>Discover startups in a focused feed</h3>
+              <p>Skip noisy social platforms. Browse pitches built specifically for investor evaluation.</p>
+            </article>
+            <article className="landing-card">
+              <h3>Filter by industry, stage, location, and traction</h3>
+              <p>Cut through volume with filters tuned to the criteria you actually care about.</p>
+            </article>
+            <article className="landing-card">
+              <h3>Save, review, and contact promising founders</h3>
+              <p>Build a private pipeline and reach out to founders directly when there is a fit.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technology" className="landing-section landing-section-alt">
+        <div className="landing-section-inner">
+          <p className="landing-eyebrow">Technology</p>
+          <h2 className="landing-section-title">Built on a modern web and cloud stack</h2>
+          <p className="landing-section-lead">
+            Ventura is currently building an MVP with a modern web stack. We plan to use cloud infrastructure for hosting, video storage, video processing, search, analytics, and AI-assisted startup matching.
+          </p>
+          <ul className="landing-tags" aria-label="Technology focus areas">
+            {["Video platform", "Startup discovery", "Search", "Analytics", "AI matching", "Cloud infrastructure"].map((t) => (
+              <li key={t} className="landing-tag">{t}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" className="landing-section">
+        <div className="landing-section-inner">
+          <p className="landing-eyebrow">Contact</p>
+          <h2 className="landing-section-title">Get in touch</h2>
+          <p className="landing-section-lead">
+            Ventura is currently in MVP development. For questions, partnerships, or investor access, contact us at:
+          </p>
+          <a className="landing-contact-email" href="mailto:ruslan@venturadiscovery.xyz">
+            ruslan@venturadiscovery.xyz
+          </a>
+        </div>
+      </section>
+
+      <footer className="landing-footer">
+        <div className="landing-footer-inner">
+          <div>
+            <p className="landing-footer-brand">Ventura — pitch-native startup discovery</p>
+            <p className="landing-footer-meta">
+              Contact: <a href="mailto:ruslan@venturadiscovery.xyz">ruslan@venturadiscovery.xyz</a>
+            </p>
+          </div>
+          <div className="landing-footer-right">
+            <nav className="landing-footer-links" aria-label="Footer">
+              <a href="#contact">Privacy Policy</a>
+              <a href="#contact">Terms</a>
+            </nav>
+            <p className="landing-footer-meta">© 2026 Ventura. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 };
