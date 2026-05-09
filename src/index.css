@@ -2428,7 +2428,7 @@ All colors MUST be HSL.
     @apply flex flex-col gap-6;
   }
   .landing-hero-title {
-    font-family: "Instrument Serif", serif;
+    font-family: "Righteous", system-ui, sans-serif;
     font-size: clamp(2.4rem, 5vw, 3.8rem);
     line-height: 1.05;
     letter-spacing: -0.02em;
