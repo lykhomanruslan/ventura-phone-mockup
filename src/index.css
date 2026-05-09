@@ -2377,7 +2377,7 @@ All colors MUST be HSL.
   }
   .landing-brand {
     @apply text-xl font-semibold tracking-tight;
-    font-family: "Instrument Serif", serif;
+    font-family: "Righteous", system-ui, sans-serif;
     font-size: 1.6rem;
     color: hsl(220 30% 14%);
   }
