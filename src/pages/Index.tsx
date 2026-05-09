@@ -2586,8 +2586,8 @@ const Index = () => {
           <p className="landing-section-lead">
             Ventura is currently in MVP development. For questions, partnerships, or investor access, contact us at:
           </p>
-          <a className="landing-contact-email" href="mailto:ruslan@venturadiscovery.xyz">
-            ruslan@venturadiscovery.xyz
+          <a className="landing-contact-email" href="mailto:ruslan.lykhoman@venturadiscovery.xyz">
+            ruslan.lykhoman@venturadiscovery.xyz
           </a>
         </div>
       </section>
@@ -2597,14 +2597,10 @@ const Index = () => {
           <div>
             <p className="landing-footer-brand">Ventura — pitch-native startup discovery</p>
             <p className="landing-footer-meta">
-              Contact: <a href="mailto:ruslan@venturadiscovery.xyz">ruslan@venturadiscovery.xyz</a>
+              Contact: <a href="mailto:ruslan.lykhoman@venturadiscovery.xyz">ruslan.lykhoman@venturadiscovery.xyz</a>
             </p>
           </div>
           <div className="landing-footer-right">
-            <nav className="landing-footer-links" aria-label="Footer">
-              <a href="#contact">Privacy Policy</a>
-              <a href="#contact">Terms</a>
-            </nav>
             <p className="landing-footer-meta">© 2026 Ventura. All rights reserved.</p>
           </div>
         </div>
