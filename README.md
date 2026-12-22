@@ -1,13 +1,3 @@
-# Ventura
-
-**Pitch-native startup discovery.**
-
-Ventura helps founders present their startups through structured short-form pitch videos, while investors discover and evaluate relevant startups faster.
-
-[Visit the website](https://venturadiscovery.xyz) · [Contact](mailto:ruslan.lykhoman@venturadiscovery.xyz)
-
-> **Status:** MVP in development. This repository contains Ventura’s public landing page and an interactive, frontend-only product demonstration. Demo profiles, startup details, messages, and metrics are sample content, not claims about real customers, investors, or traction.
-
 ## Screenshots
 
 Actual captures of the running website, not design mockups. Videos are paused during capture for a readable still image.
