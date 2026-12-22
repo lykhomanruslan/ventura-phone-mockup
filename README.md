@@ -1,6 +1,3 @@
-## Screenshots
-
-Actual captures of the running website, not design mockups. Videos are paused during capture for a readable still image.
 
 ### Desktop landing page
 
